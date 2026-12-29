@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  Swiss Engineering Editorial — design tokens                               */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-canvas: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-obsidian: #0e1116;
+  --color-obsidian-soft: #161b22;
+  --color-ink: #111418;
+  --color-muted: #5b626e;
+  --color-cobalt: #1e40af;
+  --color-cobalt-hover: #1d4ed8;
+  --color-cobalt-tint: #eef2ff;
+  --color-emerald: #059669;
+  --color-danger: #b42318;
+  --color-hairline: rgba(17, 20, 24, 0.08);
+  --color-hairline-strong: rgba(17, 20, 24, 0.16);
+  --color-dark-border: rgba(255, 255, 255, 0.1);
+
+  --font-arabic: var(--font-ibm-arabic), var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-sans), var(--font-ibm-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-arabic);
+    font-feature-settings: "kern", "liga";
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .lang-en {
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt);
+    color: #ffffff;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Keep content clear of the floating dock on small screens. */
+  @media (max-width: 1023px) {
+    body {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Layout & editorial helpers                                                */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section-pad {
+    padding-block: 5.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-block: 8rem;
+    }
+  }
+
+  /* Faint engineering-paper dotted grid, used behind select light sections. */
+  .paper-dots {
+    background-image: radial-gradient(rgba(17, 20, 24, 0.14) 0.75px, transparent 0.75px);
+    background-size: 22px 22px;
+  }
+
+  /* Dark band blueprint grid. */
+  .obsidian-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Motion — compositor-only marquee (paused off-screen & on reduced motion)  */
+/* -------------------------------------------------------------------------- */
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+}

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title desc">
+  <title id="title">Aurelia Estates — schematic portal preview</title>
+  <desc id="desc">A hairline schematic of a luxury real-estate portal with search filters, city units and four-currency selector.</desc>
+  <rect width="1200" height="750" fill="#F7F6F2"/>
+  <g stroke="#111418" stroke-opacity="0.06" stroke-width="1">
+    <path d="M120 0V750M1080 0V750M0 190H1200M0 560H1200"/>
+  </g>
+  <!-- Browser frame -->
+  <rect x="48" y="44" width="1104" height="662" rx="12" fill="#FFFFFF" stroke="#111418" stroke-opacity="0.12"/>
+  <path d="M48 100H1152" stroke="#111418" stroke-opacity="0.10"/>
+  <circle cx="78" cy="72" r="5" fill="#111418" fill-opacity="0.18"/>
+  <circle cx="96" cy="72" r="5" fill="#111418" fill-opacity="0.12"/>
+  <circle cx="114" cy="72" r="5" fill="#111418" fill-opacity="0.08"/>
+  <text x="140" y="77" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#5B626E">aurelia-estates</text>
+  <rect x="1030" y="60" width="92" height="24" rx="12" fill="#EEF2FF"/>
+  <text x="1076" y="76" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#1E40AF">4 CURRENCIES</text>
+
+  <!-- Sidebar filter panel -->
+  <rect x="80" y="132" width="236" height="540" rx="8" fill="#F7F6F2" stroke="#111418" stroke-opacity="0.10"/>
+  <rect x="100" y="154" width="84" height="10" rx="2" fill="#111418"/>
+  <rect x="100" y="182" width="196" height="36" rx="6" fill="#FFFFFF" stroke="#111418" stroke-opacity="0.12"/>
+  <rect x="112" y="197" width="74" height="6" rx="3" fill="#111418" fill-opacity="0.22"/>
+  <g fill="#FFFFFF" stroke="#111418" stroke-opacity="0.10">
+    <rect x="100" y="236" width="196" height="34" rx="6"/>
+    <rect x="100" y="280" width="196" height="34" rx="6"/>
+    <rect x="100" y="324" width="196" height="34" rx="6"/>
+    <rect x="100" y="368" width="196" height="34" rx="6"/>
+  </g>
+  <g fill="#111418" fill-opacity="0.20">
+    <rect x="112" y="250" width="58" height="6" rx="3"/>
+    <rect x="112" y="294" width="86" height="6" rx="3"/>
+    <rect x="112" y="338" width="70" height="6" rx="3"/>
+    <rect x="112" y="382" width="48" height="6" rx="3"/>
+  </g>
+  <g fill="#1E40AF">
+    <rect x="100" y="432" width="196" height="40" rx="6"/>
+  </g>
+  <rect x="150" y="450" width="96" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+  <g fill="#111418" fill-opacity="0.16">
+    <rect x="100" y="502" width="196" height="8" rx="2"/>
+    <rect x="100" y="524" width="150" height="8" rx="2"/>
+    <rect x="100" y="546" width="170" height="8" rx="2"/>
+  </g>
+  <text x="100" y="628" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5" fill="#5B626E">0.9s LOAD</text>
+
+  <!-- Main header -->
+  <text x="352" y="166" font-family="'Segoe UI', 'IBM Plex Sans', sans-serif" font-size="34" font-weight="700" letter-spacing="0.5" fill="#111418">AURELIA ESTATES</text>
+  <text x="352" y="196" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.6" fill="#5B626E">34 UNITS · DUBAI · ABU DHABI · SHARJAH · AL AIN</text>
+  <path d="M352 216H1120" stroke="#111418" stroke-opacity="0.10"/>
+
+  <!-- Property cards -->
+  <g>
+    <rect x="352" y="240" width="364" height="200" rx="8" fill="#F7F6F2" stroke="#111418" stroke-opacity="0.10"/>
+    <g stroke="#1E40AF" stroke-width="2" fill="none" stroke-linejoin="round">
+      <path d="M432 388V300l44-36 44 36v88"/>
+      <path d="M452 388v-40h48v40"/>
+      <path d="M420 300l56-46 56 46"/>
+      <path d="M520 388V252h40v136"/>
+    </g>
+    <rect x="592" y="272" width="100" height="10" rx="2" fill="#111418"/>
+    <rect x="592" y="296" width="76" height="7" rx="3" fill="#111418" fill-opacity="0.20"/>
+    <rect x="592" y="316" width="88" height="7" rx="3" fill="#111418" fill-opacity="0.20"/>
+    <rect x="592" y="356" width="72" height="26" rx="13" fill="#EEF2FF"/>
+    <rect x="606" y="366" width="44" height="6" rx="3" fill="#1E40AF"/>
+    <rect x="592" y="396" width="40" height="8" rx="2" fill="#111418" fill-opacity="0.16"/>
+  </g>
+  <g>
+    <rect x="756" y="240" width="364" height="200" rx="8" fill="#F7F6F2" stroke="#111418" stroke-opacity="0.10"/>
+    <g stroke="#111418" stroke-width="2" fill="none" stroke-linejoin="round">
+      <path d="M836 388V316h96v72"/>
+      <path d="M826 316l58-44 58 44"/>
+      <path d="M866 388v-32h36v32"/>
+      <path d="M866 344h36v16h-36z"/>
+    </g>
+    <rect x="996" y="272" width="92" height="10" rx="2" fill="#111418"/>
+    <rect x="996" y="296" width="68" height="7" rx="3" fill="#111418" fill-opacity="0.20"/>
+    <rect x="996" y="316" width="80" height="7" rx="3" fill="#111418" fill-opacity="0.20"/>
+    <rect x="996" y="356" width="72" height="26" rx="13" fill="#EEF2FF"/>
+    <rect x="1010" y="366" width="44" height="6" rx="3" fill="#1E40AF"/>
+  </g>
+  <g>
+    <rect x="352" y="468" width="364" height="204" rx="8" fill="#FFFFFF" stroke="#111418" stroke-opacity="0.10"/>
+    <!-- Financing calculator schematic -->
+    <rect x="376" y="492" width="112" height="10" rx="2" fill="#111418"/>
+    <g fill="#111418" fill-opacity="0.14">
+      <rect x="376" y="524" width="300" height="8" rx="4"/>
+      <rect x="376" y="546" width="248" height="8" rx="4"/>
+      <rect x="376" y="568" width="276" height="8" rx="4"/>
+    </g>
+    <circle cx="500" cy="546" r="12" fill="#FFFFFF" stroke="#1E40AF" stroke-width="3"/>
+    <circle cx="642" cy="568" r="12" fill="#FFFFFF" stroke="#1E40AF" stroke-width="3"/>
+    <rect x="376" y="608" width="140" height="36" rx="6" fill="#111418"/>
+    <rect x="400" y="623" width="92" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.85"/>
+  </g>
+  <g>
+    <rect x="756" y="468" width="364" height="204" rx="8" fill="#F7F6F2" stroke="#111418" stroke-opacity="0.10"/>
+    <!-- Yield chart schematic -->
+    <rect x="780" y="492" width="80" height="10" rx="2" fill="#111418"/>
+    <path d="M780 636H1096" stroke="#111418" stroke-opacity="0.14"/>
+    <g fill="#1E40AF" fill-opacity="0.85">
+      <rect x="792" y="596" width="22" height="40" rx="2"/>
+      <rect x="826" y="574" width="22" height="62" rx="2"/>
+      <rect x="860" y="584" width="22" height="52" rx="2"/>
+      <rect x="894" y="552" width="22" height="84" rx="2"/>
+      <rect x="928" y="534" width="22" height="102" rx="2"/>
+    </g>
+    <g fill="#111418" fill-opacity="0.12">
+      <rect x="966" y="530" width="22" height="106" rx="2"/>
+      <rect x="1000" y="548" width="22" height="88" rx="2"/>
+      <rect x="1034" y="518" width="22" height="118" rx="2"/>
+      <rect x="1068" y="540" width="22" height="96" rx="2"/>
+    </g>
+  </g>
+</svg>
