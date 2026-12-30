@@ -40,9 +40,14 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const copy = COPY[lang];
+
+  const current = pathname.replace(/\/+$/g, "") || "/";
+  const isHomeRoute = current === "/" || current === "/ar" || current === "/en";
 
   // Close the mobile menu after every navigation.
   useEffect(() => {
@@ -56,13 +61,60 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Track active homepage section (#services / #process) for desktop nav feedback.
+  useEffect(() => {
+    if (!isHomeRoute || typeof IntersectionObserver === "undefined") {
+      setActiveSection(null);
+      return;
+    }
+    const ids = ["services", "process"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        setActiveSection(ids.find((id) => visible.has(id)) ?? null);
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: 0 }
+    );
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [isHomeRoute]);
+
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !menuRef.current) return;
+      const focusable = Array.from(
+        menuRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -76,10 +128,12 @@ export default function Navbar() {
     toggleRef.current?.focus();
   }
 
-  const current = pathname.replace(/\/+$/g, "") || "/";
   const isActive = (href: string) => {
-    if (href.includes("#")) return false;
-    if (href === "/") return current === "/" || current === "/ar" || current === "/en";
+    if (href.includes("#")) {
+      const hash = href.split("#")[1];
+      return isHomeRoute && activeSection === hash;
+    }
+    if (href === "/") return isHomeRoute && !activeSection;
     const target = localeHref(lang, href).replace(/\/+$/g, "") || "/";
     if (href === "/projects") {
       return (
@@ -187,6 +241,7 @@ export default function Navbar() {
 
       {open && (
         <div
+          ref={menuRef}
           id="mobile-menu"
           role="dialog"
           aria-modal="true"

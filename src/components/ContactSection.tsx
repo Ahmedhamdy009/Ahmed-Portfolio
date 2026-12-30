@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  Check,
   CheckCircle2,
   CircleAlert,
+  Copy,
   ExternalLink,
   LoaderCircle,
   Mail,
@@ -30,6 +32,9 @@ const COPY = {
     whatsappLabel: "واتساب",
     whatsappHint: "للمحادثة السريعة",
     socialsLabel: "على المنصات",
+    copyEmail: "نسخ البريد",
+    copyWhatsapp: "نسخ الرقم",
+    copied: "تم النسخ",
     formTitle: "أو أرسل رسالة",
     formMeta: "FORM / 01",
     formDesc: "املأ الحقول التالية وأرسل رسالتك — أو استخدم البريد وواتساب بجانبك.",
@@ -82,6 +87,9 @@ const COPY = {
     whatsappLabel: "WhatsApp",
     whatsappHint: "For a quick chat",
     socialsLabel: "On social",
+    copyEmail: "Copy email",
+    copyWhatsapp: "Copy number",
+    copied: "Copied",
     formTitle: "Or send a message",
     formMeta: "FORM / 01",
     formDesc: "Fill in the fields below and send your message — or use email or WhatsApp alongside.",
@@ -229,9 +237,28 @@ export default function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
   const [submitted, setSubmitted] = useState<FormState | null>(null);
   const [token, setToken] = useState("");
+  const [copiedChannel, setCopiedChannel] = useState<"email" | "whatsapp" | null>(null);
 
   const turnstileContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  async function copyDirect(channel: "email" | "whatsapp", value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedChannel(channel);
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopiedChannel(null), 2200);
+    } catch {
+      // Clipboard API can be unavailable in non-HTTPS contexts.
+    }
+  }
 
   /* Load & render Cloudflare Turnstile explicitly, only when a site key exists. */
   useEffect(() => {
@@ -422,54 +449,72 @@ export default function ContactSection() {
             </div>
 
             <div className="mt-5 border-t border-white/15">
-              <a
-                href={`mailto:${BRAND.email}`}
-                className="group flex items-start gap-4 border-b border-white/15 py-6"
-              >
+              <div className="flex items-start gap-4 border-b border-white/15 py-6">
                 <span className="pt-1 font-mono text-xs text-white/40" dir="ltr">
                   01
                 </span>
-                <span className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1">
                   <span className="block text-xs font-medium text-white/50">{copy.emailLabel}</span>
-                  <span
-                    className="mt-1.5 block break-all font-mono text-lg font-semibold text-white transition-colors group-hover:text-cobalt-tint sm:text-xl"
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="mt-1.5 block break-all font-mono text-lg font-semibold text-white transition-colors hover:text-cobalt-tint sm:text-xl"
                     dir="ltr"
                   >
                     {BRAND.email}
-                  </span>
-                  <span className="mt-1.5 flex items-center justify-between gap-3 text-xs text-white/45">
+                  </a>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/45">
                     <span>{copy.emailHint}</span>
-                    <Mail
-                      className="size-4 shrink-0 transition-colors group-hover:text-white"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </span>
-              </a>
+                    <button
+                      type="button"
+                      onClick={() => copyDirect("email", BRAND.email)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-white hover:text-white"
+                    >
+                      {copiedChannel === "email" ? (
+                        <Check className="size-3 text-cobalt-tint" aria-hidden="true" />
+                      ) : (
+                        <Copy className="size-3" aria-hidden="true" />
+                      )}
+                      {copiedChannel === "email" ? copy.copied : copy.copyEmail}
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-              <a
-                href={BRAND.whatsapp.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-4 border-b border-white/15 py-6"
-              >
+              <div className="flex items-start gap-4 border-b border-white/15 py-6">
                 <span className="pt-1 font-mono text-xs text-white/40" dir="ltr">
                   02
                 </span>
-                <span className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1">
                   <span className="block text-xs font-medium text-white/50">{copy.whatsappLabel}</span>
-                  <span
-                    className="mt-1.5 block font-mono text-lg font-semibold text-white transition-colors group-hover:text-cobalt-tint sm:text-xl"
+                  <a
+                    href={BRAND.whatsapp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 block font-mono text-lg font-semibold text-white transition-colors hover:text-cobalt-tint sm:text-xl"
                     dir="ltr"
                   >
                     {BRAND.whatsapp.display}
-                  </span>
-                  <span className="mt-1.5 flex items-center justify-between gap-3 text-xs text-white/45">
+                  </a>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/45">
                     <span>{copy.whatsappHint}</span>
-                    <WhatsAppIcon className="size-4 shrink-0 transition-colors group-hover:text-white" />
-                  </span>
-                </span>
-              </a>
+                    <button
+                      type="button"
+                      onClick={() => copyDirect("whatsapp", BRAND.whatsapp.display)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-white hover:text-white"
+                    >
+                      {copiedChannel === "whatsapp" ? (
+                        <Check className="size-3 text-cobalt-tint" aria-hidden="true" />
+                      ) : (
+                        <Copy className="size-3" aria-hidden="true" />
+                      )}
+                      {copiedChannel === "whatsapp" ? copy.copied : copy.copyWhatsapp}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p className="sr-only" role="status" aria-live="polite">
+                {copiedChannel ? copy.copied : ""}
+              </p>
             </div>
 
             <div className="mt-8">

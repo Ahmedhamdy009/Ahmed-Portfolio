@@ -123,18 +123,20 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, { once: true, amount: 0.2 });
   const reduced = useReducedMotion();
   const [display, setDisplay] = useState(value);
   const started = useRef(false);
 
   useEffect(() => {
-    if (reduced) {
+    if (reduced || value === 0) {
       setDisplay(value);
       return;
     }
     if (!inView) {
-      if (!started.current) setDisplay(0);
+      const node = ref.current;
+      const belowFold = node ? node.getBoundingClientRect().top >= window.innerHeight : false;
+      if (!started.current && belowFold) setDisplay(0);
       return;
     }
     if (started.current) return;

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, Mail } from "lucide-react";
+import { Check, Copy, Mail, RotateCcw } from "lucide-react";
 import {
   BRIEF_DEFAULTS,
   BRIEF_LANGUAGES,
   BRIEF_SCOPES,
   BRIEF_TYPES,
   BRAND,
+  PROJECTS,
   type BriefOption,
 } from "@/data/portfolio-data";
 import { Reveal, WhatsAppIcon, useLang } from "@/components/MotionPrimitives";
@@ -36,7 +37,8 @@ const COPY = {
     previewEmptyScopes: "لم يُحدَّد نطاق بعد",
     previewLabels: { type: "نوع المشروع", scopes: "نطاق العمل", language: "لغة الموقع", notes: "ملاحظات" },
     previewNoNotes: "—",
-    actions: { whatsapp: "إرسال عبر واتساب", email: "إرسال بالبريد", copy: "نسخ الموجز", copied: "تم النسخ", copyError: "انسخ النص يدويًا" },
+    actions: { whatsapp: "إرسال عبر واتساب", email: "إرسال بالبريد", copy: "نسخ الموجز", copied: "تم النسخ", copyError: "انسخ النص يدويًا", reset: "إعادة ضبط" },
+    referencePrefix: "مرجع مشابه:",
     hint: "لا يُرسَل شيء تلقائيًا من هذه الصفحة — أنت من يضغط زر الإرسال.",
     summaryTitle: "موجز مشروع جديد — أحمد حمدي",
     mailSubject: "موجز مشروع جديد",
@@ -62,7 +64,8 @@ const COPY = {
     previewEmptyScopes: "No scope selected yet",
     previewLabels: { type: "Project type", scopes: "Scope", language: "Language", notes: "Notes" },
     previewNoNotes: "—",
-    actions: { whatsapp: "Send via WhatsApp", email: "Send by email", copy: "Copy brief", copied: "Copied", copyError: "Copy it manually" },
+    actions: { whatsapp: "Send via WhatsApp", email: "Send by email", copy: "Copy brief", copied: "Copied", copyError: "Copy it manually", reset: "Reset" },
+    referencePrefix: "Similar reference:",
     hint: "Nothing is sent automatically from this page — you press the send button.",
     summaryTitle: "New project brief — Ahmed Hamdy",
     mailSubject: "New project brief",
@@ -77,6 +80,15 @@ function labelFor(options: BriefOption[], id: string, lang: "ar" | "en") {
 const OPTION_BASE =
   "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt";
 
+const VALID_TYPES = new Set(BRIEF_TYPES.map((option) => option.id));
+const VALID_SCOPES = new Set(BRIEF_SCOPES.map((option) => option.id));
+
+interface BriefPresetDetail {
+  type?: string;
+  scopes?: string[];
+  ref?: string;
+}
+
 export default function ProjectBriefBuilder() {
   const lang = useLang();
   const copy = COPY[lang];
@@ -88,11 +100,56 @@ export default function ProjectBriefBuilder() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const resetTimer = useRef<number | null>(null);
 
+  // Apply presets from ?type=&scopes=&ref= or same-page service CTAs.
   useEffect(() => {
+    const applyPreset = (detail: BriefPresetDetail) => {
+      if (detail.type && VALID_TYPES.has(detail.type)) {
+        setType(detail.type);
+      }
+      if (Array.isArray(detail.scopes)) {
+        const filtered = detail.scopes.filter((id) => VALID_SCOPES.has(id));
+        if (filtered.length > 0) setScopes(filtered);
+      }
+      if (detail.ref) {
+        const matched = PROJECTS.find((project) => project.slug === detail.ref);
+        if (matched) {
+          setNotes(`${copy.referencePrefix} ${matched.name}`.slice(0, NOTES_MAX));
+        }
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const paramType = params.get("type") ?? undefined;
+    const paramScopes = params.get("scopes")?.split(",").filter(Boolean);
+    const paramRef = params.get("ref") ?? undefined;
+    if (paramType || paramScopes?.length || paramRef) {
+      applyPreset({ type: paramType, scopes: paramScopes, ref: paramRef });
+    }
+
+    const onSelect = (event: Event) => {
+      applyPreset((event as CustomEvent<BriefPresetDetail>).detail ?? {});
+    };
+    window.addEventListener("ah:brief-select", onSelect);
     return () => {
+      window.removeEventListener("ah:brief-select", onSelect);
       if (resetTimer.current) window.clearTimeout(resetTimer.current);
     };
-  }, []);
+  }, [copy.referencePrefix]);
+
+  const isDirty =
+    type !== BRIEF_DEFAULTS.type ||
+    language !== BRIEF_DEFAULTS.language ||
+    notes.length > 0 ||
+    scopes.length !== BRIEF_DEFAULTS.scopes.length ||
+    BRIEF_DEFAULTS.scopes.some((id) => !scopes.includes(id));
+
+  function handleReset() {
+    setType(BRIEF_DEFAULTS.type);
+    setScopes(BRIEF_DEFAULTS.scopes);
+    setLanguage(BRIEF_DEFAULTS.language);
+    setNotes("");
+    setCopyState("idle");
+  }
 
   const typeLabel = labelFor(BRIEF_TYPES, type, lang);
   const languageLabel = labelFor(BRIEF_LANGUAGES, language, lang);
@@ -415,7 +472,19 @@ export default function ProjectBriefBuilder() {
                       READY
                     </span>
                   </div>
-                  <h3 className="mt-3 text-2xl font-bold text-white">{copy.previewTitle}</h3>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <h3 className="text-2xl font-bold text-white">{copy.previewTitle}</h3>
+                    {isDirty && (
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white/70 transition-colors hover:border-white hover:text-white"
+                      >
+                        <RotateCcw className="size-3" aria-hidden="true" />
+                        {copy.actions.reset}
+                      </button>
+                    )}
+                  </div>
 
                   <dl className="mt-6 border-t border-white/15 text-sm" aria-live="polite">
                     <div className="grid grid-cols-[5rem_1fr] gap-4 border-b border-dashed border-white/15 py-3.5 sm:grid-cols-[7rem_1fr]">

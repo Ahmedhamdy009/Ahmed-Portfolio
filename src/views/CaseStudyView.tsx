@@ -10,6 +10,7 @@ import {
   Gauge,
 } from "lucide-react";
 import {
+  PROJECT_BRIEF_PRESETS,
   PROJECTS,
   PROJECT_FILTERS,
   projectImageUnoptimized,
@@ -96,10 +97,19 @@ export default function CaseStudyView({
 }) {
   const copy = COPY[lang];
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
+  const BackArrow = lang === "ar" ? ArrowRight : ArrowLeft;
   const arrowNudge = lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
   const isPlaceholder = projectImageUnoptimized(project.image);
   const pagePath = localeHref(lang, `/project/${project.slug}`);
   const hasBothMetrics = Boolean(project.metrics.score && project.metrics.load);
+  const preset = PROJECT_BRIEF_PRESETS[project.slug];
+  const briefHref = preset
+    ? `${localeHref(lang, "/")}?${new URLSearchParams({
+        type: preset.type,
+        scopes: preset.scopes.join(","),
+        ref: project.slug,
+      }).toString()}#brief`
+    : localeHref(lang, "/#brief");
 
   const chapters = [
     { meta: copy.challengeMeta, title: copy.challengeTitle, body: project.challenge[lang] },
@@ -309,7 +319,7 @@ export default function CaseStudyView({
                   </a>
                 )}
                 <Link
-                  href={localeHref(lang, "/#brief")}
+                  href={briefHref}
                   className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white"
                 >
                   {copy.briefCta}
@@ -482,7 +492,7 @@ export default function CaseStudyView({
                   href={localeHref(lang, "/projects")}
                   className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cobalt underline-offset-4 transition-colors hover:text-cobalt-hover hover:underline"
                 >
-                  <Arrow className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                  <BackArrow className="size-4 shrink-0" aria-hidden="true" />
                   {copy.backToAll}
                 </Link>
               </div>

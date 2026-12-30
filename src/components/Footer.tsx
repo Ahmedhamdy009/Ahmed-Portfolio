@@ -15,8 +15,6 @@ const COPY = {
     contact: "التواصل",
     socials: "المنصات",
     brief: "موجز المشروع",
-    projects: "كل المشاريع",
-    blog: "المدونة",
     switchLang: "English version",
     rights: "© 2026 أحمد حمدي. جميع الحقوق محفوظة.",
     top: "العودة للأعلى",
@@ -30,8 +28,6 @@ const COPY = {
     contact: "Contact",
     socials: "Social",
     brief: "Project brief",
-    projects: "All projects",
-    blog: "Blog",
     switchLang: "النسخة العربية",
     rights: "© 2026 Ahmed Hamdy. All rights reserved.",
     top: "Back to top",
@@ -119,7 +115,10 @@ export default function Footer() {
             {SERVICES.map((service) => (
               <li key={service.id}>
                 <Link
-                  href={localeHref(lang, "/#services")}
+                  href={`${localeHref(lang, "/")}?service=${service.id}#services`}
+                  onClick={() =>
+                    window.dispatchEvent(new CustomEvent("ah:open-service", { detail: service.id }))
+                  }
                   className="text-sm text-white/65 transition-colors hover:text-white"
                 >
                   {service.title[lang]}

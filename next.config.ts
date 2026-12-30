@@ -38,8 +38,17 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    // Keep Vercel preview deployments out of search results; production domain is indexable.
+    // Baseline security headers on every response, plus noindex on Vercel previews.
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: ".*\\.vercel\\.app" }],

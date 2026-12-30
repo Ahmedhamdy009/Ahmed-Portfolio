@@ -171,6 +171,26 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 180px 180px;
   }
+
+  /* Inline code chips inside bilingual technical articles. */
+  .prose-code {
+    display: inline-block;
+    border: 1px solid var(--color-hairline-strong);
+    background-color: var(--color-surface);
+    padding-inline: 0.375rem;
+    padding-block: 0.05rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    line-height: 1.5;
+    color: var(--color-ink);
+    vertical-align: baseline;
+  }
+
+  .on-dark .prose-code {
+    border-color: rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e3e8fa;
+  }
 }
 
 /* -------------------------------------------------------------------------- */

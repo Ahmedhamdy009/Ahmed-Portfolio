@@ -15,7 +15,7 @@ export function absoluteUrl(path: string) {
 
 /** Normalise a path to the trailing-slash form used across the site. */
 export function normalizePath(path: string) {
-  if (path === "/" ) return "/";
+  if (path === "/") return "/";
   if (path === "/en") return "/en/";
   return `/${path.replace(/^\/+|\/+$/g, "")}/`;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -17,7 +17,7 @@ import {
   ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
-import { SERVICES, type ServiceIcon } from "@/data/portfolio-data";
+import { SERVICE_BRIEF_PRESETS, SERVICES, type ServiceIcon } from "@/data/portfolio-data";
 import { useLang } from "@/components/MotionPrimitives";
 import { cn, localeHref } from "@/lib/utils";
 
@@ -67,6 +67,38 @@ export default function ServicesStage() {
   const [open, setOpen] = useState<number | null>(0);
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
   const arrowNudge = lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
+
+  // Open a specific service accordion when linked from the footer or ?service=<id>.
+  useEffect(() => {
+    const openById = (id: string | null) => {
+      if (!id) return;
+      const idx = SERVICES.findIndex((service) => service.id === id);
+      if (idx !== -1) setOpen(idx);
+    };
+    openById(new URLSearchParams(window.location.search).get("service"));
+    const onOpenService = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      openById(detail);
+    };
+    window.addEventListener("ah:open-service", onOpenService);
+    return () => window.removeEventListener("ah:open-service", onOpenService);
+  }, []);
+
+  function buildBriefHref(serviceId: string) {
+    const preset = SERVICE_BRIEF_PRESETS[serviceId];
+    if (!preset) return localeHref(lang, "/#brief");
+    const params = new URLSearchParams({
+      type: preset.type,
+      scopes: preset.scopes.join(","),
+    });
+    return `${localeHref(lang, "/")}?${params.toString()}#brief`;
+  }
+
+  function handleRequestService(serviceId: string) {
+    const preset = SERVICE_BRIEF_PRESETS[serviceId];
+    if (!preset) return;
+    window.dispatchEvent(new CustomEvent("ah:brief-select", { detail: preset }));
+  }
 
   return (
     <section id="services" className="section-pad scroll-mt-20 border-b border-hairline">
@@ -203,7 +235,8 @@ export default function ServicesStage() {
 
                         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                           <Link
-                            href={localeHref(lang, "/#brief")}
+                            href={buildBriefHref(item.id)}
+                            onClick={() => handleRequestService(item.id)}
                             className="group inline-flex h-11 items-center gap-2 rounded-full bg-cobalt px-5 text-sm font-semibold text-white transition-colors hover:bg-ink"
                           >
                             {copy.cta}

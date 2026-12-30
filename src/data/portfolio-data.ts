@@ -737,6 +737,29 @@ export const BRIEF_DEFAULTS = {
   language: "ar",
 };
 
+/** Maps each service ID to the matching preset inside ProjectBriefBuilder. */
+export const SERVICE_BRIEF_PRESETS: Record<string, { type: string; scopes: string[] }> = {
+  "custom-wordpress": { type: "website", scopes: ["theme", "acf"] },
+  woocommerce: { type: "woocommerce", scopes: ["theme", "store", "orders"] },
+  elementor: { type: "website", scopes: ["uiux", "theme"] },
+  redesign: { type: "redesign", scopes: ["uiux", "performance", "seo"] },
+  performance: { type: "performance", scopes: ["performance"] },
+  seo: { type: "performance", scopes: ["seo"] },
+  figma: { type: "figma", scopes: ["uiux", "theme"] },
+  frontend: { type: "website", scopes: ["uiux", "performance"] },
+};
+
+/** Maps each project slug to the matching preset inside ProjectBriefBuilder. */
+export const PROJECT_BRIEF_PRESETS: Record<string, { type: string; scopes: string[] }> = {
+  "one-shop": { type: "woocommerce", scopes: ["theme", "store", "orders"] },
+  "aurelia-estates": { type: "real-estate", scopes: ["theme", "acf", "performance"] },
+  "elysium-villas": { type: "real-estate", scopes: ["theme", "acf", "performance"] },
+  "aglow-shop": { type: "woocommerce", scopes: ["theme", "store"] },
+  realtor: { type: "real-estate", scopes: ["theme", "acf", "bilingual"] },
+  "kronos-labs": { type: "woocommerce", scopes: ["theme", "acf", "store"] },
+  "velvet-aurelia": { type: "restaurant", scopes: ["uiux", "theme", "orders"] },
+};
+
 /* -------------------------------------------------------------------------- */
 /*  Blog (exactly 2 articles, inventory slugs preserved)                      */
 /* -------------------------------------------------------------------------- */
@@ -754,6 +777,7 @@ export interface BlogPost {
   readingTime: Localized;
   /** Shown only where the inventory specifies it (English version v1.2.0). */
   version?: Partial<Record<Lang, string>>;
+  keywords: string[];
   cover: string;
   coverAlt: Localized;
   intro: Localized;
@@ -776,13 +800,22 @@ export const BLOG_POSTS: BlogPost[] = [
       "Security is not a plugin you install once — it is an architecture. A practical, layer-by-layer blueprint: access control, code hygiene, edge rules, monitoring, and recovery."
     ),
     readingTime: L("8 دقائق قراءة", "8 min read"),
+    keywords: [
+      "WordPress Security",
+      "Defense in Depth",
+      "Hardening",
+      "WAF",
+      "WooCommerce",
+      "Least Privilege",
+      "Backup & Recovery",
+    ],
     cover: "/images/blog/wp-security-architect.svg",
     coverAlt: L(
       "غلاف مقال مهندس أمان ووردبريس — خمس طبقات حماية",
       "Cover graphic for the WordPress Security Architect article — five protection layers"
     ),
     intro: L(
-      "معظم اختراقات ووردبريس لا تحدث لأن المهاجم عبقرية نادرة، بل لأن طبقة واحدة فقط كانت تحمل العبء كله. مهندس الأمان يتعامل مع الموقع كنظام طبقات: الهوية، الكود، الحافة، سلسلة التوريد، ثم الاستعادة. هذا الدليل يرتّب العمل على هذه الطبقات بالترتيب الذي يقلّل المخاطر بأقل تعقيد ممكن.",
+      "معظم اختراقات ووردبريس لا تحدث لأن المهاجم عبقري نادر، بل لأن طبقة واحدة فقط كانت تحمل العبء كله. مهندس الأمان يتعامل مع الموقع كنظام طبقات: الهوية، الكود، الحافة، سلسلة التوريد، ثم الاستعادة. هذا الدليل يرتّب العمل على هذه الطبقات بالترتيب الذي يقلّل المخاطر بأقل تعقيد ممكن.",
       "Most WordPress breaches do not happen because an attacker is unusually brilliant. They happen because a single layer was carrying the whole load. A security architect treats the site as a stack of layers — identity, code, edge, supply chain, and recovery. This guide orders the work along those layers, reducing risk with the least possible complexity."
     ),
     sections: [
@@ -803,12 +836,12 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الطبقة الأولى — الهوية والتحكم في الوصول", "Layer 1 — Identity & access control"),
         paragraphs: [
           L(
-            "أقل الصلاحيات هي أرخص إجراء أمني ستنفّذه على الإطلاق. استبدل بمنح دور «محرر» للجميع صلاحيات محددة لكل شخص، وفرّض كلمات مرور قوية مع مصادقة ثنائية لكل حساب إداري، ولا تُبقِ اسم المستخدم الافتراضي admin. فعّل تحديد محاولات الدخول، وانتهاء الجلسات الخاملة، وتسجيل الخروج الإجباري عند تغيير كلمة المرور.",
-            "Least privilege is the cheapest security control you will ever ship. Replace blanket editor roles with explicit capabilities, enforce strong passwords with two-factor authentication on every administrator account, and retire the default admin username. Add login-attempt throttling, idle-session expiry, and forced logout on password change."
+            "أقل الصلاحيات هي أرخص إجراء أمني ستنفّذه على الإطلاق. استبدل بمنح دور «محرر» للجميع صلاحيات محددة لكل شخص، وافرض كلمات مرور قوية مع مصادقة ثنائية لكل حساب إداري، ولا تُبقِ اسم المستخدم الافتراضي `admin`. فعّل تحديد محاولات الدخول، وانتهاء الجلسات الخاملة، وتسجيل الخروج الإجباري عند تغيير كلمة المرور.",
+            "Least privilege is the cheapest security control you will ever ship. Replace blanket editor roles with explicit capabilities, enforce strong passwords with two-factor authentication on every administrator account, and retire the default `admin` username. Add login-attempt throttling, idle-session expiry, and forced logout on password change."
           ),
           L(
-            "في متاجر WooCommerce تحديدًا، افصل حسابات العملاء عن حسابات الفريق وراجع قائمة المستخدمين بجدول ثابت. وإذا حدث أي تسريب محتمل، بدّل مفاتيح الأمان في wp-config.php عبر الأمر wp config shuffle-salts ثم أجبر جميع المستخدمين على إعادة تسجيل الدخول.",
-            "In WooCommerce stores especially, keep customer accounts separate from staff accounts and review the user list on a fixed schedule. If any leak is suspected, rotate the security keys and salts in wp-config.php with wp config shuffle-salts, then force every user to sign in again."
+            "في متاجر WooCommerce تحديدًا، افصل حسابات العملاء عن حسابات الفريق وراجع قائمة المستخدمين بجدول ثابت. وإذا حدث أي تسريب محتمل، بدّل مفاتيح الأمان في `wp-config.php` عبر الأمر `wp config shuffle-salts` ثم أجبر جميع المستخدمين على إعادة تسجيل الدخول.",
+            "In WooCommerce stores especially, keep customer accounts separate from staff accounts and review the user list on a fixed schedule. If any leak is suspected, rotate the security keys and salts in `wp-config.php` with `wp config shuffle-salts`, then force every user to sign in again."
           ),
         ],
       },
@@ -816,12 +849,12 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الطبقة الثانية — نظافة الكود وقاعدة البيانات", "Layer 2 — Code & database hygiene"),
         paragraphs: [
           L(
-            "معظم الاختراقات تصل عبر كود يثق بمدخلات المستخدم. في الثيمات والإضافات المخصصة: هوّن المخرجات عند الطباعة (esc_html، esc_attr، esc_url، wp_kses_post)، ونقِّ المدخلات عند الاستقبال (sanitize_text_field، absint)، وتحقّق من النية عبر nonce وصلاحية current_user_can قبل أي عملية كتابة.",
-            "Most breaches arrive through code that trusts user input. In custom themes and plugins: escape on output (esc_html, esc_attr, esc_url, wp_kses_post), sanitize on input (sanitize_text_field, absint), and verify intent with a nonce plus current_user_can() before any write."
+            "معظم الاختراقات تصل عبر كود يثق بمدخلات المستخدم. في القوالب والإضافات المخصصة: هرّب المخرجات عند الطباعة (`esc_html`، `esc_attr`، `esc_url`، `wp_kses_post`)، ونقِّ المدخلات عند الاستقبال (`sanitize_text_field`، `absint`)، وتحقّق من النية عبر `nonce` وصلاحية `current_user_can()` قبل أي عملية كتابة.",
+            "Most breaches arrive through code that trusts user input. In custom themes and plugins: escape on output (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`), sanitize on input (`sanitize_text_field`, `absint`), and verify intent with a `nonce` plus `current_user_can()` before any write."
           ),
           L(
-            "لا تُدخل المتغيرات مباشرة في استعلامات SQL أبدًا؛ استخدم wpdb->prepare دائمًا. وعلى مستوى قاعدة البيانات: احذف الثيمات والإضافات غير المستخدمة، أزل نسخ التجربة المنسية، وأوقف محرر الملفات في بيئة الإنتاج عبر DISALLOW_FILE_EDIT.",
-            "Never interpolate variables into SQL — always go through $wpdb->prepare(). At the database level, delete unused themes and plugins, remove forgotten staging copies, and disable the file editor in production with DISALLOW_FILE_EDIT."
+            "لا تُدخل المتغيرات مباشرة في استعلامات SQL أبدًا؛ استخدم `$wpdb->prepare()` دائمًا. وعلى مستوى قاعدة البيانات: احذف القوالب والإضافات غير المستخدمة، أزل نسخ التجربة المنسية، وأوقف محرر الملفات في بيئة الإنتاج عبر `DISALLOW_FILE_EDIT`.",
+            "Never interpolate variables into SQL — always go through `$wpdb->prepare()`. At the database level, delete unused themes and plugins, remove forgotten staging copies, and disable the file editor in production with `DISALLOW_FILE_EDIT`."
           ),
         ],
       },
@@ -829,12 +862,12 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الطبقة الثالثة — الحافة والسيرفر", "Layer 3 — The edge & the server"),
         paragraphs: [
           L(
-            "نادرًا ما يكون ووردبريس نفسه خط الدفاع الأول. أنهِ الاتصال عبر TLS حديث مع HSTS، وأضف ترويسات أمان مثل Content-Security-Policy (ابدأ بوضع التقرير فقط)، وX-Content-Type-Options، وReferrer-Policy. امنع XML-RPC وتنفيذ ملفات PHP داخل مجلد uploads عبر قواعد السيرفر، وأضف تحديدًا لمعدل الطلبات وجدار حماية تطبيقات على الحافة.",
-            "WordPress itself is rarely the right first line of defence. Terminate TLS with modern protocols and HSTS, add security headers such as Content-Security-Policy (start in report-only mode), X-Content-Type-Options, and Referrer-Policy. Block XML-RPC and PHP execution inside uploads through web-server rules, and add rate limiting plus a WAF at the edge."
+            "نادرًا ما يكون ووردبريس نفسه خط الدفاع الأول. أنهِ الاتصال عبر TLS حديث مع HSTS، وأضف ترويسات أمان مثل `Content-Security-Policy` (ابدأ بوضع التقرير فقط)، و`X-Content-Type-Options`، و`Referrer-Policy`. امنع `XML-RPC` وتنفيذ ملفات PHP داخل مجلد `uploads` عبر قواعد السيرفر، وأضف تحديدًا لمعدل الطلبات وجدار حماية تطبيقات على الحافة.",
+            "WordPress itself is rarely the right first line of defence. Terminate TLS with modern protocols and HSTS, add security headers such as `Content-Security-Policy` (start in report-only mode), `X-Content-Type-Options`, and `Referrer-Policy`. Block `XML-RPC` and PHP execution inside `uploads` through web-server rules, and add rate limiting plus a WAF at the edge."
           ),
           L(
-            "إذا كان الموقع خلف Cloudflare أو وسيط Node/Vercel، طبّق القواعد نفسها هناك حتى لا يصل زحف البوتات إلى PHP أصلًا. أما صلاحيات الملفات فتبقى محافظة: 644 للملفات، و755 للمجلدات، وwp-config.php أشد تقييدًا من الجميع.",
-            "If the site sits behind Cloudflare or a Node/Vercel proxy, enforce the same rules there so bot traffic never reaches PHP. File permissions stay conservative: 644 for files, 755 for directories, and wp-config.php tighter than everything else."
+            "إذا كان الموقع خلف Cloudflare أو وسيط Node/Vercel، طبّق القواعد نفسها هناك حتى لا يصل زحف البوتات إلى PHP أصلًا. أما صلاحيات الملفات فتبقى محافظة: `644` للملفات، و`755` للمجلدات، و`wp-config.php` أشد تقييدًا من الجميع.",
+            "If the site sits behind Cloudflare or a Node/Vercel proxy, enforce the same rules there so bot traffic never reaches PHP. File permissions stay conservative: `644` for files, `755` for directories, and `wp-config.php` tighter than everything else."
           ),
         ],
       },
@@ -842,7 +875,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الطبقة الرابعة — سلسلة التوريد والتحديثات", "Layer 4 — Supply chain & updates"),
         paragraphs: [
           L(
-            "كل إضافة أو ثيمة هي كود طرف ثالث يعمل بصلاحيات قاعدة بياناتك. احتفظ بمكدس قصير ومراجَع، وتابع تاريخ آخر تحديث لكل امتداد، واحذف كل ما لا يُستخدم فعلًا. طبّق تحديثات النواة والثيمات والإضافات وفق جدول منتظم مع نسخة احتياطية تلقائية قبل كل جولة.",
+            "كل إضافة أو قالب هو كود طرف ثالث يعمل بصلاحيات قاعدة بياناتك. احتفظ بمكدس قصير ومراجَع، وتابع تاريخ آخر تحديث لكل امتداد، واحذف كل ما لا يُستخدم فعلًا. طبّق تحديثات النواة والقوالب والإضافات وفق جدول منتظم مع نسخة احتياطية تلقائية قبل كل جولة.",
             "Every plugin and theme is third-party code running with your database credentials. Keep a short, reviewed stack, track each extension's last update, and remove anything that is not genuinely in use. Apply core, theme, and plugin updates on a schedule, with an automatic backup taken before every run."
           ),
           L(
@@ -855,12 +888,12 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الطبقة الخامسة — المراقبة والنسخ والاستعادة", "Layer 5 — Monitoring, backup & recovery"),
         paragraphs: [
           L(
-            "الوقاية قد تفشل يومًا ما، والاستعادة هي ما يحدد حجم الخسارة. سجّل عمليات الدخول الناجحة وتغييرات الصلاحيات، ونبّه على أي ملفات جديدة داخل uploads أو ارتفاع مفاجئ في محاولات الدخول الفاشلة، وافحص الملفات وقاعدة البيانات دوريًا.",
-            "Prevention eventually fails; recovery decides how badly. Log successful logins and permission changes, alert on new files inside uploads or spikes in failed logins, and scan both files and database on a regular cadence."
+            "الوقاية قد تفشل يومًا ما، والاستعادة هي ما يحدد حجم الخسارة. سجّل عمليات الدخول الناجحة وتغييرات الصلاحيات، ونبّه على أي ملفات جديدة داخل `uploads` أو ارتفاع مفاجئ في محاولات الدخول الفاشلة، وافحص الملفات وقاعدة البيانات دوريًا.",
+            "Prevention eventually fails; recovery decides how badly. Log successful logins and permission changes, alert on new files inside `uploads` or spikes in failed logins, and scan both files and database on a regular cadence."
           ),
           L(
-            "احتفظ بنسخ احتياطية آلية خارج الخادم وفق مبدأ 3-2-1، والأهم: جرّب استعادة نسخة واحدة على بيئة نظيفة وسجّل الوقت الذي استغرقته. النسخة التي لم تُستعَد قط مجرد أمنية. أبقِ أيضًا خطة حادثة من صفحة واحدة: عزل، تدوير بيانات الدخول والمفاتيح، استعادة أو ترقيع، مراجعة السجلات، ثم توثيق الدرس.",
-            "Keep automated off-site backups on the 3-2-1 principle — and, most importantly, restore one into a clean environment and time it. A backup you have never restored is just a hope. Keep a one-page incident runbook too: isolate, rotate credentials and salts, restore or patch, review logs, and document the lesson."
+            "احتفظ بنسخ احتياطية آلية خارج الخادم وفق مبدأ `3-2-1`، والأهم: جرّب استعادة نسخة واحدة على بيئة نظيفة وسجّل الوقت الذي استغرقته. النسخة التي لم تُستعَد قط مجرد أمنية. أبقِ أيضًا خطة حادثة من صفحة واحدة: عزل، تدوير بيانات الدخول والمفاتيح، استعادة أو ترقيع، مراجعة السجلات، ثم توثيق الدرس.",
+            "Keep automated off-site backups on the `3-2-1` principle — and, most importantly, restore one into a clean environment and time it. A backup you have never restored is just a hope. Keep a one-page incident runbook too: isolate, rotate credentials and salts, restore or patch, review logs, and document the lesson."
           ),
         ],
       },
@@ -868,9 +901,9 @@ export const BLOG_POSTS: BlogPost[] = [
     checklistTitle: L("قائمة تحقق سريعة", "Quick architecture checklist"),
     checklist: [
       L("مصادقة ثنائية لكل حسابات الإدارة وأقل صلاحيات ممكنة", "2FA on every admin account and least-privilege roles"),
-      L("nonce وفحص صلاحيات قبل كل عملية كتابة", "Nonce and capability checks on every write"),
-      L("wpdb->prepare في كل استعلام SQL", "$wpdb->prepare() on every SQL query"),
-      L("تعطيل محرر الملفات ومنع تنفيذ PHP داخل uploads", "File editor disabled and PHP execution blocked in uploads"),
+      L("`nonce` وفحص صلاحيات قبل كل عملية كتابة", "`nonce` and capability checks on every write"),
+      L("`$wpdb->prepare()` في كل استعلام SQL", "`$wpdb->prepare()` on every SQL query"),
+      L("تعطيل محرر الملفات ومنع تنفيذ PHP داخل `uploads`", "File editor disabled and PHP execution blocked in `uploads`"),
       L("جدار حماية على الحافة + تحديد معدل الطلبات + ترويسات أمان", "Edge WAF, rate limiting, and security headers"),
       L("مكدس إضافات قصير ومراجَع مع تحديثات تلقائية للرقع", "Short, reviewed plugin stack with automatic patch updates"),
       L("نسخ احتياطية خارجية + اختبار استعادة موثّق", "Off-site backups plus a documented restore test"),
@@ -891,6 +924,15 @@ export const BLOG_POSTS: BlogPost[] = [
     ),
     readingTime: L("9 دقائق قراءة", "9 min read"),
     version: { en: "v1.2.0" },
+    keywords: [
+      "Elementor Pro",
+      "WordPress Architecture",
+      "ACF Pro",
+      "Custom Widgets",
+      "Flexbox & Grid Containers",
+      "Core Web Vitals",
+      "Design Tokens",
+    ],
     cover: "/images/blog/wp-elementor-architect.svg",
     coverAlt: L(
       "غلاف مقال مهندس Elementor — نظام حاويات ورموز تصميمية",
@@ -905,8 +947,8 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("اعتبر Elementor نظام تصميم، لا لوحة رسم", "Treat Elementor as a design system, not a canvas"),
         paragraphs: [
           L(
-            "قبل بناء أول صفحة، ثبّت النظام في إعدادات الموقع (Site Settings): ألوان عامة بأسماء دلالية مثل ink وmuted وaccent وsurface، وخطوط عامة بمقاسات هرمية واضحة، ومسافات موحدة. عندما يشير كل عنوان وزر وقسم إلى رمز عام، يتحول تغيير الهوية إلى دقائق بدل أيام من البحث والاستبدال.",
-            "Before building the first page, lock the system in Site Settings: global colours with semantic names such as ink, muted, accent, and surface; global fonts on a clear type ramp; and consistent spacing. When every heading, button, and section references a global token, a rebrand becomes minutes instead of days of find-and-replace."
+            "قبل بناء أول صفحة، ثبّت النظام في إعدادات الموقع (Site Settings): ألوان عامة بأسماء دلالية مثل `ink` و`muted` و`accent` و`surface`، وخطوط عامة بمقاسات هرمية واضحة، ومسافات موحدة. عندما يشير كل عنوان وزر وقسم إلى رمز عام، يتحول تغيير الهوية إلى دقائق بدل أيام من البحث والاستبدال.",
+            "Before building the first page, lock the system in Site Settings: global colours with semantic names such as `ink`, `muted`, `accent`, and `surface`; global fonts on a clear type ramp; and consistent spacing. When every heading, button, and section references a global token, a rebrand becomes minutes instead of days of find-and-replace."
           ),
           L(
             "امنع الألوان المكتوبة يدويًا داخل الويدجات. إن احتجت لونًا استثنائيًا مرة واحدة، أعطه اسمًا ووثّق سببه حتى لا يتحول لاحقًا إلى لغز تصميمي.",
@@ -918,21 +960,21 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الحاويات أولًا — Containers في كل مكان", "Containers all the way down"),
         paragraphs: [
           L(
-            "يعتمد Elementor الحديث على حاويات Flexbox وGrid. استخدم حاوية واحدة عليا لكل صفحة بعرض أقصى ثابت، ولا تُداخل الحاويات إلا عندما يتطلب التخطيط ذلك فعلًا، واجعل أقصى عمق ثلاث مستويات. Grid للشبكات والمعارض، وFlexbox للصفوف والمكدسات.",
+            "يعتمد Elementor الحديث على حاويات Flexbox وGrid. استخدم حاوية واحدة عليا لكل صفحة بعرض أقصى ثابت، ولا تُداخل الحاويات إلا عندما يتطلب التخطيط ذلك فعلًا، واجعل أقصى عمق ثلاثة مستويات. Grid للشبكات والمعارض، وFlexbox للصفوف والمكدسات.",
             "Modern Elementor runs on Flexbox and Grid containers. Use one top-level container per page with a consistent max-width, nest only when the layout genuinely requires it, and cap depth at three levels. Grid for card grids and galleries; Flexbox for rows and stacks."
           ),
           L(
-            "أعطِ كل حاوية وسم HTML دلاليًا صحيحًا (header، main، section، article، footer) مع الدور المناسب، حتى تسير الوصولية ومحركات البحث مع الهيكلة بدل أن تحارباها. الحاوية الأنيقة تقرأها شجرة العناصر كما يقرأها المتصفح.",
-            "Give every container the correct semantic HTML tag — header, main, section, article, footer — with the right landmark role, so accessibility and SEO follow the structure instead of fighting it. A tidy container reads the same in the Navigator tree as it does in the browser."
+            "أعطِ كل حاوية وسم HTML دلاليًا صحيحًا (`header`، `main`، `section`، `article`، `footer`) مع الدور المناسب، حتى تسير الوصولية ومحركات البحث مع الهيكلة بدل أن تحارباها. الحاوية الأنيقة تقرأها شجرة العناصر كما يقرأها المتصفح.",
+            "Give every container the correct semantic HTML tag — `header`, `main`, `section`, `article`, `footer` — with the right landmark role, so accessibility and SEO follow the structure instead of fighting it. A tidy container reads the same in the Navigator tree as it does in the browser."
           ),
         ],
       },
       {
-        heading: L("الويدجات المخصصة — طوّر ولا تلتوي على الأدوات", "Custom widgets: extend, do not hack"),
+        heading: L("الويدجات المخصصة — طوّر ولا تتحايل على الأدوات", "Custom widgets: extend, do not hack"),
         paragraphs: [
           L(
-            "عندما يحتاج التصميم إلى شيء لا يوفره Elementor جاهزًا، اكتب ويدجت مخصصة بدل تكديس الشورت كودات والتضمينات. ورّث الصنف من Widget_Base، وافصل عناصر التحكم بين المحتوى والتنسيق، واهرب المخرجات بأمان، واحمّل ملفات CSS وJS الخاصة بالويدجت فقط عند ظهورها عبر get_style_depends وget_script_depends.",
-            "When a design needs something Elementor does not ship, write a custom widget instead of stacking shortcodes and embeds. Extend Widget_Base, define content and style controls separately, escape the output, and enqueue the widget's CSS and JS only when it renders through get_style_depends() and get_script_depends()."
+            "عندما يحتاج التصميم إلى شيء لا يوفره Elementor جاهزًا، اكتب ويدجت مخصصة بدل تكديس الشورت كودات والتضمينات. ورّث الصنف من `Widget_Base`، وافصل عناصر التحكم بين المحتوى والتنسيق، وهرّب المخرجات بأمان، واحمّل ملفات CSS وJS الخاصة بالويدجت فقط عند ظهورها عبر `get_style_depends()` و`get_script_depends()`.",
+            "When a design needs something Elementor does not ship, write a custom widget instead of stacking shortcodes and embeds. Extend `Widget_Base`, define content and style controls separately, escape the output, and enqueue the widget's CSS and JS only when it renders through `get_style_depends()` and `get_script_depends()`."
           ),
           L(
             "أبقِ كود PHP للويدجت صغيرًا وترميزه دلاليًا، وضع الحسابات الثقيلة في دالة عرض قابلة لإعادة الاستخدام داخل حلقات العرض وطلبات AJAX. في مشروع Elysium Villas ساعدت 26 ويدجت Elementor مخصصة متصلة بحقول ACF على إبقاء كل وحدات العقارات قابلة للتعديل من اللوحة دون لمس الكود.",
@@ -957,8 +999,8 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("ضوابط الأداء — السرعة ليست صدفة", "Performance guardrails — speed is not an accident"),
         paragraphs: [
           L(
-            "سهولة Elementor قد تتحول إلى تضخم سريع. طبّق قائمة قصيرة: فعّل تحسين تحميل الأصول وأوقف الخطوط والأيقونات الافتراضية غير المستخدمة، وجرّب تحسين بنية DOM بعد المراجعة البصرية، وحمّل الصور والفيديو تحت الطية بشكل مؤجل بصيغ WebP/AVIF وأبعاد صريحة، وأبعد الفيديو الخلفي والسلايدرز الثقيلة عن المسار الحرج.",
-            "Elementor's convenience can bloat a page quickly. Enforce a short list: enable improved asset loading and drop unused default fonts and icons; trial the optimized DOM experiment after visual QA; lazy-load below-the-fold images and media in WebP/AVIF at explicit dimensions; and keep background video and heavy sliders off the critical path."
+            "سهولة Elementor قد تتحول إلى تضخم سريع. طبّق قائمة قصيرة: فعّل تحسين تحميل الأصول وأوقف الخطوط والأيقونات الافتراضية غير المستخدمة، وجرّب تحسين بنية DOM بعد المراجعة البصرية، وحمّل الصور والفيديو تحت الطية بشكل مؤجل بصيغ `WebP`/`AVIF` وأبعاد صريحة، وأبعد الفيديو الخلفي والسلايدرز الثقيلة عن المسار الحرج.",
+            "Elementor's convenience can bloat a page quickly. Enforce a short list: enable improved asset loading and drop unused default fonts and icons; trial the optimized DOM experiment after visual QA; lazy-load below-the-fold images and media in `WebP`/`AVIF` at explicit dimensions; and keep background video and heavy sliders off the critical path."
           ),
           L(
             "راقب الإضافات التي تضيف كل واحدة منها CSS وJS خاصًا بها، وقِس النتيجة قبل وبعد عبر Lighthouse أو PageSpeed Insights مع اعتبار 95+ هدفًا. مشاريع مبنية بهذه الطريقة سجّلت 99% وتحميل 0.7 ثانية في Elysium Villas، و99/100 وتحميل 0.8 ثانية في Velvet Aurelia.",
@@ -970,12 +1012,12 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: L("الإصدارات والتسليم (v1.2.0)", "Versioning & hand-off (v1.2.0)"),
         paragraphs: [
           L(
-            "موقع Elementor Pro المرخّص منتج يحتاج إصدارات. احفظ الثيم الابنة والويدجات المخصصة في مستودع GitHub، ومرّر التغييرات عبر CI، وطابق قوالب الإنتاج في بيئة تجربة. وثّق الألوان والخطوط العامة وأسماء الويدجات وخريطة القوالب، وسجّل فيديو شرح قصيرًا للإدارة يمكّن العميل من التعديل بأمان.",
+            "موقع Elementor Pro المرخّص منتج يحتاج إصدارات. احفظ القالب الابن والويدجات المخصصة في مستودع GitHub، ومرّر التغييرات عبر CI، وطابق قوالب الإنتاج في بيئة تجربة. وثّق الألوان والخطوط العامة وأسماء الويدجات وخريطة القوالب، وسجّل فيديو شرح قصيرًا للإدارة يمكّن العميل من التعديل بأمان.",
             "A licensed Elementor Pro site is a product; version it. Keep the child theme and custom widgets in a GitHub repository, ship changes through CI, and mirror production templates in staging. Document global colours, fonts, widget names, and which template controls which page, and record a short admin explainer video so the client can edit safely."
           ),
           L(
-            "مع كل مراجعة — وهذه النسخة v1.2.0 واحدة منها — دقّق مكتبة الويدجات بحثًا عن غير المستخدم، وأعد اختبار Core Web Vitals على الهاتف، وتأكد أن حالات الوصولية (التركيز، التباين، التسميات) ما زالت تمر.",
-            "On every revision — this v1.2.0 included — audit the widget library for anything unused, re-test Core Web Vitals on mobile, and confirm accessibility states (focus, contrast, labels) still pass."
+            "مع كل مراجعة — وهذه النسخة `v1.2.0` واحدة منها — دقّق مكتبة الويدجات بحثًا عن غير المستخدم، وأعد اختبار Core Web Vitals على الهاتف، وتأكد أن حالات الوصولية (التركيز، التباين، التسميات) ما زالت تمر.",
+            "On every revision — this `v1.2.0` included — audit the widget library for anything unused, re-test Core Web Vitals on mobile, and confirm accessibility states (focus, contrast, labels) still pass."
           ),
         ],
       },
@@ -987,8 +1029,8 @@ export const BLOG_POSTS: BlogPost[] = [
       L("ويدجت مخصصة لكل عنصر يتكرر أكثر من مرة", "A custom widget for anything reused more than once"),
       L("حقول ACF ديناميكية مع حالات فراغ أنيقة", "Dynamic ACF fields with graceful empty states"),
       L("تحميل الأصول فقط في الصفحات التي تستخدم الويدجت", "Assets loaded only where the widget renders"),
-      L("صيغ WebP/AVIF وأبعاد صريحة وتحميل مؤجل تحت الطية", "WebP/AVIF, explicit dimensions, and below-the-fold lazy loading"),
-      L("Git وبيئة تجربة لتغييرات الثيم والويدجات", "Git and staging for theme and widget changes"),
+      L("صيغ `WebP`/`AVIF` وأبعاد صريحة وتحميل مؤجل تحت الطية", "`WebP`/`AVIF`, explicit dimensions, and below-the-fold lazy loading"),
+      L("Git وبيئة تجربة لتغييرات القالب والويدجات", "Git and staging for theme and widget changes"),
       L("فيديو شرح للإدارة وخريطة قوالب موثقة", "Admin explainer video and a documented template map"),
     ],
     related: ["wp-security-architect"],

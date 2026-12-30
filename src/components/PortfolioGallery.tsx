@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -36,6 +36,8 @@ const COPY = {
     results: (count: string) => `${count} مشاريع معروضة`,
     empty: "لا توجد مشاريع في هذه الفئة.",
     homeMeta: "04 / 07 — المعروضة في الرئيسية",
+    homeMetaPrefix: "04 / 07",
+    homeMetaSuffix: "المعروضة في الرئيسية",
   },
   en: {
     index: "01",
@@ -51,6 +53,8 @@ const COPY = {
     results: (count: string) => `${count} projects shown`,
     empty: "No projects in this category.",
     homeMeta: "04 / 07 — shown on the homepage",
+    homeMetaPrefix: "04 / 07",
+    homeMetaSuffix: "shown on the homepage",
   },
 } as const;
 
@@ -175,9 +179,29 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   );
 }
 
+const VALID_FILTERS = new Set<string>(PROJECT_FILTERS.map((option) => option.id));
+
 export default function PortfolioGallery({ variant }: { variant: "home" | "archive" }) {
   const lang = useLang();
   const [filter, setFilter] = useState<ProjectFilterId>("all");
+
+  // Sync archive filter with ?category= so filtered archive links can be shared.
+  useEffect(() => {
+    if (variant !== "archive") return;
+    const param = new URLSearchParams(window.location.search).get("category");
+    if (param && VALID_FILTERS.has(param)) {
+      setFilter(param as ProjectFilterId);
+    }
+  }, [variant]);
+
+  function selectFilter(next: ProjectFilterId) {
+    setFilter(next);
+    if (variant !== "archive") return;
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("category");
+    else url.searchParams.set("category", next);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }
 
   const visible = useMemo(
     () =>
@@ -203,7 +227,12 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                 <span className="size-2.5 shrink-0 bg-cobalt" aria-hidden="true" />
                 {copy.eyebrow}
               </p>
-              <p className="text-xs text-muted">{copy.homeMeta}</p>
+              <p className="text-xs text-muted">
+                <bdi dir="ltr" className="font-mono">
+                  {copy.homeMetaPrefix}
+                </bdi>{" "}
+                — {copy.homeMetaSuffix}
+              </p>
             </div>
             <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
               <h2
@@ -330,7 +359,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   </div>
                 </div>
 
-                <div className="col-span-7 min-w-0 md:col-span-6">
+                <div className="col-span-7 min-w-0 md:col-span-5">
                   <h3
                     className={cn(
                       "text-xl font-bold leading-tight text-ink transition-colors duration-300 group-hover:text-cobalt md:text-[1.75rem]",
@@ -349,10 +378,29 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   <p className="mt-1.5 text-xs font-semibold text-cobalt">
                     {project.categories.map((category) => FILTER_LABEL[category][lang]).join(" · ")}
                   </p>
+                  {(project.metrics.score || project.metrics.load) && (
+                    <div
+                      className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted md:hidden"
+                      dir="ltr"
+                    >
+                      {project.metrics.score && (
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                          <span className="size-1.5 rounded-full bg-emerald" aria-hidden="true" />
+                          {project.metrics.score}
+                        </span>
+                      )}
+                      {project.metrics.load && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="size-3" aria-hidden="true" />
+                          {project.metrics.load}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div
-                  className="col-span-1 hidden flex-col gap-1.5 font-mono text-[11px] text-muted md:flex"
+                  className="col-span-2 hidden flex-col gap-1.5 font-mono text-xs text-muted md:flex"
                   dir="ltr"
                 >
                   {project.metrics.score && (
@@ -363,7 +411,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   )}
                   {project.metrics.load && (
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="size-3" aria-hidden="true" />
+                      <Clock className="size-3.5" aria-hidden="true" />
                       {project.metrics.load}
                     </span>
                   )}
@@ -423,7 +471,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   key={option.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setFilter(option.id)}
+                  onClick={() => selectFilter(option.id)}
                   className={cn(
                     "relative inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
                     active

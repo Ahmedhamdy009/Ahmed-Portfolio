@@ -1,15 +1,19 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
 import { BRAND, type BlogPost, type Lang } from "@/data/portfolio-data";
 import { absoluteUrl } from "@/lib/seo";
-import { cn, localeHref } from "@/lib/utils";
+import { cn, localeHref, pad2 } from "@/lib/utils";
 import { Breadcrumbs, PageCta } from "@/views/shared";
 
 const COPY = {
   ar: {
     home: "الرئيسية",
     blog: "المدونة",
+    toc: "محتويات المقال",
+    tocMeta: "INDEX",
+    backToAll: "كل المقالات",
     next: "اقرأ أيضًا",
     authorRole: "WordPress & Frontend Developer",
     meta: "ARTICLE",
@@ -17,11 +21,29 @@ const COPY = {
   en: {
     home: "Home",
     blog: "Blog",
+    toc: "In this article",
+    tocMeta: "INDEX",
+    backToAll: "All articles",
     next: "Read next",
     authorRole: "WordPress & Frontend Developer",
     meta: "ARTICLE",
   },
 } as const;
+
+/** Render backtick-wrapped tokens as LTR inline `<code>` elements without HTML injection. */
+function renderInlineCode(text: string): ReactNode[] {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code key={index} dir="ltr" className="prose-code">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
 
 export default function BlogPostView({
   post,
@@ -35,6 +57,7 @@ export default function BlogPostView({
   const copy = COPY[lang];
   const version = post.version?.[lang];
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
+  const BackArrow = lang === "ar" ? ArrowRight : ArrowLeft;
   const arrowNudge = lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
   const pagePath = localeHref(lang, `/blog/${post.slug}`);
 
@@ -58,7 +81,7 @@ export default function BlogPostView({
         url: absoluteUrl(pagePath),
         mainEntityOfPage: absoluteUrl(pagePath),
         articleSection: post.category[lang],
-        keywords: [post.category.en, "WordPress", "WooCommerce", "Elementor Pro", "ACF Pro"].join(", "),
+        keywords: post.keywords.join(", "),
         version: version ?? undefined,
         author: {
           "@type": "Person",
@@ -169,13 +192,69 @@ export default function BlogPostView({
       <div className="shell py-14 md:py-20">
         <div className="mx-auto max-w-3xl">
           <p className="border-s-2 border-cobalt ps-5 text-lg font-medium leading-9 text-ink md:text-xl md:leading-10">
-            {post.intro[lang]}
+            {renderInlineCode(post.intro[lang])}
           </p>
 
+          {/* Table of contents */}
+          <nav
+            aria-label={copy.toc}
+            className="mt-10 border-y-2 border-ink bg-paper/70 p-5 sm:p-6"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-bold text-ink">{copy.toc}</p>
+              <span
+                className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
+                dir="ltr"
+              >
+                {copy.tocMeta}
+              </span>
+            </div>
+            <ol className="mt-4 grid gap-x-6 gap-y-2 border-t border-hairline-strong pt-4 sm:grid-cols-2">
+              {post.sections.map((section, sectionIndex) => (
+                <li key={section.heading.en}>
+                  <a
+                    href={`#section-${pad2(sectionIndex + 1)}`}
+                    className="group flex items-baseline gap-2.5 py-1 text-sm text-ink/80 transition-colors hover:text-cobalt"
+                  >
+                    <span
+                      className="shrink-0 font-mono text-[11px] font-medium text-cobalt"
+                      dir="ltr"
+                    >
+                      {pad2(sectionIndex + 1)}
+                    </span>
+                    <span className="leading-6 group-hover:underline group-hover:underline-offset-4">
+                      {section.heading[lang]}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="#article-checklist"
+                  className="group flex items-baseline gap-2.5 py-1 text-sm text-ink/80 transition-colors hover:text-cobalt"
+                >
+                  <span
+                    className="shrink-0 font-mono text-[11px] font-medium text-cobalt"
+                    dir="ltr"
+                  >
+                    {pad2(post.sections.length + 1)}
+                  </span>
+                  <span className="leading-6 group-hover:underline group-hover:underline-offset-4">
+                    {post.checklistTitle[lang]}
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+
           {post.sections.map((section, sectionIndex) => (
-            <section key={section.heading.en} className="mt-11 border-t border-hairline pt-7 md:mt-14">
+            <section
+              key={section.heading.en}
+              id={`section-${pad2(sectionIndex + 1)}`}
+              className="mt-11 scroll-mt-24 border-t border-hairline pt-7 md:mt-14"
+            >
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-cobalt" dir="ltr">
-                {String(sectionIndex + 1).padStart(2, "0")}
+                {pad2(sectionIndex + 1)}
               </p>
               <h2
                 className={cn(
@@ -192,7 +271,7 @@ export default function BlogPostView({
                     className="text-base leading-9 text-muted md:text-[17px] md:leading-10"
                     dir={lang === "ar" ? "rtl" : "ltr"}
                   >
-                    {paragraph[lang]}
+                    {renderInlineCode(paragraph[lang])}
                   </p>
                 ))}
               </div>
@@ -202,7 +281,7 @@ export default function BlogPostView({
           {/* Checklist */}
           <section
             aria-labelledby="article-checklist"
-            className="on-dark mt-12 bg-obsidian p-6 text-white sm:p-8 md:mt-16 md:p-10"
+            className="on-dark mt-12 scroll-mt-24 bg-obsidian p-6 text-white sm:p-8 md:mt-16 md:p-10"
           >
             <div className="flex items-center gap-2.5">
               <span className="size-2.5 shrink-0 bg-cobalt-tint" aria-hidden="true" />
@@ -210,7 +289,7 @@ export default function BlogPostView({
                 CHECKLIST
               </span>
             </div>
-            <h2 id="article-checklist" className="mt-3 text-xl font-bold text-white md:text-2xl">
+            <h2 id="article-checklist" className="mt-3 scroll-mt-24 text-xl font-bold text-white md:text-2xl">
               {post.checklistTitle[lang]}
             </h2>
             <ul className="mt-6 border-t border-white/15">
@@ -222,40 +301,50 @@ export default function BlogPostView({
                   <span className="mt-1 flex size-5 shrink-0 items-center justify-center bg-cobalt text-white">
                     <Check className="size-3" strokeWidth={3} aria-hidden="true" />
                   </span>
-                  <span>{item[lang]}</span>
+                  <span>{renderInlineCode(item[lang])}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          {/* Related article */}
-          {related && (
-            <div className="mt-12 border-t-2 border-ink pt-6 md:mt-16">
-              <p className="text-xs font-medium text-muted">{copy.next}</p>
-              <Link
-                href={localeHref(lang, `/blog/${related.slug}`)}
-                className="group mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6"
-              >
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold text-cobalt">{related.category[lang]}</span>
-                  <span
-                    className={cn(
-                      "mt-1.5 block text-xl font-bold leading-snug text-ink transition-colors group-hover:text-cobalt md:text-2xl",
-                      lang === "en" && "tracking-[-0.015em]"
-                    )}
-                  >
-                    {related.title[lang]}
+          {/* Related article & back link */}
+          <div className="mt-12 border-t-2 border-ink pt-6 md:mt-16">
+            {related && (
+              <>
+                <p className="text-xs font-medium text-muted">{copy.next}</p>
+                <Link
+                  href={localeHref(lang, `/blog/${related.slug}`)}
+                  className="group mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold text-cobalt">{related.category[lang]}</span>
+                    <span
+                      className={cn(
+                        "mt-1.5 block text-xl font-bold leading-snug text-ink transition-colors group-hover:text-cobalt md:text-2xl",
+                        lang === "en" && "tracking-[-0.015em]"
+                      )}
+                    >
+                      {related.title[lang]}
+                    </span>
                   </span>
-                </span>
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
-                  <Arrow
-                    className={cn("size-4 transition-transform duration-300", arrowNudge)}
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </div>
-          )}
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
+                    <Arrow
+                      className={cn("size-4 transition-transform duration-300", arrowNudge)}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </>
+            )}
+
+            <Link
+              href={localeHref(lang, "/blog")}
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cobalt underline-offset-4 transition-colors hover:text-cobalt-hover hover:underline"
+            >
+              <BackArrow className="size-4 shrink-0" aria-hidden="true" />
+              {copy.backToAll}
+            </Link>
+          </div>
         </div>
       </div>
 

@@ -15,6 +15,7 @@ interface ContactPayload {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_BYTES = 16_000;
+const MAX_TOKEN_LENGTH = 4_096;
 
 function text(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -56,7 +57,11 @@ export async function POST(request: Request) {
 
   let payload: ContactPayload;
   try {
-    payload = (await request.json()) as ContactPayload;
+    const raw = await request.text();
+    if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
+      return fail("message", 413);
+    }
+    payload = JSON.parse(raw) as ContactPayload;
   } catch {
     return fail("message");
   }
@@ -89,7 +94,7 @@ export async function POST(request: Request) {
   // Optional Cloudflare Turnstile — enforced only when the secret is configured.
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
   if (turnstileSecret) {
-    if (!token) return fail("captcha");
+    if (!token || token.length > MAX_TOKEN_LENGTH) return fail("captcha");
     const remoteIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
     const verified = await verifyTurnstile(token, turnstileSecret, remoteIp);
     if (!verified) return fail("captcha");
