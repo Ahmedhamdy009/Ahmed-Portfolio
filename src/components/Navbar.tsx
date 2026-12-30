@@ -4,15 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Globe,
-  Mail,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe, Search } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/data/portfolio-data";
 import { WhatsAppIcon, useLang } from "@/components/MotionPrimitives";
 import { cn, localeHref, switchLangHref } from "@/lib/utils";
@@ -20,25 +12,23 @@ import { cn, localeHref, switchLangHref } from "@/lib/utils";
 const COPY = {
   ar: {
     navLabel: "التنقل الرئيسي",
-    homeLabel: "أحمد حمدي — الصفحة الرئيسية",
-    cmdLabel: "فتح البحث السريع",
-    cmdShort: "بحث",
-    cta: "ابدأ مشروعك",
-    switchLabel: "التبديل إلى الإنجليزية",
+    homeLabel: "أحمد حمدي — الرئيسية",
+    cmdLabel: "بحث سريع",
+    cta: "ابدأ مشروعاً",
+    switchLabel: "Switch to English",
     switchShort: "EN",
     menuOpen: "فتح القائمة",
     menuClose: "إغلاق القائمة",
     menuLabel: "قائمة التنقل",
-    email: "البريد",
+    email: "البريد الإلكتروني",
     wa: "واتساب",
   },
   en: {
     navLabel: "Primary navigation",
     homeLabel: "Ahmed Hamdy — home",
-    cmdLabel: "Open quick search",
-    cmdShort: "Search",
+    cmdLabel: "Search",
     cta: "Start a project",
-    switchLabel: "Switch to Arabic",
+    switchLabel: "التبديل للعربية",
     switchShort: "AR",
     menuOpen: "Open menu",
     menuClose: "Close menu",
@@ -48,10 +38,6 @@ const COPY = {
   },
 } as const;
 
-/**
- * Floating Centered Glass Command Island Navbar (Linear/Vercel aesthetic).
- * Zero agency utility bar; features shared-element active pill & `⌘K` trigger.
- */
 export default function Navbar() {
   const lang = useLang();
   const pathname = usePathname();
@@ -60,10 +46,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const current = pathname.replace(/\/+$/g, "") || "/";
   const isHomeRoute = current === "/" || current === "/ar" || current === "/en";
@@ -85,7 +69,9 @@ export default function Navbar() {
       return;
     }
     const ids = ["services", "process"];
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
     if (els.length === 0) return;
 
     const visible = new Set<string>();
@@ -107,28 +93,10 @@ export default function Navbar() {
     if (!mobileOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileOpen(false);
         toggleRef.current?.focus();
-        return;
-      }
-      if (event.key !== "Tab" || !menuRef.current) return;
-      const focusable = Array.from(
-        menuRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((el) => el.offsetParent !== null);
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -139,10 +107,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const isActive = (href: string) => {
-    if (href.includes("#")) {
-      const hash = href.split("#")[1];
-      return isHomeRoute && activeSection === hash;
-    }
+    if (href.includes("#")) return isHomeRoute && activeSection === href.split("#")[1];
     if (href === "/") return isHomeRoute && !activeSection;
     const target = localeHref(lang, href).replace(/\/+$/g, "") || "/";
     if (href === "/projects") {
@@ -157,33 +122,27 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="on-dark pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:top-5">
         <div
           className={cn(
-            "pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-2xl border px-2.5 transition-all duration-300 sm:h-[60px] sm:px-3.5",
+            "pointer-events-auto mx-auto flex h-14 max-w-4xl items-center justify-between gap-2 rounded-full border px-2 transition-[background-color,border-color,box-shadow] duration-500 studio-ease sm:px-2.5",
             scrolled
-              ? "border-white/15 bg-carbon/88 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
-              : "border-white/10 bg-carbon/70 shadow-[0_12px_40px_-22px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+              ? "border-white/[0.11] bg-carbon/90 shadow-[0_16px_48px_-16px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
+              : "border-white/[0.08] bg-carbon/70 backdrop-blur-xl"
           )}
         >
-          {/* Brand */}
+          {/* Wordmark — flat, quiet, zero gradient tile */}
           <Link
             href={localeHref(lang, "/")}
             aria-label={copy.homeLabel}
-            className="group flex shrink-0 items-center gap-2.5 rounded-xl pe-2"
+            className="flex shrink-0 items-center gap-2 rounded-full ps-3 pe-2 text-sm font-semibold tracking-tight text-ink transition-opacity hover:opacity-80"
           >
-            <span
-              dir="ltr"
-              className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-cobalt to-cobalt-sky text-xs font-black text-white shadow-[0_8px_20px_-6px_rgba(56,189,248,0.55)] transition-transform duration-300 group-hover:scale-105"
-            >
-              AH.
-            </span>
-            <span className="hidden text-sm font-extrabold text-white sm:inline">
-              {BRAND.name[lang]}
+            <span dir="ltr" className="font-mono text-sm font-semibold text-ink">
+              AH<span className="text-cobalt-sky">.</span>
             </span>
           </Link>
 
-          {/* Centered Links with Shared-Element Pill */}
+          {/* Quiet Center Nav */}
           <nav aria-label={copy.navLabel} className="hidden items-center gap-0.5 lg:flex">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -193,16 +152,16 @@ export default function Navbar() {
                   href={localeHref(lang, link.href)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-xl px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors",
-                    active ? "text-white" : "text-white/70 hover:text-white"
+                    "relative rounded-full px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200",
+                    active ? "text-ink" : "text-secondary hover:text-ink"
                   )}
                 >
                   {active && (
                     <motion.span
-                      layoutId="nav-active-pill"
+                      layoutId="nav-island-pill"
                       aria-hidden="true"
-                      className="absolute inset-0 -z-10 rounded-xl border border-white/10 bg-white/10"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.08] ring-1 ring-white/[0.07]"
+                      transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
                     />
                   )}
                   {link.label[lang]}
@@ -211,19 +170,18 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: ⌘K + Lang + CTA */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Quiet Right Controls */}
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("ah:open-cmd"))}
               aria-label={copy.cmdLabel}
-              className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-2.5 text-xs font-semibold text-white/75 transition-colors hover:border-cobalt-sky/60 hover:bg-white/[0.08] hover:text-white sm:px-3"
+              className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-2.5 text-xs font-medium text-secondary transition-colors hover:bg-white/[0.06] hover:text-ink"
             >
-              <Search className="size-3.5 text-cobalt-sky" aria-hidden="true" />
-              <span className="hidden sm:inline">{copy.cmdShort}</span>
+              <Search className="size-4" strokeWidth={1.5} aria-hidden="true" />
               <kbd
                 dir="ltr"
-                className="hidden rounded border border-white/15 bg-black/40 px-1.5 py-0.5 font-mono text-[10px] text-white/65 md:inline"
+                className="hidden rounded-md border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-secondary md:inline"
               >
                 ⌘K
               </kbd>
@@ -234,108 +192,115 @@ export default function Navbar() {
               hrefLang={targetLang}
               lang={targetLang}
               aria-label={copy.switchLabel}
-              className="inline-flex h-9 items-center gap-1 rounded-xl border border-white/12 bg-white/[0.04] px-2.5 font-mono text-[11px] font-bold text-white/90 transition-colors hover:border-cobalt-sky/60 hover:text-white"
+              className="inline-flex h-9 items-center gap-1 rounded-full px-2.5 font-mono text-[11px] font-medium text-secondary transition-colors hover:bg-white/[0.06] hover:text-ink"
             >
-              <Globe className="size-3.5 text-cobalt-sky" aria-hidden="true" />
+              <Globe className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span dir="ltr">{copy.switchShort}</span>
             </Link>
 
+            {/* Primary Button-in-Button Off-White Pill */}
             <Link
               href={localeHref(lang, "/#brief")}
-              className="hidden h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-xs font-extrabold text-obsidian transition-all hover:-translate-y-0.5 hover:bg-cobalt-tint sm:inline-flex"
+              className="group hidden h-9 items-center gap-2 rounded-full bg-ink pe-1 ps-4 text-[13px] font-medium text-obsidian transition-transform duration-300 studio-ease active:scale-[0.98] sm:inline-flex"
             >
-              {copy.cta}
-              <ForwardArrow className="size-3.5" aria-hidden="true" />
+              <span>{copy.cta}</span>
+              <span className="flex size-7 items-center justify-center rounded-full bg-obsidian/10 transition-transform duration-300 studio-ease group-hover:scale-105">
+                <ForwardArrow
+                  className={cn(
+                    "size-3.5 transition-transform duration-300 studio-ease",
+                    lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"
+                  )}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </span>
             </Link>
 
+            {/* Morphing Hamburger Button (Mobile) */}
             <button
               ref={toggleRef}
               type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label={copy.menuOpen}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? copy.menuClose : copy.menuOpen}
               aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-sheet"
-              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-xl border border-white/15 text-white hover:bg-white/10 lg:hidden"
+              aria-controls="mobile-nav-overlay"
+              className="relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/[0.1] text-ink transition-colors hover:bg-white/[0.06] lg:hidden"
             >
-              <Menu className="size-4" aria-hidden="true" />
+              <span className="sr-only">{mobileOpen ? copy.menuClose : copy.menuOpen}</span>
+              <span
+                className={cn(
+                  "absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 studio-ease",
+                  mobileOpen ? "translate-y-0 rotate-45" : "-translate-y-[3.5px]"
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 studio-ease",
+                  mobileOpen ? "translate-y-0 -rotate-45" : "translate-y-[3.5px]"
+                )}
+              />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full Sheet */}
+      {/* Full-Screen Glass Mobile Overlay with Staggered Reveal */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             ref={menuRef}
-            id="mobile-nav-sheet"
+            id="mobile-nav-overlay"
             role="dialog"
             aria-modal="true"
             aria-label={copy.menuLabel}
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="on-dark fixed inset-0 z-[70] flex flex-col bg-obsidian/98 p-5 text-white backdrop-blur-2xl lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-obsidian/94 px-6 pb-28 pt-28 backdrop-blur-3xl lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <span className="flex items-center gap-2.5">
-                <span
-                  dir="ltr"
-                  className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-cobalt to-cobalt-sky text-xs font-black text-white"
-                >
-                  AH.
-                </span>
-                <span className="font-extrabold">{BRAND.name[lang]}</span>
-              </span>
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  toggleRef.current?.focus();
-                }}
-                aria-label={copy.menuClose}
-                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 text-white"
-              >
-                <X className="size-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <nav className="mt-6 flex-1 space-y-1 overflow-y-auto">
-              {NAV_LINKS.map((link) => (
-                <Link
+            <nav aria-label={copy.navLabel} className="space-y-1">
+              {NAV_LINKS.map((link, idx) => (
+                <motion.div
                   key={link.key}
-                  href={localeHref(lang, link.href)}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-extrabold transition-colors",
-                    isActive(link.href)
-                      ? "bg-cobalt/20 text-white"
-                      : "text-white/80 hover:bg-white/5 hover:text-white"
-                  )}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.05 * idx,
+                    ease: [0.32, 0.72, 0, 1],
+                  }}
                 >
-                  <span>{link.label[lang]}</span>
-                  <ForwardArrow className="size-4 text-cobalt-sky" aria-hidden="true" />
-                </Link>
+                  <Link
+                    href={localeHref(lang, link.href)}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex items-center justify-between border-b border-white/[0.07] py-4 text-2xl font-medium transition-colors",
+                      isActive(link.href) ? "text-ink" : "text-secondary hover:text-ink"
+                    )}
+                  >
+                    <span>{link.label[lang]}</span>
+                    <ForwardArrow className="size-4 text-muted" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
-            <div className="grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5 text-sm">
               <a
                 href={`mailto:${BRAND.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white py-3 text-sm font-extrabold text-obsidian"
+                dir="ltr"
+                className="font-mono text-xs text-secondary hover:text-ink"
               >
-                <Mail className="size-4 text-cobalt" aria-hidden="true" />
-                {copy.email}
+                {BRAND.email}
               </a>
               <a
                 href={BRAND.whatsapp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-dark py-3 text-sm font-bold text-white"
+                className="inline-flex items-center gap-2 font-medium text-ink"
               >
-                <WhatsAppIcon className="size-4" />
+                <WhatsAppIcon className="size-4 text-emerald" />
                 {copy.wa}
               </a>
             </div>

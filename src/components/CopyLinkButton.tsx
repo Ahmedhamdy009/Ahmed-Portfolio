@@ -6,16 +6,8 @@ import type { Lang } from "@/data/portfolio-data";
 import { cn } from "@/lib/utils";
 
 const COPY = {
-  ar: {
-    idle: "نسخ الرابط",
-    copied: "تم النسخ",
-    error: "تعذّر النسخ",
-  },
-  en: {
-    idle: "Copy link",
-    copied: "Link copied",
-    error: "Copy failed",
-  },
+  ar: { idle: "نسخ الرابط", copied: "تم النسخ", error: "تعذّر النسخ" },
+  en: { idle: "Copy link", copied: "Link copied", error: "Copy failed" },
 } as const;
 
 export default function CopyLinkButton({
@@ -31,10 +23,8 @@ export default function CopyLinkButton({
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
   const timer = useRef<number | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timer.current) window.clearTimeout(timer.current);
-    };
+  useEffect(() => () => {
+    if (timer.current) window.clearTimeout(timer.current);
   }, []);
 
   async function handleCopy() {
@@ -54,14 +44,14 @@ export default function CopyLinkButton({
         type="button"
         onClick={handleCopy}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-hairline-strong px-3 py-1 text-xs font-medium text-ink transition-colors hover:border-ink hover:text-cobalt",
+          "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.1] px-3 py-1 text-xs font-medium text-secondary transition-colors hover:border-white/[0.2] hover:text-ink",
           className
         )}
       >
         {state === "copied" ? (
-          <Check className="size-3.5 text-emerald-ink" aria-hidden="true" />
+          <Check className="size-3.5 text-emerald" strokeWidth={1.75} aria-hidden="true" />
         ) : (
-          <Link2 className="size-3.5" aria-hidden="true" />
+          <Link2 className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
         )}
         <span>{state === "copied" ? copy.copied : state === "error" ? copy.error : copy.idle}</span>
       </button>

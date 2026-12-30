@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { BRAND, type BlogPost, type Lang } from "@/data/portfolio-data";
 import { absoluteUrl } from "@/lib/seo";
-import { cn, localeHref, pad2 } from "@/lib/utils";
+import { localeHref, pad2 } from "@/lib/utils";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import { Breadcrumbs, PageCta } from "@/views/shared";
 
@@ -13,25 +13,20 @@ const COPY = {
     home: "الرئيسية",
     blog: "المدونة",
     toc: "محتويات المقال",
-    tocMeta: "INDEX",
     backToAll: "كل المقالات",
     next: "اقرأ أيضاً",
     authorRole: "WordPress & Frontend Developer",
-    meta: "ARTICLE",
   },
   en: {
     home: "Home",
     blog: "Blog",
-    toc: "In this article",
-    tocMeta: "INDEX",
+    toc: "Contents",
     backToAll: "All articles",
     next: "Read next",
     authorRole: "WordPress & Frontend Developer",
-    meta: "ARTICLE",
   },
 } as const;
 
-/** Render backtick-wrapped tokens as LTR inline `<code>` elements without HTML injection. */
 function renderInlineCode(text: string): ReactNode[] {
   const parts = text.split(/(`[^`]+`)/g);
   return parts.map((part, index) => {
@@ -99,15 +94,14 @@ export default function BlogPostView({
   };
 
   return (
-    <article>
+    <article className="bg-obsidian text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Dark Architectural Article Header */}
-      <header className="on-dark bg-arch-dark bg-fine-noise relative overflow-hidden border-b border-white/10 text-white">
-        <div className="shell relative pb-12 pt-28 md:pb-14 md:pt-32">
+      <header className="pb-12 pt-28 md:pt-36">
+        <div className="shell max-w-4xl">
           <Breadcrumbs
             lang={lang}
             items={[
@@ -117,203 +111,145 @@ export default function BlogPostView({
             ]}
           />
 
-          <div className="mt-8 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="rounded-full border border-cobalt-sky/30 bg-cobalt/20 px-3 py-1 font-bold text-cobalt-soft">
-                {post.category[lang]}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-white/75">
-                <Clock className="size-3.5 text-cobalt-sky" aria-hidden="true" />
-                {post.readingTime[lang]}
-              </span>
-              {version && (
-                <span
-                  dir="ltr"
-                  className="rounded-full border border-white/20 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white"
-                >
+          <div className="mt-7 flex flex-wrap items-center gap-3 text-xs text-muted">
+            <span>{post.category[lang]}</span>
+            <span>·</span>
+            <span>{post.readingTime[lang]}</span>
+            {version && (
+              <>
+                <span>·</span>
+                <span dir="ltr" className="font-mono">
                   {version}
                 </span>
-              )}
-              <CopyLinkButton
-                lang={lang}
-                url={absoluteUrl(pagePath)}
-                className="border-white/20 bg-white/[0.06] text-white/90 hover:border-cobalt-sky hover:text-white"
-              />
-            </div>
-
-            <h1
-              className={cn(
-                "mt-5 text-3xl font-black leading-[1.3] text-white sm:text-4xl lg:text-5xl lg:leading-[1.2]",
-                lang === "en" && "tracking-[-0.03em]"
-              )}
-            >
-              {post.title[lang]}
-            </h1>
-
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
-              {post.excerpt[lang]}
-            </p>
-
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/70">
-              <span className="font-bold text-white">{BRAND.name[lang]}</span>
-              <span aria-hidden="true" className="text-white/35">/</span>
-              <span dir={lang === "ar" ? "rtl" : "ltr"}>
-                {lang === "ar" ? BRAND.role.ar : copy.authorRole}
-              </span>
-            </p>
+              </>
+            )}
+            <CopyLinkButton lang={lang} url={absoluteUrl(pagePath)} />
           </div>
+
+          <h1 className="mt-5 text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-5xl">
+            {post.title[lang]}
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-secondary sm:text-lg">
+            {post.excerpt[lang]}
+          </p>
+          <p className="mt-5 text-xs text-muted">
+            {BRAND.name[lang]} · {lang === "ar" ? BRAND.role.ar : copy.authorRole}
+          </p>
         </div>
       </header>
 
-      {/* Body */}
-      <div className="bg-canvas py-12 md:py-16">
-        <div className="shell">
-          <figure className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-hairline-strong bg-white shadow-lg">
-            <Image
-              src={post.cover}
-              alt={post.coverAlt[lang]}
-              width={1200}
-              height={675}
-              priority
-              unoptimized
-              sizes="(min-width: 1280px) 1024px, 95vw"
-              className="aspect-[16/9] h-auto w-full object-cover"
-            />
+      <div className="border-t border-white/[0.07] bg-carbon py-14 md:py-20">
+        <div className="shell max-w-3xl">
+          <figure className="bezel-outer mb-12">
+            <div className="bezel-inner overflow-hidden">
+              <Image
+                src={post.cover}
+                alt={post.coverAlt[lang]}
+                width={1200}
+                height={675}
+                priority
+                unoptimized
+                sizes="(min-width: 1024px) 840px, 95vw"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
           </figure>
 
-          <div className="mx-auto mt-10 max-w-3xl space-y-10">
-            <div className="rounded-2xl border-s-4 border-cobalt bg-white p-6 text-lg font-medium leading-9 text-ink shadow-sm md:p-8 md:text-xl md:leading-10">
-              {renderInlineCode(post.intro[lang])}
-            </div>
+          <p className="border-s-2 border-cobalt-sky ps-5 text-lg leading-9 text-ink sm:text-xl sm:leading-10">
+            {renderInlineCode(post.intro[lang])}
+          </p>
 
-            {/* Table of Contents */}
-            <nav
-              aria-label={copy.toc}
-              className="rounded-2xl border border-hairline-strong bg-white p-6 shadow-sm"
-            >
-              <div className="flex items-center justify-between gap-3 border-b border-hairline pb-3">
-                <p className="text-sm font-black text-ink">{copy.toc}</p>
-                <span dir="ltr" className="font-mono text-[10px] font-bold tracking-[0.16em] text-muted">
-                  {copy.tocMeta}
-                </span>
-              </div>
-              <ol className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-                {post.sections.map((section, sectionIndex) => (
-                  <li key={section.heading.en}>
-                    <a
-                      href={`#section-${pad2(sectionIndex + 1)}`}
-                      className="group flex items-baseline gap-2.5 py-1 text-sm text-ink/85 transition-colors hover:text-cobalt"
-                    >
-                      <span dir="ltr" className="shrink-0 font-mono text-[11px] font-bold text-cobalt">
-                        {pad2(sectionIndex + 1)}
-                      </span>
-                      <span className="leading-6 group-hover:underline group-hover:underline-offset-4">
-                        {section.heading[lang]}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-                <li>
+          {/* Table of Contents */}
+          <nav aria-label={copy.toc} className="mt-12 border-y border-white/[0.08] py-6">
+            <p className="text-xs font-medium text-muted">{copy.toc}</p>
+            <ol className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+              {post.sections.map((section, idx) => (
+                <li key={section.heading.en}>
                   <a
-                    href="#article-checklist"
-                    className="group flex items-baseline gap-2.5 py-1 text-sm text-ink/85 transition-colors hover:text-cobalt"
+                    href={`#section-${pad2(idx + 1)}`}
+                    className="flex items-baseline gap-2.5 py-1 text-sm text-secondary transition-colors hover:text-ink"
                   >
-                    <span dir="ltr" className="shrink-0 font-mono text-[11px] font-bold text-cobalt">
-                      {pad2(post.sections.length + 1)}
+                    <span dir="ltr" className="tnum shrink-0 font-mono text-xs text-muted">
+                      {pad2(idx + 1)}
                     </span>
-                    <span className="leading-6 group-hover:underline group-hover:underline-offset-4">
-                      {post.checklistTitle[lang]}
-                    </span>
+                    <span>{section.heading[lang]}</span>
                   </a>
                 </li>
-              </ol>
-            </nav>
+              ))}
+              <li>
+                <a
+                  href="#article-checklist"
+                  className="flex items-baseline gap-2.5 py-1 text-sm text-secondary transition-colors hover:text-ink"
+                >
+                  <span dir="ltr" className="tnum shrink-0 font-mono text-xs text-muted">
+                    {pad2(post.sections.length + 1)}
+                  </span>
+                  <span>{post.checklistTitle[lang]}</span>
+                </a>
+              </li>
+            </ol>
+          </nav>
 
-            {post.sections.map((section, sectionIndex) => (
-              <section
-                key={section.heading.en}
-                id={`section-${pad2(sectionIndex + 1)}`}
-                className="scroll-mt-28 rounded-2xl border border-hairline-strong bg-white p-6 sm:p-8"
-              >
-                <p dir="ltr" className="font-mono text-xs font-bold text-cobalt">
-                  {pad2(sectionIndex + 1)}
-                </p>
-                <h2 className="mt-2 text-2xl font-black leading-snug text-ink sm:text-[1.75rem]">
-                  {section.heading[lang]}
-                </h2>
-                <div className="mt-4 space-y-5">
-                  {section.paragraphs.map((paragraph, index) => (
-                    <p
-                      key={index}
-                      className="text-base leading-9 text-muted md:text-[17px] md:leading-10"
-                      dir={lang === "ar" ? "rtl" : "ltr"}
-                    >
-                      {renderInlineCode(paragraph[lang])}
-                    </p>
-                  ))}
-                </div>
-              </section>
-            ))}
-
-            {/* Checklist */}
+          {post.sections.map((section, idx) => (
             <section
-              aria-labelledby="article-checklist"
-              className="on-dark scroll-mt-28 rounded-2xl border border-white/10 bg-obsidian p-6 text-white shadow-xl sm:p-8 md:p-10"
+              key={section.heading.en}
+              id={`section-${pad2(idx + 1)}`}
+              className="mt-12 scroll-mt-28 border-b border-white/[0.07] pb-10"
             >
-              <div className="flex items-center gap-2.5">
-                <span className="size-2.5 shrink-0 rounded-full bg-cobalt-sky" aria-hidden="true" />
-                <span dir="ltr" className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-cobalt-soft">
-                  CHECKLIST
-                </span>
-              </div>
-              <h2 id="article-checklist" className="mt-3 scroll-mt-28 text-xl font-black text-white md:text-2xl">
-                {post.checklistTitle[lang]}
+              <p dir="ltr" className="tnum font-mono text-xs text-muted">
+                {pad2(idx + 1)}
+              </p>
+              <h2 className="mt-2 text-2xl font-medium text-ink sm:text-[1.75rem]">
+                {section.heading[lang]}
               </h2>
-              <ul className="mt-6 space-y-3">
-                {post.checklist.map((item) => (
-                  <li
-                    key={item.en}
-                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-sm leading-7 text-white/90"
-                  >
-                    <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-md bg-cobalt text-white">
-                      <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-                    </span>
-                    <span>{renderInlineCode(item[lang])}</span>
-                  </li>
+              <div className="mt-4 space-y-5">
+                {section.paragraphs.map((paragraph, pIdx) => (
+                  <p key={pIdx} className="text-base leading-9 text-secondary" dir={lang === "ar" ? "rtl" : "ltr"}>
+                    {renderInlineCode(paragraph[lang])}
+                  </p>
                 ))}
-              </ul>
+              </div>
             </section>
+          ))}
 
-            {/* Related article & back link */}
-            <div className="rounded-2xl border border-hairline-strong bg-white p-6 sm:p-8">
-              {related && (
-                <>
-                  <p className="text-xs font-bold text-muted">{copy.next}</p>
-                  <Link
-                    href={localeHref(lang, `/blog/${related.slug}`)}
-                    className="group mt-3 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-xs font-bold text-cobalt">{related.category[lang]}</span>
-                      <span className="mt-1 block text-xl font-black leading-snug text-ink transition-colors group-hover:text-cobalt sm:text-2xl">
-                        {related.title[lang]}
-                      </span>
-                    </span>
-                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-canvas text-ink transition-colors group-hover:bg-cobalt group-hover:text-white">
-                      <ForwardArrow className="size-4" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </>
-              )}
+          {/* Checklist */}
+          <section aria-labelledby="article-checklist" className="mt-12 scroll-mt-28">
+            <h2 id="article-checklist" className="scroll-mt-28 text-xl font-medium text-ink sm:text-2xl">
+              {post.checklistTitle[lang]}
+            </h2>
+            <ul className="mt-5 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+              {post.checklist.map((item) => (
+                <li key={item.en} className="flex items-start gap-3 py-3.5 text-sm leading-7 text-ink/90">
+                  <Check className="mt-1.5 size-4 shrink-0 text-cobalt-sky" strokeWidth={1.5} aria-hidden="true" />
+                  <span>{renderInlineCode(item[lang])}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
+          {/* Related & Back */}
+          <div className="mt-14 border-t border-white/[0.08] pt-8">
+            {related && (
               <Link
-                href={localeHref(lang, "/blog")}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-cobalt hover:text-ink"
+                href={localeHref(lang, `/blog/${related.slug}`)}
+                className="group flex items-center justify-between gap-4 pb-6"
               >
-                <BackArrow className="size-4 shrink-0" aria-hidden="true" />
-                {copy.backToAll}
+                <div>
+                  <p className="text-xs text-muted">{copy.next}</p>
+                  <p className="mt-1 text-xl font-medium text-ink transition-colors group-hover:text-cobalt-sky">
+                    {related.title[lang]}
+                  </p>
+                </div>
+                <ForwardArrow className="size-5 shrink-0 text-muted group-hover:text-ink" strokeWidth={1.5} aria-hidden="true" />
               </Link>
-            </div>
+            )}
+            <Link
+              href={localeHref(lang, "/blog")}
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-ink"
+            >
+              <BackArrow className="size-4" strokeWidth={1.5} aria-hidden="true" />
+              {copy.backToAll}
+            </Link>
           </div>
         </div>
       </div>

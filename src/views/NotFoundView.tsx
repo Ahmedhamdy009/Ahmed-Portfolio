@@ -7,17 +7,17 @@ import { localeHref } from "@/lib/utils";
 
 const COPY = {
   ar: {
-    eyebrow: "خطأ 404",
+    code: "404",
     title: "الصفحة غير موجودة",
-    desc: "الرابط الذي فتحته غير صحيح أو أن الصفحة نُقلت إلى عنوان آخر. يمكنك العودة إلى الرئيسية أو استعراض المشاريع.",
-    home: "العودة إلى الرئيسية",
+    desc: "الرابط الذي فتحته غير صحيح أو أن الصفحة نُقلت إلى عنوان آخر.",
+    home: "العودة للرئيسية",
     projects: "استعراض المشاريع",
   },
   en: {
-    eyebrow: "Error 404",
+    code: "404",
     title: "Page not found",
-    desc: "The link you opened is incorrect or the page has moved elsewhere. Head back home or browse the projects.",
-    home: "Back to home",
+    desc: "The link you opened is incorrect or the page has moved.",
+    home: "Back home",
     projects: "Browse projects",
   },
 } as const;
@@ -28,39 +28,29 @@ export default function NotFoundView() {
   const ForwardArrow = lang === "ar" ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="on-dark bg-arch-dark bg-fine-noise flex min-h-[72vh] items-center text-white">
-      <div className="shell relative py-20">
-        <span className="inline-flex items-center gap-2 rounded-full border border-cobalt-sky/30 bg-cobalt/15 px-3.5 py-1 text-xs font-bold text-cobalt-soft">
-          {copy.eyebrow}
-        </span>
-
-        <p
-          aria-hidden="true"
-          dir="ltr"
-          className="stroke-white mt-4 select-none font-mono text-[clamp(6.5rem,22vw,14rem)] font-black leading-none tracking-[-0.06em]"
-        >
-          404
+    <section className="flex min-h-[76dvh] items-center bg-obsidian py-28">
+      <div className="shell max-w-xl">
+        <p dir="ltr" className="tnum font-mono text-sm text-muted">
+          {copy.code}
         </p>
-
-        <div className="relative -mt-3 max-w-xl">
-          <h1 className="text-3xl font-black text-white sm:text-5xl">{copy.title}</h1>
-          <p className="mt-4 text-base leading-relaxed text-white/75">{copy.desc}</p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={localeHref(lang, "/")}
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-cobalt px-6 text-sm font-extrabold text-white shadow-lg shadow-cobalt/30 transition-colors hover:bg-cobalt-deep"
-            >
-              {copy.home}
-              <ForwardArrow className="size-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href={localeHref(lang, "/projects")}
-              className="inline-flex h-12 items-center rounded-xl border border-white/20 bg-white/[0.05] px-6 text-sm font-bold text-white transition-colors hover:border-white"
-            >
-              {copy.projects}
-            </Link>
-          </div>
+        <h1 className="mt-4 text-4xl font-semibold text-ink sm:text-5xl">{copy.title}</h1>
+        <p className="mt-4 text-base leading-relaxed text-secondary">{copy.desc}</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link
+            href={localeHref(lang, "/")}
+            className="group inline-flex h-12 items-center gap-3 rounded-full bg-ink pe-1.5 ps-6 text-sm font-medium text-obsidian"
+          >
+            <span>{copy.home}</span>
+            <span className="flex size-9 items-center justify-center rounded-full bg-obsidian/10">
+              <ForwardArrow className="size-4" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </Link>
+          <Link
+            href={localeHref(lang, "/projects")}
+            className="inline-flex h-12 items-center rounded-full border border-white/[0.12] px-6 text-sm font-medium text-ink hover:bg-white/[0.05]"
+          >
+            {copy.projects}
+          </Link>
         </div>
       </div>
     </section>

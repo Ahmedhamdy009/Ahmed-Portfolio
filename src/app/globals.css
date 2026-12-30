@@ -1,37 +1,39 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/*  AH. Next-Gen Studio System — Midnight Slate, Sapphire, Ice-Cyan & Emerald */
+/*  AH. Monolith Graphite — quiet architectural hardware on a dark stage      */
+/*  Neutral graphite ramp, single cobalt accent, zero glows or hue gradients. */
 /* -------------------------------------------------------------------------- */
 
 @theme inline {
-  --color-obsidian: #05070c;
-  --color-carbon: #0b101b;
-  --color-graphite: #11192a;
-  --color-canvas: #f5f7fb;
-  --color-paper: #e9eef6;
-  --color-surface: #ffffff;
-  --color-ink: #090e1a;
-  --color-muted: #525d73;
+  --color-obsidian: #09090b;
+  --color-carbon: #101013;
+  --color-graphite: #16161b;
+  --color-elevated: #1c1c22;
+  --color-surface: #111114;
+  --color-canvas: #09090b;
+  --color-paper: #141418;
+  --color-ink: #f4f4f5;
+  --color-secondary: #a1a1aa;
+  --color-muted: #8b8b94;
   --color-cobalt: #2563eb;
   --color-cobalt-deep: #1d4ed8;
-  --color-cobalt-sky: #38bdf8;
+  --color-cobalt-sky: #60a5fa;
   --color-cobalt-soft: #93c5fd;
-  --color-cobalt-tint: #dbeafe;
-  --color-emerald: #10b981;
-  --color-emerald-dark: #047857;
-  --color-emerald-ink: #065f46;
-  --color-danger: #b42318;
+  --color-cobalt-tint: #172554;
+  --color-emerald: #34d399;
+  --color-emerald-dark: #059669;
+  --color-emerald-ink: #34d399;
+  --color-danger: #f87171;
   --color-danger-on-dark: #fca5a5;
-  --color-hairline: rgba(9, 14, 26, 0.08);
-  --color-hairline-strong: rgba(9, 14, 26, 0.16);
-  --color-dark-border: rgba(255, 255, 255, 0.09);
+  --color-hairline: rgba(244, 244, 245, 0.07);
+  --color-hairline-strong: rgba(244, 244, 245, 0.12);
 
   --font-arabic: var(--font-ibm-arabic), var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-ibm-sans), var(--font-ibm-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-studio: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -42,12 +44,14 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
+    background-color: #09090b;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-obsidian);
-    color: var(--color-ink);
+    background-color: #09090b;
+    color: #f4f4f5;
     font-family: var(--font-arabic);
     font-feature-settings: "kern", "liga";
     overflow-x: clip;
@@ -61,34 +65,34 @@
   }
 
   ::selection {
-    background-color: var(--color-cobalt);
+    background-color: #2563eb;
     color: #ffffff;
   }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-cobalt-sky);
+    outline: 2px solid #60a5fa;
     outline-offset: 3px;
     border-radius: 8px;
   }
 
   ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #05070c;
+    background: #09090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e2a42;
+    background: #27272d;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
+    background: #3f3f48;
   }
 
   @media (max-width: 1023px) {
     body {
-      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -108,176 +112,109 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Studio Surfaces, Dot Field & Pointer Spotlight                            */
+/*  Layout & Double-Bezel Hardware Primitives                                 */
 /* -------------------------------------------------------------------------- */
 
 @layer components {
   .shell {
     width: 100%;
-    max-width: 82rem;
+    max-width: 78rem;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
 
   @media (min-width: 640px) {
-    .shell {
-      padding-inline: 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
     .shell {
       padding-inline: 2rem;
     }
   }
 
-  /* Precision studio dark canvas — subtle radial sapphire + ice-cyan dot field */
-  .bg-arch-dark,
-  .bg-studio-dark {
-    background-color: #05070c;
-    background-image:
-      radial-gradient(ellipse 68% 48% at 50% -12%, rgba(37, 99, 235, 0.32), transparent 62%),
-      radial-gradient(ellipse 46% 36% at 88% 28%, rgba(56, 189, 248, 0.14), transparent 62%),
-      radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 28px 28px;
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
   }
 
-  .bg-fine-noise {
-    position: relative;
+  /* Machined outer tray + concentric inner core ("Double-Bezel") */
+  .bezel-outer {
+    border-radius: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 0.375rem;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
   }
 
-  /* Interactive pointer-tracking spotlight card (zero React re-renders) */
-  .spotlight-card {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .spotlight-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 280ms ease;
-    background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      var(--spot-color, rgba(56, 189, 248, 0.14)),
-      transparent 45%
-    );
-  }
-
-  .spotlight-card:hover::after {
-    opacity: 1;
-  }
-
-  .spotlight-light {
-    --spot-color: rgba(37, 99, 235, 0.09);
-  }
-
-  /* Subtle hairline gradient border for featured bento cards */
-  .bento-ring {
+  .bezel-inner {
+    border-radius: 1.125rem;
+    background-color: #101013;
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
-      0 24px 60px -28px rgba(0, 0, 0, 0.85);
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+      0 1px 0 rgba(255, 255, 255, 0.05) inset;
   }
 
-  .stroke-white {
-    color: transparent;
-    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.42);
+  /* Subtle top film grain (fixed pointer-events-none — zero scroll repaint cost) */
+  .studio-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.022;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
   }
 
-  /* Inline code chips inside bilingual technical articles */
+  /* Inline code chips inside technical articles */
   .prose-code {
     display: inline-block;
     border-radius: 0.375rem;
-    border: 1px solid var(--color-hairline-strong);
-    background-color: var(--color-canvas);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.05);
     padding-inline: 0.4rem;
     padding-block: 0.06rem;
     font-family: var(--font-mono);
     font-size: 0.85em;
     line-height: 1.5;
-    color: var(--color-ink);
+    color: #e4e4e7;
     vertical-align: baseline;
   }
 
-  .on-dark .prose-code {
-    border-color: rgba(56, 189, 248, 0.3);
-    background-color: rgba(56, 189, 248, 0.1);
-    color: #e0f2fe;
+  .tnum {
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Soft horizontal fade mask */
-  .marquee-fade {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  .studio-ease {
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Compositor-only marquees                                                  */
-/* -------------------------------------------------------------------------- */
-
-@keyframes marquee-ltr {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee-slow {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr 46s linear infinite;
-  will-change: transform;
-}
-
-.marquee-pause:hover .animate-marquee-slow {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-slow {
-    animation: none;
-    will-change: auto;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Print                                                                     */
+/*  Print — crisp white reading layout for case studies & articles            */
 /* -------------------------------------------------------------------------- */
 
 @media print {
   header.fixed,
   footer,
   .fixed,
-  .animate-marquee-slow {
+  .studio-grain {
     display: none !important;
   }
 
-  main {
-    padding-top: 0 !important;
-  }
-
+  html,
   body {
     background: #ffffff !important;
-    color: #090e1a !important;
+    color: #09090b !important;
     padding-bottom: 0 !important;
+    color-scheme: light !important;
   }
 
-  .on-dark,
-  .bg-arch-dark,
-  .bg-studio-dark {
+  .bezel-outer,
+  .bezel-inner {
     background: #ffffff !important;
-    background-image: none !important;
-    color: #090e1a !important;
-    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    border: 1px solid #d4d4d8 !important;
   }
 
-  .on-dark * {
-    color: #090e1a !important;
+  * {
+    color: #09090b !important;
   }
 
   section,
@@ -289,6 +226,6 @@
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
-    color: #525d73;
+    color: #52525b !important;
   }
 }

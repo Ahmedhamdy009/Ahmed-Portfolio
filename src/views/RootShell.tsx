@@ -109,8 +109,8 @@ export function rootMetadata(lang: Lang): Metadata {
 export const rootViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07090F",
-  colorScheme: "dark light",
+  themeColor: "#09090B",
+  colorScheme: "dark",
 };
 
 const personId = absoluteUrl("/#person");
@@ -174,10 +174,11 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
           // Static, locally-built structured data — no user input.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <div aria-hidden="true" className="studio-grain" />
         <LangProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:bg-cobalt focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-obsidian"
           >
             {lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
           </a>

@@ -1,41 +1,100 @@
 "use client";
 
-import { TICKER_ITEMS } from "@/data/portfolio-data";
-import { useLang } from "@/components/MotionPrimitives";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { HERO, METRICS } from "@/data/portfolio-data";
+import { CountUp, useLang } from "@/components/MotionPrimitives";
+import { cn } from "@/lib/utils";
 
 const COPY = {
   ar: {
-    label: "التقنيات المستخدمة في كل مشروع",
+    label: "نبذة وأرقام موثقة",
+    eyebrow: "عن أحمد حمدي",
   },
   en: {
-    label: "Core technologies shipped across builds",
+    label: "About & key figures",
+    eyebrow: "About Ahmed Hamdy",
   },
 } as const;
 
+function splitMetric(value: string) {
+  const match = /^(\d+)(.*)$/.exec(value);
+  return match ? { number: Number(match[1]), suffix: match[2] } : { number: 0, suffix: value };
+}
+
 /**
- * Minimal, razor-clean single-row scrolling stack strip bridging the dark studio
- * hero and the light porcelain capability bento.
+ * Calm editorial statement pairing Ahmed's real portrait inside a Double-Bezel
+ * frame with pure typographic hairline metrics (zero boxes, zero fluff).
  */
 export default function MetricsBand() {
   const lang = useLang();
+  const copy = COPY[lang];
 
   return (
     <section
-      aria-label={COPY[lang].label}
-      className="marquee-pause border-y border-white/10 bg-carbon py-4 text-white"
+      aria-label={copy.label}
+      className="border-t border-white/[0.07] bg-carbon py-20 sm:py-28"
     >
-      <div dir="ltr" className="marquee-fade overflow-hidden">
-        <div className="animate-marquee-slow items-center gap-8 px-4">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              aria-hidden={idx >= TICKER_ITEMS.length ? true : undefined}
-              className="inline-flex shrink-0 items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-cobalt-sky"
-            >
-              <span className="size-1.5 rounded-full bg-cobalt-sky/75" aria-hidden="true" />
-              {item}
-            </span>
-          ))}
+      <div className="shell">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Dignified Double-Bezel Portrait */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.32, 0.72, 0, 1] }}
+            className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:mx-0 lg:max-w-[340px]"
+          >
+            <div className="bezel-outer">
+              <div className="bezel-inner overflow-hidden">
+                <Image
+                  src={HERO.portrait.src}
+                  alt={HERO.portrait.alt[lang]}
+                  width={600}
+                  height={600}
+                  sizes="(min-width: 1024px) 340px, 300px"
+                  className="aspect-square w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Manifesto + Pure Typographic Hairline Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.32, 0.72, 0, 1] }}
+            className="lg:col-span-8"
+          >
+            <p className="text-sm font-medium text-muted">{copy.eyebrow}</p>
+            <p className="mt-4 max-w-2xl text-xl leading-relaxed text-ink sm:text-2xl sm:leading-[1.6]">
+              {HERO.bio[lang]}
+            </p>
+
+            <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/[0.08] pt-10 sm:grid-cols-4">
+              {METRICS.map((metric, idx) => {
+                const { number, suffix } = splitMetric(metric.value);
+                const verified = metric.tone === "verified";
+                return (
+                  <div key={metric.value + idx} className="min-w-0">
+                    <div
+                      dir="ltr"
+                      className={cn(
+                        "tnum font-mono text-3xl font-medium leading-none tracking-[-0.03em] sm:text-4xl",
+                        verified ? "text-emerald" : "text-ink"
+                      )}
+                    >
+                      <CountUp value={number} suffix={suffix} />
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-secondary">
+                      {metric.label[lang]}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -303,7 +303,7 @@ export default function CommandPalette() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={() => setOpen(false)}
-          className="on-dark fixed inset-0 z-[100] flex items-start justify-center bg-obsidian/75 px-4 pt-[10vh] backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-obsidian/80 px-4 pt-[10vh] backdrop-blur-md"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
@@ -311,7 +311,7 @@ export default function CommandPalette() {
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-carbon/95 text-white shadow-[0_32px_100px_-20px_rgba(0,0,0,0.95)] backdrop-blur-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.1] bg-carbon/98 text-ink shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
           >
             {/* Input */}
             <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
