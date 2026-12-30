@@ -7,9 +7,18 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink, Monitor, Smartphone } from "lucide-react";
 import { HERO, PROJECTS } from "@/data/portfolio-data";
 import { useLang } from "@/components/MotionPrimitives";
-import { cn, localeHref } from "@/lib/utils";
+import { cn, localeHref, pad2 } from "@/lib/utils";
 
 const HERO_SLIDES = PROJECTS.filter((p) => !p.image.endsWith(".svg"));
+
+function hostLabel(liveUrl: string | undefined, fallback: string) {
+  if (!liveUrl) return fallback;
+  try {
+    return new URL(liveUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return fallback;
+  }
+}
 
 const COPY = {
   ar: {
@@ -20,6 +29,11 @@ const COPY = {
     desktop: "حاسوب",
     mobile: "هاتف",
     live: "الموقع الحي",
+    proof: [
+      { value: "95+", label: "هدف PageSpeed", tone: "verified" },
+      { value: "0", label: "حشو إضافات", tone: "plain" },
+      { value: "100%", label: "تحكم العميل", tone: "plain" },
+    ],
   },
   en: {
     title: "Ahmed Hamdy",
@@ -29,6 +43,11 @@ const COPY = {
     desktop: "Desktop",
     mobile: "Mobile",
     live: "Live site",
+    proof: [
+      { value: "95+", label: "PageSpeed target", tone: "verified" },
+      { value: "0", label: "Plugin bloat", tone: "plain" },
+      { value: "100%", label: "Client control", tone: "plain" },
+    ],
   },
 } as const;
 
@@ -54,7 +73,7 @@ export default function HeroShowcase() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="flex min-h-[100dvh] items-center bg-obsidian pb-16 pt-28 sm:pt-32 lg:pb-20"
+      className="hero-stage-light flex min-h-[100dvh] items-center bg-obsidian pb-16 pt-28 sm:pt-32 lg:pb-20"
     >
       <div className="shell">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
@@ -65,12 +84,15 @@ export default function HeroShowcase() {
             transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1] }}
             className="lg:col-span-5"
           >
-            <p className="text-sm font-medium text-secondary">{HERO.kicker[lang]}</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-secondary">
+              <span className="size-1.5 rounded-full bg-cobalt-sky" aria-hidden="true" />
+              {HERO.kicker[lang]}
+            </p>
 
             <h1
               id="hero-title"
               className={cn(
-                "mt-4 text-balance font-semibold text-ink text-4xl sm:text-5xl lg:text-[3.75rem]",
+                "mt-5 text-balance font-semibold text-ink text-4xl sm:text-5xl lg:text-[3.75rem]",
                 lang === "en" ? "leading-[1.06] tracking-[-0.03em]" : "leading-[1.18]"
               )}
             >
@@ -106,9 +128,29 @@ export default function HeroShowcase() {
                 {copy.secondary}
               </Link>
             </div>
+
+            {/* Quiet Factual Proof Strip */}
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/[0.08] pt-6">
+              {copy.proof.map((item) => (
+                <div key={item.value + item.label}>
+                  <dd
+                    dir="ltr"
+                    className={cn(
+                      "tnum font-mono text-xl font-medium tracking-[-0.02em] sm:text-2xl",
+                      item.tone === "verified" ? "text-emerald" : "text-ink"
+                    )}
+                  >
+                    {item.value}
+                  </dd>
+                  <dt className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">
+                    {item.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
           </motion.div>
 
-          {/* Single Monumental Double-Bezel Showcase Frame */}
+          {/* Single Monumental Realistic Browser Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -123,58 +165,24 @@ export default function HeroShowcase() {
               onBlurCapture={() => setPaused(false)}
             >
               <div className="bezel-inner overflow-hidden">
-                {/* Quiet Preview Stage */}
-                <div className="flex min-h-[280px] items-center justify-center bg-[#0c0c0f] p-3 sm:min-h-[410px] sm:p-4">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${current.slug}-${viewport}`}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                      className={cn(
-                        "overflow-hidden bg-obsidian",
-                        viewport === "mobile"
-                          ? "w-[144px] rounded-[22px] p-1.5 ring-1 ring-white/[0.14] sm:w-[210px] sm:rounded-[24px]"
-                          : "w-full rounded-xl ring-1 ring-white/[0.08]"
-                      )}
-                    >
-                      <Link href={localeHref(lang, `/project/${current.slug}`)} className="block">
-                        <Image
-                          src={current.image}
-                          alt={current.imageAlt[lang]}
-                          width={1200}
-                          height={750}
-                          priority={active === 0}
-                          sizes={viewport === "mobile" ? "240px" : "(min-width: 1024px) 740px, 95vw"}
-                          className={cn(
-                            "w-full object-cover object-top",
-                            viewport === "mobile" ? "aspect-[9/16] rounded-[18px]" : "aspect-[16/10]"
-                          )}
-                        />
-                      </Link>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Minimal Hairline Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] px-4 py-3 sm:px-5">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <Link
-                      href={localeHref(lang, `/project/${current.slug}`)}
-                      dir="ltr"
-                      className="truncate text-sm font-medium text-ink transition-colors hover:text-cobalt-sky"
-                    >
-                      {current.name}
-                    </Link>
-                    <span dir="ltr" className="tnum hidden font-mono text-xs text-muted sm:inline">
-                      <span className="text-emerald">{current.metrics.score}</span>
-                      {" · "}
-                      {current.metrics.load}
-                    </span>
+                {/* Realistic Minimal Browser Chrome */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] bg-[#14141b] px-3.5 py-2.5 sm:px-4">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="size-2.5 rounded-full bg-white/[0.16]" />
+                    <span className="size-2.5 rounded-full bg-white/[0.11]" />
+                    <span className="size-2.5 rounded-full bg-white/[0.07]" />
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <Link
+                    href={localeHref(lang, `/project/${current.slug}`)}
+                    dir="ltr"
+                    className="flex min-w-0 max-w-[230px] flex-1 items-center justify-center gap-2 rounded-md border border-white/[0.07] bg-obsidian/80 px-3 py-1 font-mono text-[11px] text-secondary transition-colors hover:border-white/[0.16] hover:text-ink sm:max-w-[290px]"
+                  >
+                    <span className="size-1.5 shrink-0 rounded-full bg-emerald" aria-hidden="true" />
+                    <span className="truncate">{hostLabel(current.liveUrl, current.slug)}</span>
+                  </Link>
+
+                  <div className="flex items-center gap-1.5">
                     <div className="inline-flex rounded-lg border border-white/[0.08] bg-obsidian p-0.5">
                       <button
                         type="button"
@@ -214,6 +222,65 @@ export default function HeroShowcase() {
                         <ExternalLink className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
                       </a>
                     )}
+                  </div>
+                </div>
+
+                {/* Quiet Preview Stage */}
+                <div className="flex min-h-[280px] items-center justify-center bg-[#0c0c10] p-3 sm:min-h-[410px] sm:p-4">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`${current.slug}-${viewport}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                      className={cn(
+                        "overflow-hidden bg-obsidian shadow-[0_18px_48px_-18px_rgba(0,0,0,0.9)]",
+                        viewport === "mobile"
+                          ? "w-[144px] rounded-[22px] p-1.5 ring-1 ring-white/[0.15] sm:w-[210px] sm:rounded-[24px]"
+                          : "w-full rounded-xl ring-1 ring-white/[0.08]"
+                      )}
+                    >
+                      <Link href={localeHref(lang, `/project/${current.slug}`)} className="block">
+                        <Image
+                          src={current.image}
+                          alt={current.imageAlt[lang]}
+                          width={1200}
+                          height={750}
+                          priority={active === 0}
+                          sizes={viewport === "mobile" ? "240px" : "(min-width: 1024px) 740px, 95vw"}
+                          className={cn(
+                            "w-full object-cover object-top",
+                            viewport === "mobile" ? "aspect-[9/16] rounded-[18px]" : "aspect-[16/10]"
+                          )}
+                        />
+                      </Link>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Minimal Status Bar */}
+                <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] bg-carbon px-4 py-2.5 sm:px-5">
+                  <Link
+                    href={localeHref(lang, `/project/${current.slug}`)}
+                    dir="ltr"
+                    className="truncate text-sm font-medium text-ink transition-colors hover:text-cobalt-sky"
+                  >
+                    {current.name}
+                  </Link>
+                  <div className="flex shrink-0 items-center gap-3">
+                    {(current.metrics.score || current.metrics.load) && (
+                      <span dir="ltr" className="tnum font-mono text-xs text-muted">
+                        {current.metrics.score && (
+                          <span className="text-emerald">{current.metrics.score}</span>
+                        )}
+                        {current.metrics.score && current.metrics.load && " · "}
+                        {current.metrics.load}
+                      </span>
+                    )}
+                    <span dir="ltr" className="tnum hidden font-mono text-[11px] text-muted sm:inline">
+                      {pad2(active + 1)} / {pad2(HERO_SLIDES.length)}
+                    </span>
                   </div>
                 </div>
               </div>

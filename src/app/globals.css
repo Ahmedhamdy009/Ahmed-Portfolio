@@ -7,10 +7,10 @@
 
 @theme inline {
   --color-obsidian: #09090b;
-  --color-carbon: #101013;
-  --color-graphite: #16161b;
-  --color-elevated: #1c1c22;
-  --color-surface: #111114;
+  --color-carbon: #111116;
+  --color-graphite: #18181f;
+  --color-elevated: #1f1f27;
+  --color-surface: #121218;
   --color-canvas: #09090b;
   --color-paper: #141418;
   --color-ink: #f4f4f5;
@@ -138,17 +138,30 @@
   /* Machined outer tray + concentric inner core ("Double-Bezel") */
   .bezel-outer {
     border-radius: 1.5rem;
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgba(255, 255, 255, 0.032);
     padding: 0.375rem;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 1px 0 rgba(255, 255, 255, 0.09) inset,
+      0 24px 64px -28px rgba(0, 0, 0, 0.85);
   }
 
   .bezel-inner {
     border-radius: 1.125rem;
-    background-color: #101013;
+    background-color: #111116;
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-      0 1px 0 rgba(255, 255, 255, 0.05) inset;
+      0 0 0 1px rgba(255, 255, 255, 0.07) inset,
+      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  }
+
+  /* Quiet architectural rim light behind the Hero showcase stage */
+  .hero-stage-light {
+    background-image: radial-gradient(
+      58% 52% at 68% 42%,
+      rgba(59, 130, 246, 0.09) 0%,
+      rgba(59, 130, 246, 0.025) 45%,
+      transparent 75%
+    );
   }
 
   /* Subtle top film grain (fixed pointer-events-none — zero scroll repaint cost) */

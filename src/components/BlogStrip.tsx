@@ -12,11 +12,13 @@ const COPY = {
     eyebrow: "المدونة",
     title: "مقالات تقنية",
     viewAll: "كل المقالات",
+    readMore: "اقرأ المقال",
   },
   en: {
     eyebrow: "Journal",
     title: "Technical writing",
     viewAll: "All articles",
+    readMore: "Read article",
   },
 } as const;
 
@@ -68,7 +70,7 @@ export default function BlogStrip() {
                     />
                   </div>
                 </div>
-                <div className="mt-5 px-1">
+                <div className="mt-5 flex flex-1 flex-col px-1">
                   <p className="flex flex-wrap items-center gap-2.5 text-xs text-muted">
                     <span>{post.category[lang]}</span>
                     <span>·</span>
@@ -88,6 +90,10 @@ export default function BlogStrip() {
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-secondary">
                     {post.excerpt[lang]}
                   </p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-medium text-secondary transition-colors group-hover:text-ink">
+                    {copy.readMore}
+                    <ForwardArrow className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             );

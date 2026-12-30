@@ -170,6 +170,22 @@ export default function ServicesStage() {
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-secondary">
                       {srv.summary[lang]}
                     </p>
+                    <p
+                      dir="ltr"
+                      className={cn(
+                        "mt-3 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[11px] text-muted",
+                        lang === "ar" && "justify-end"
+                      )}
+                    >
+                      {srv.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border border-white/[0.06] bg-carbon px-2 py-0.5"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </p>
                   </div>
                 </div>
 

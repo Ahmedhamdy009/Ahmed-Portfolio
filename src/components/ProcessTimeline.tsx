@@ -83,60 +83,65 @@ export default function ProcessTimeline() {
           })}
         </div>
 
-        {/* Clean Detail Stage */}
-        <div className="pt-10">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.index}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-              className="grid grid-cols-1 gap-10 lg:grid-cols-12"
-            >
-              <div className="lg:col-span-7">
-                <h3 className="text-2xl font-semibold text-ink sm:text-3xl">
-                  {current.title[lang]}
-                </h3>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
-                  {current.description[lang]}
-                </p>
+        {/* Double-Bezel Detail Stage */}
+        <div className="bezel-outer mt-8">
+          <div className="bezel-inner p-6 sm:p-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.index}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                className="grid grid-cols-1 gap-10 lg:grid-cols-12"
+              >
+                <div className="lg:col-span-7">
+                  <span dir="ltr" className="tnum font-mono text-xs text-cobalt-sky">
+                    {current.index} / 0{PROCESS.length}
+                  </span>
+                  <h3 className="mt-2 text-2xl font-semibold text-ink sm:text-3xl">
+                    {current.title[lang]}
+                  </h3>
+                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
+                    {current.description[lang]}
+                  </p>
 
-                <div className="mt-8 flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    disabled={active === 0}
-                    onClick={() => setActive((p) => Math.max(0, p - 1))}
-                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.1] px-4 text-xs font-medium text-ink transition-colors hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    <BackArrow className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    {copy.prev}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={active === PROCESS.length - 1}
-                    onClick={() => setActive((p) => Math.min(PROCESS.length - 1, p + 1))}
-                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 text-xs font-medium text-obsidian transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    {copy.next}
-                    <ForwardArrow className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
-                  </button>
+                  <div className="mt-8 flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      disabled={active === 0}
+                      onClick={() => setActive((p) => Math.max(0, p - 1))}
+                      className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.1] px-4 text-xs font-medium text-ink transition-colors hover:bg-white/[0.05] disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      <BackArrow className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      {copy.prev}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={active === PROCESS.length - 1}
+                      onClick={() => setActive((p) => Math.min(PROCESS.length - 1, p + 1))}
+                      className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 text-xs font-medium text-obsidian transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      {copy.next}
+                      <ForwardArrow className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
-              </div>
 
-              <div className="border-t border-white/[0.08] pt-6 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
-                <p className="text-xs font-medium text-muted">{current.deliverablesLabel[lang]}</p>
-                <ul className="mt-4 space-y-3">
-                  {current.deliverables.map((item) => (
-                    <li key={item.en} className="flex items-start gap-2.5 text-sm text-ink">
-                      <Check className="mt-0.5 size-4 shrink-0 text-cobalt-sky" strokeWidth={1.5} aria-hidden="true" />
-                      <span>{item[lang]}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                <div className="border-t border-white/[0.08] pt-6 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
+                  <p className="text-xs font-medium text-muted">{current.deliverablesLabel[lang]}</p>
+                  <ul className="mt-4 space-y-3">
+                    {current.deliverables.map((item) => (
+                      <li key={item.en} className="flex items-start gap-2.5 text-sm text-ink">
+                        <Check className="mt-0.5 size-4 shrink-0 text-cobalt-sky" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{item[lang]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

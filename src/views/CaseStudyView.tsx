@@ -190,6 +190,29 @@ export default function CaseStudyView({
           <figure className="mt-12">
             <div className="bezel-outer">
               <div className="bezel-inner overflow-hidden">
+                <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-[#14141b] px-4 py-2.5">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="size-2.5 rounded-full bg-white/[0.16]" />
+                    <span className="size-2.5 rounded-full bg-white/[0.11]" />
+                    <span className="size-2.5 rounded-full bg-white/[0.07]" />
+                  </div>
+                  <span dir="ltr" className="truncate font-mono text-[11px] text-secondary">
+                    {project.liveUrl ? project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : project.slug}
+                  </span>
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={copy.liveCta}
+                      className="text-muted transition-colors hover:text-ink"
+                    >
+                      <ExternalLink className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="size-3.5" aria-hidden="true" />
+                  )}
+                </div>
                 <Image
                   src={project.image}
                   alt={project.imageAlt[lang]}

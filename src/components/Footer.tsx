@@ -32,7 +32,7 @@ export default function Footer() {
   const copy = COPY[lang];
 
   return (
-    <footer className="border-t border-white/[0.07] bg-obsidian text-secondary">
+    <footer className="border-t border-white/[0.08] bg-[#060608] text-secondary">
       <div className="shell pb-28 pt-16 lg:pb-24">
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.07] pb-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">

@@ -136,7 +136,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
     <section
       id="work"
       className={cn(
-        "border-t border-white/[0.07] bg-carbon",
+        "scroll-mt-24 border-t border-white/[0.07] bg-carbon",
         variant === "home" ? "py-24 lg:py-32" : "pb-24 pt-12 md:pb-28"
       )}
     >
@@ -210,6 +210,141 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
             {visible.map((project, idx) => {
               const isLead = idx === 0 && filter === "all" && variant === "home";
               const isPlaceholder = projectImageUnoptimized(project.image);
+
+              const browserFrame = (
+                <button
+                  type="button"
+                  aria-label={`${copy.quickView}: ${project.name}`}
+                  onClick={() => {
+                    setDrawerViewport("desktop");
+                    setDrawerProject(project);
+                  }}
+                  className="bezel-outer block w-full cursor-pointer text-start transition-opacity duration-300 hover:opacity-95"
+                >
+                  <div className="bezel-inner overflow-hidden">
+                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-[#14141b] px-3.5 py-2">
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        <span className="size-2 rounded-full bg-white/[0.16]" />
+                        <span className="size-2 rounded-full bg-white/[0.11]" />
+                        <span className="size-2 rounded-full bg-white/[0.07]" />
+                      </div>
+                      <span dir="ltr" className="truncate font-mono text-[10px] text-muted">
+                        {project.slug}
+                      </span>
+                      <span
+                        dir={isPlaceholder ? undefined : "ltr"}
+                        className={cn(
+                          "tnum shrink-0 font-mono text-[10px] font-medium",
+                          isPlaceholder ? "text-muted" : "text-emerald"
+                        )}
+                      >
+                        {isPlaceholder ? copy.schematic : (project.metrics.score ?? "")}
+                      </span>
+                    </div>
+                    <div className="relative overflow-hidden bg-obsidian">
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt[lang]}
+                        width={1200}
+                        height={750}
+                        unoptimized={isPlaceholder}
+                        loading="lazy"
+                        sizes={isLead ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 768px) 600px, 100vw"}
+                        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 studio-ease group-hover:scale-[1.015]"
+                      />
+                    </div>
+                  </div>
+                </button>
+              );
+
+              if (isLead) {
+                return (
+                  <motion.article
+                    key={project.slug}
+                    layout
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+                    className="group grid grid-cols-1 items-center gap-8 md:col-span-2 lg:grid-cols-12 lg:gap-10"
+                  >
+                    <div className="lg:col-span-7">{browserFrame}</div>
+
+                    <div className="flex flex-col justify-center px-1 lg:col-span-5">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+                        <span dir="ltr" className="tnum font-mono">
+                          {project.index}
+                        </span>
+                        <span>·</span>
+                        <span>{project.categories.map((cat) => FILTER_LABEL[cat][lang]).join(" · ")}</span>
+                      </div>
+
+                      <h3 className="mt-3 text-3xl font-semibold text-ink sm:text-4xl">
+                        <Link
+                          href={localeHref(lang, `/project/${project.slug}`)}
+                          dir="ltr"
+                          className="transition-colors hover:text-cobalt-sky"
+                        >
+                          {project.name}
+                        </Link>
+                      </h3>
+
+                      <p className="mt-3 text-base text-ink/90">{project.tagline[lang]}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-secondary">
+                        {project.summary[lang]}
+                      </p>
+
+                      {(project.metrics.score || project.metrics.load) && (
+                        <div className="mt-6 flex items-center gap-6 border-t border-white/[0.08] pt-5">
+                          {project.metrics.score && (
+                            <span dir="ltr" className="tnum font-mono text-2xl font-medium text-emerald">
+                              {project.metrics.score}
+                            </span>
+                          )}
+                          {project.metrics.load && (
+                            <span dir="ltr" className="tnum font-mono text-2xl font-medium text-ink">
+                              {project.metrics.load}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.stack.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            dir="ltr"
+                            className="rounded-md border border-white/[0.08] bg-obsidian px-2.5 py-1 font-mono text-[11px] text-secondary"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-7 flex flex-wrap items-center gap-3">
+                        <Link
+                          href={localeHref(lang, `/project/${project.slug}`)}
+                          className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-xs font-medium text-obsidian transition-opacity hover:opacity-90"
+                        >
+                          {copy.caseStudy}
+                          <ForwardArrow className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDrawerViewport("desktop");
+                            setDrawerProject(project);
+                          }}
+                          className="inline-flex h-11 cursor-pointer items-center rounded-full border border-white/[0.12] px-5 text-xs font-medium text-ink transition-colors hover:bg-white/[0.06]"
+                        >
+                          {copy.quickView}
+                        </button>
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              }
+
               return (
                 <motion.article
                   key={project.slug}
@@ -218,38 +353,9 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
-                  className={cn("group flex min-w-0 flex-col", isLead && "md:col-span-2")}
+                  className="group flex min-w-0 flex-col"
                 >
-                  <button
-                    type="button"
-                    aria-label={`${copy.quickView}: ${project.name}`}
-                    onClick={() => {
-                      setDrawerViewport("desktop");
-                      setDrawerProject(project);
-                    }}
-                    className="bezel-outer block w-full cursor-pointer text-start transition-opacity duration-300 hover:opacity-95"
-                  >
-                    <div className="bezel-inner relative overflow-hidden">
-                      <Image
-                        src={project.image}
-                        alt={project.imageAlt[lang]}
-                        width={1200}
-                        height={750}
-                        unoptimized={isPlaceholder}
-                        loading="lazy"
-                        sizes={isLead ? "(min-width: 1024px) 1200px, 100vw" : "(min-width: 768px) 600px, 100vw"}
-                        className={cn(
-                          "w-full object-cover object-top transition-transform duration-500 studio-ease group-hover:scale-[1.015]",
-                          isLead ? "aspect-[16/9]" : "aspect-[16/10]"
-                        )}
-                      />
-                      {isPlaceholder && (
-                        <span className="absolute start-3 top-3 rounded-full bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium text-secondary">
-                          {copy.schematic}
-                        </span>
-                      )}
-                    </div>
-                  </button>
+                  {browserFrame}
 
                   {/* Calm Caption Row Below Frame */}
                   <div className="mt-5 flex flex-wrap items-start justify-between gap-4 px-1">
@@ -258,7 +364,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                         <span dir="ltr" className="tnum font-mono text-xs text-muted">
                           {project.index}
                         </span>
-                        <h3 className={cn("font-semibold text-ink", isLead ? "text-2xl sm:text-3xl" : "text-xl")}>
+                        <h3 className="text-xl font-semibold text-ink">
                           <Link
                             href={localeHref(lang, `/project/${project.slug}`)}
                             dir="ltr"
@@ -276,13 +382,9 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                       </p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-4 pt-1">
-                      {(project.metrics.score || project.metrics.load) && (
+                    <div className="flex shrink-0 items-center gap-3 pt-1">
+                      {project.metrics.load && (
                         <span dir="ltr" className="tnum font-mono text-xs text-muted">
-                          {project.metrics.score && (
-                            <span className="text-emerald">{project.metrics.score}</span>
-                          )}
-                          {project.metrics.score && project.metrics.load && " · "}
                           {project.metrics.load}
                         </span>
                       )}

@@ -9,10 +9,10 @@ import BlogStrip from "@/components/BlogStrip";
 import ContactSection from "@/components/ContactSection";
 
 /**
- * Flagship homepage cadence matching the dark/light executive architecture:
- * Dark Hero + KPI -> Ticker & Stack Marquee -> Split Services Stage ->
- * Browser-Framed Portfolio -> Dark Brief Builder -> Scroll-Linked Process ->
- * Dark Pillars & 25-Skill Matrix -> Technical Blog Strip -> Dark Contact.
+ * Monolith Graphite homepage cadence (alternating #09090b / #111116 bands):
+ * Lit Hero + Browser Showcase -> Portrait & Metrics -> Scannable Services ->
+ * Browser-Framed Portfolio + Editorial Lead -> Scope Studio Window ->
+ * Double-Bezel Process Stepper -> Skill Matrix -> Technical Journal -> Contact.
  */
 export default function HomeView() {
   return (

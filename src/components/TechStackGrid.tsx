@@ -50,7 +50,7 @@ export default function TechStackGrid() {
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.id}
-              className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-baseline md:py-8"
+              className="grid grid-cols-1 gap-4 px-2 py-7 transition-colors hover:bg-white/[0.015] md:grid-cols-12 md:items-center md:py-8 sm:px-4"
             >
               <div className="flex items-baseline gap-3 md:col-span-4">
                 <span dir="ltr" className="tnum font-mono text-xs text-muted">
@@ -58,12 +58,12 @@ export default function TechStackGrid() {
                 </span>
                 <h3 className="text-base font-medium text-ink">{group.title[lang]}</h3>
               </div>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2.5 md:col-span-8">
+              <ul className="flex flex-wrap gap-2 md:col-span-8">
                 {group.skills.map((skill) => (
                   <li
                     key={skill}
                     dir="ltr"
-                    className="font-mono text-[13px] text-secondary transition-colors hover:text-ink"
+                    className="rounded-lg border border-white/[0.07] bg-carbon px-3 py-1.5 font-mono text-xs text-secondary transition-colors hover:border-white/[0.16] hover:text-ink"
                   >
                     {skill}
                   </li>

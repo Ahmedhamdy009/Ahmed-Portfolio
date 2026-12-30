@@ -216,10 +216,23 @@ export default function ProjectBriefBuilder() {
         <div className="bezel-outer">
           <div className="bezel-inner overflow-hidden">
             {/* Quiet Window Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3.5 sm:px-7">
-              <span dir="ltr" className="font-mono text-xs text-muted">
-                brief.config.json
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] bg-[#14141b] px-5 py-3 sm:px-7">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="size-2.5 rounded-full bg-white/[0.16]" />
+                  <span className="size-2.5 rounded-full bg-white/[0.11]" />
+                  <span className="size-2.5 rounded-full bg-white/[0.07]" />
+                </div>
+                <span dir="ltr" className="font-mono text-xs text-secondary">
+                  brief.config.json
+                </span>
+                <span
+                  dir="ltr"
+                  className="tnum rounded-md border border-white/[0.08] bg-obsidian px-2 py-0.5 font-mono text-[10px] text-muted"
+                >
+                  {scopes.length} mod
+                </span>
+              </div>
               <div className="flex items-center gap-2">
                 {isDirty && (
                   <button
@@ -234,6 +247,7 @@ export default function ProjectBriefBuilder() {
                 <div className="inline-flex rounded-full border border-white/[0.08] bg-obsidian p-0.5">
                   <button
                     type="button"
+                    aria-pressed={view === "human"}
                     onClick={() => setView("human")}
                     className={cn(
                       "cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors",
@@ -244,6 +258,7 @@ export default function ProjectBriefBuilder() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={view === "json"}
                     onClick={() => setView("json")}
                     className={cn(
                       "cursor-pointer rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors",

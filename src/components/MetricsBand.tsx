@@ -46,7 +46,7 @@ export default function MetricsBand() {
             className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:mx-0 lg:max-w-[340px]"
           >
             <div className="bezel-outer">
-              <div className="bezel-inner overflow-hidden">
+              <figure className="bezel-inner overflow-hidden">
                 <Image
                   src={HERO.portrait.src}
                   alt={HERO.portrait.alt[lang]}
@@ -55,7 +55,10 @@ export default function MetricsBand() {
                   sizes="(min-width: 1024px) 340px, 300px"
                   className="aspect-square w-full object-cover object-top"
                 />
-              </div>
+                <figcaption className="border-t border-white/[0.07] bg-obsidian/70 px-4 py-3 text-xs font-medium text-secondary">
+                  {HERO.portrait.caption[lang]}
+                </figcaption>
+              </figure>
             </div>
           </motion.div>
 
@@ -72,12 +75,18 @@ export default function MetricsBand() {
               {HERO.bio[lang]}
             </p>
 
-            <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/[0.08] pt-10 sm:grid-cols-4">
+            <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 pt-2 sm:grid-cols-4">
               {METRICS.map((metric, idx) => {
                 const { number, suffix } = splitMetric(metric.value);
                 const verified = metric.tone === "verified";
                 return (
-                  <div key={metric.value + idx} className="min-w-0">
+                  <div
+                    key={metric.value + idx}
+                    className={cn(
+                      "min-w-0 border-t pt-5",
+                      verified ? "border-emerald/55" : "border-white/[0.12]"
+                    )}
+                  >
                     <div
                       dir="ltr"
                       className={cn(
