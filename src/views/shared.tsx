@@ -22,21 +22,27 @@ export function Breadcrumbs({ items, lang }: { items: Crumb[]; lang: Lang }) {
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
-            <li key={`${item.label}-${index}`} className="flex items-center gap-2">
+            <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-2">
               {item.href && !last ? (
-                <Link href={item.href} className="rounded-sm transition-colors hover:text-ink">
+                <Link
+                  href={item.href}
+                  className="rounded-sm transition-colors hover:text-ink hover:underline hover:underline-offset-4"
+                >
                   {item.label}
                 </Link>
               ) : (
                 <span
                   aria-current={last ? "page" : undefined}
-                  className={cn(last && "max-w-[16rem] truncate font-medium text-ink sm:max-w-md")}
+                  className={cn(
+                    "max-w-[16rem] truncate sm:max-w-md",
+                    last && "font-medium text-ink"
+                  )}
                 >
                   {item.label}
                 </span>
               )}
               {!last && (
-                <span aria-hidden="true" className="text-muted/50">
+                <span aria-hidden="true" className="text-muted/40">
                   /
                 </span>
               )}
@@ -78,31 +84,40 @@ export function PageCta({ lang }: { lang: Lang }) {
   const waHref = `${BRAND.whatsapp.url}?text=${encodeURIComponent(copy.waMessage)}`;
 
   return (
-    <section aria-labelledby={`cta-${lang}`} className="relative overflow-hidden bg-obsidian text-white">
-      <div aria-hidden="true" className="obsidian-grid pointer-events-none absolute inset-0 opacity-70" />
+    <section
+      aria-labelledby={`cta-${lang}`}
+      className="grain on-dark relative overflow-hidden bg-cobalt text-white"
+    >
+      <span
+        aria-hidden="true"
+        dir="ltr"
+        className="stroke-white pointer-events-none absolute -bottom-[0.2em] -end-[0.02em] hidden select-none font-sans text-[24vw] font-bold leading-none lg:block"
+      >
+        AH.
+      </span>
 
-      <div className="shell relative grid gap-8 py-16 md:py-20 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <div className="lg:col-span-7">
-          <p className="flex items-center gap-3 text-xs font-medium text-white/55">
-            <span className="size-2 shrink-0 bg-white/50" aria-hidden="true" />
+      <div className="shell relative grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <div className="min-w-0 lg:col-span-7">
+          <p className="flex items-center gap-2.5 text-sm font-semibold text-white/85">
+            <span className="size-2.5 shrink-0 bg-white" aria-hidden="true" />
             {copy.kicker}
           </p>
           <h2
             id={`cta-${lang}`}
             className={cn(
-              "mt-4 text-3xl font-bold leading-[1.2] md:text-[2.6rem] md:leading-[1.15]",
-              lang === "en" && "tracking-[-0.025em]"
+              "mt-4 text-4xl font-bold leading-[1.12] md:text-5xl lg:text-[3.75rem] lg:leading-[1.08]",
+              lang === "en" && "tracking-[-0.04em]"
             )}
           >
             {copy.title}
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-8 text-white/60 md:text-base">{copy.desc}</p>
+          <p className="mt-4 max-w-xl text-base leading-8 text-white/75">{copy.desc}</p>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch xl:flex-row xl:items-center xl:justify-end">
           <Link
             href={localeHref(lang, "/#brief")}
-            className="group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-obsidian transition-colors hover:bg-cobalt-tint"
+            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-cobalt transition-colors hover:bg-canvas"
           >
             {copy.brief}
             <Arrow
@@ -114,7 +129,7 @@ export function PageCta({ lang }: { lang: Lang }) {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:border-white/50"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
           >
             <WhatsAppIcon className="size-4" />
             {copy.whatsapp}

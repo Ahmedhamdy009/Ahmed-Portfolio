@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -11,6 +11,7 @@ import {
   LayoutTemplate,
   MonitorSmartphone,
   PenTool,
+  Plus,
   RefreshCw,
   Search,
   ShoppingBag,
@@ -56,105 +57,76 @@ const COPY = {
   },
 } as const;
 
+/**
+ * Ruled accordion — one row per service. No horizontal scrollers, so narrow
+ * viewports never overflow; the first service opens by default.
+ */
 export default function ServicesStage() {
   const lang = useLang();
-  const [active, setActive] = useState(0);
   const copy = COPY[lang];
-  const service = SERVICES[active];
-  const ActiveIcon = SERVICE_ICONS[service.icon];
+  const [open, setOpen] = useState<number | null>(0);
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
   const arrowNudge = lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
-
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next: number | null = null;
-    const total = SERVICES.length;
-
-    switch (event.key) {
-      case "ArrowDown":
-        next = (index + 1) % total;
-        break;
-      case "ArrowUp":
-        next = (index - 1 + total) % total;
-        break;
-      case "Home":
-        next = 0;
-        break;
-      case "End":
-        next = total - 1;
-        break;
-      case "ArrowRight":
-        next = lang === "ar" ? (index - 1 + total) % total : (index + 1) % total;
-        break;
-      case "ArrowLeft":
-        next = lang === "ar" ? (index + 1) % total : (index - 1 + total) % total;
-        break;
-      default:
-        return;
-    }
-
-    event.preventDefault();
-    setActive(next);
-    document.getElementById(`service-tab-${next}`)?.focus();
-  }
 
   return (
     <section id="services" className="section-pad scroll-mt-20 border-b border-hairline">
       <div className="shell">
-        <header className="border-t border-hairline-strong pt-5">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-semibold text-cobalt" dir="ltr">
-              {copy.index}
+        <header>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="flex items-center gap-2.5 text-sm font-semibold text-ink">
+              <span className="size-2.5 shrink-0 bg-cobalt" aria-hidden="true" />
+              {copy.eyebrow}
+            </p>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+              dir="ltr"
+            >
+              Services / 08
             </span>
-            <span className="h-px w-8 bg-cobalt" aria-hidden="true" />
-            <span className="text-xs font-medium text-muted">{copy.eyebrow}</span>
           </div>
-          <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
             <h2
               className={cn(
-                "text-3xl font-bold leading-[1.15] text-ink md:text-[2.75rem] md:leading-[1.1]",
-                lang === "en" && "tracking-[-0.025em]"
+                "text-4xl font-bold leading-[1.12] text-ink sm:text-5xl lg:col-span-7 lg:text-[3.75rem]",
+                lang === "en" && "tracking-[-0.035em]"
               )}
             >
               {copy.title}
             </h2>
-            <p className="max-w-md text-sm leading-7 text-muted md:text-base md:leading-8">
+            <p className="max-w-md text-base leading-8 text-muted lg:col-span-5 lg:justify-self-end">
               {copy.desc}
             </p>
           </div>
         </header>
 
-        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-12 lg:gap-8">
-          {/* Tab list: horizontal scroll pills on mobile → vertical index on desktop */}
-          <div className="lg:col-span-5">
-            <div
-              role="tablist"
-              aria-label={copy.tabsLabel}
-              className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-hairline lg:px-0 lg:pb-0"
-            >
-              {SERVICES.map((item, index) => {
-                const selected = active === index;
-                return (
+        <ul aria-label={copy.tabsLabel} className="mt-10 border-b-2 border-ink md:mt-14">
+          {SERVICES.map((item, index) => {
+            const isOpen = open === index;
+            const Icon = SERVICE_ICONS[item.icon];
+            const panelId = `service-panel-${item.id}`;
+            const triggerId = `service-trigger-${item.id}`;
+
+            return (
+              <li
+                key={item.id}
+                className={cn(
+                  "border-t border-hairline-strong",
+                  index === 0 && "border-t-2 border-ink"
+                )}
+              >
+                <h3>
                   <button
-                    key={item.id}
-                    id={`service-tab-${index}`}
                     type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls="service-panel"
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => setActive(index)}
-                    onKeyDown={(event) => onTabKeyDown(event, index)}
-                    className={cn(
-                      "flex shrink-0 snap-start items-center gap-3 rounded-full border px-4 py-2.5 text-start text-sm font-medium transition-colors lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:border-hairline lg:px-2 lg:py-4 lg:text-base",
-                      selected
-                        ? "border-obsidian bg-obsidian text-white lg:bg-transparent lg:text-ink"
-                        : "border-hairline bg-surface text-muted hover:text-ink lg:bg-transparent"
-                    )}
+                    id={triggerId}
+                    aria-expanded={isOpen}
+                    aria-controls={isOpen ? panelId : undefined}
+                    onClick={() => setOpen(isOpen ? null : index)}
+                    className="group grid w-full grid-cols-12 items-center gap-3 py-5 text-start md:gap-4 md:py-6"
                   >
                     <span
                       className={cn(
-                        "font-mono text-[11px]",
-                        selected ? "text-cobalt" : "text-muted/70"
+                        "col-span-2 font-mono text-xs font-medium transition-colors sm:col-span-1",
+                        isOpen ? "text-cobalt" : "text-muted"
                       )}
                       dir="ltr"
                     >
@@ -162,122 +134,102 @@ export default function ServicesStage() {
                     </span>
                     <span
                       className={cn(
-                        "whitespace-nowrap lg:whitespace-normal",
-                        selected && "lg:font-semibold"
+                        "hidden size-10 items-center justify-center transition-colors sm:col-span-1 sm:flex",
+                        isOpen
+                          ? "bg-ink text-white"
+                          : "bg-paper text-ink group-hover:bg-ink group-hover:text-white"
+                      )}
+                    >
+                      <Icon className="size-[18px]" aria-hidden="true" />
+                    </span>
+                    <span
+                      className={cn(
+                        "col-span-8 text-lg font-bold leading-snug transition-colors sm:col-span-9 md:text-2xl",
+                        isOpen ? "text-ink" : "text-ink/75 group-hover:text-ink"
                       )}
                     >
                       {item.title[lang]}
                     </span>
-                    <Arrow
+                    <span
                       className={cn(
-                        "ms-auto hidden size-4 shrink-0 transition-opacity lg:block",
-                        selected ? "text-cobalt opacity-100" : "opacity-0"
+                        "col-span-2 flex size-8 shrink-0 items-center justify-center justify-self-end rounded-full border transition-all duration-300 sm:col-span-1",
+                        isOpen
+                          ? "rotate-45 border-ink bg-ink text-white"
+                          : "border-hairline-strong text-ink group-hover:border-ink"
                       )}
                       aria-hidden="true"
-                    />
+                    >
+                      <Plus className="size-4" />
+                    </span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                </h3>
 
-          {/* Stage panel */}
-          <div className="lg:col-span-7">
-            <div
-              id="service-panel"
-              role="tabpanel"
-              aria-labelledby={`service-tab-${active}`}
-              className="relative overflow-hidden rounded-lg bg-obsidian text-white lg:sticky lg:top-28"
-            >
-              <div
-                aria-hidden="true"
-                className="obsidian-grid pointer-events-none absolute inset-0 opacity-70"
-              />
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="relative p-6 sm:p-8 md:p-10"
-                >
-                  <div className="flex items-start justify-between gap-6">
-                    <span className="flex size-12 items-center justify-center rounded-md border border-white/10 bg-obsidian-soft text-white">
-                      <ActiveIcon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span
-                      className="font-mono text-5xl font-semibold leading-none text-white/10 md:text-6xl"
-                      dir="ltr"
-                      aria-hidden="true"
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.32, ease: EASE }}
+                      className="overflow-hidden"
                     >
-                      {service.index}
-                    </span>
-                  </div>
-
-                  {lang === "ar" && (
-                    <p
-                      className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45"
-                      dir="ltr"
-                    >
-                      {service.title.en}
-                    </p>
-                  )}
-
-                  <h3
-                    className={cn(
-                      "text-2xl font-bold text-white md:text-3xl",
-                      lang === "ar" ? "mt-2" : "mt-8",
-                      lang === "en" && "tracking-[-0.02em]"
-                    )}
-                  >
-                    {service.title[lang]}
-                  </h3>
-                  <p className="mt-4 max-w-xl text-sm leading-8 text-white/70 md:text-base">
-                    {service.description[lang]}
-                  </p>
-
-                  <div className="mt-7 border-t border-dark-border pt-5">
-                    <p className="text-xs font-medium text-white/45">{copy.tagsLabel}</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {service.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          dir="ltr"
-                          className="rounded border border-dark-border bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-white/80"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <Link
-                      href={localeHref(lang, "/#brief")}
-                      className="group inline-flex h-11 items-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-obsidian transition-colors hover:bg-cobalt-tint"
-                    >
-                      {copy.cta}
-                      <Arrow
-                        className={cn(
-                          "size-4 shrink-0 transition-transform duration-300",
-                          arrowNudge
+                      <div className="pb-8 md:ps-[16.6667%] md:pe-[8.3333%]">
+                        {lang === "ar" && (
+                          <p
+                            className="font-mono text-[11px] uppercase tracking-[0.14em] text-cobalt"
+                            dir="ltr"
+                          >
+                            {item.title.en}
+                          </p>
                         )}
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    <Link
-                      href={localeHref(lang, "/#contact")}
-                      className="text-sm font-medium text-white/70 underline-offset-4 transition-colors hover:text-white hover:underline"
-                    >
-                      {copy.contact}
-                    </Link>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+                        <p className="mt-2 max-w-2xl text-sm leading-8 text-muted md:text-base md:leading-9">
+                          {item.description[lang]}
+                        </p>
+
+                        <ul aria-label={copy.tagsLabel} className="mt-5 flex flex-wrap gap-2">
+                          {item.tags.map((tag) => (
+                            <li
+                              key={tag}
+                              dir="ltr"
+                              className="border border-hairline-strong bg-canvas px-2.5 py-1 font-mono text-[11px] leading-5 text-ink"
+                            >
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                          <Link
+                            href={localeHref(lang, "/#brief")}
+                            className="group inline-flex h-11 items-center gap-2 rounded-full bg-cobalt px-5 text-sm font-semibold text-white transition-colors hover:bg-ink"
+                          >
+                            {copy.cta}
+                            <Arrow
+                              className={cn(
+                                "size-4 shrink-0 transition-transform duration-300",
+                                arrowNudge
+                              )}
+                              aria-hidden="true"
+                            />
+                          </Link>
+                          <Link
+                            href={localeHref(lang, "/#contact")}
+                            className="text-sm font-medium text-ink underline-offset-4 transition-colors hover:text-cobalt hover:underline"
+                          >
+                            {copy.contact}
+                          </Link>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

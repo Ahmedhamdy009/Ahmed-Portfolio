@@ -11,7 +11,7 @@ import {
   type BriefOption,
 } from "@/data/portfolio-data";
 import { Reveal, WhatsAppIcon, useLang } from "@/components/MotionPrimitives";
-import { cn } from "@/lib/utils";
+import { cn, pad2 } from "@/lib/utils";
 
 const NOTES_MAX = 300;
 
@@ -74,6 +74,9 @@ function labelFor(options: BriefOption[], id: string, lang: "ar" | "en") {
   return options.find((option) => option.id === id)?.label[lang] ?? "";
 }
 
+const OPTION_BASE =
+  "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt";
+
 export default function ProjectBriefBuilder() {
   const lang = useLang();
   const copy = COPY[lang];
@@ -133,54 +136,69 @@ export default function ProjectBriefBuilder() {
   }
 
   return (
-    <section id="brief" className="section-pad scroll-mt-20 border-b border-hairline">
+    <section id="brief" className="section-pad scroll-mt-20 border-b border-hairline bg-paper">
       <div className="shell">
-        <header className="border-t border-hairline-strong pt-5">
+        <header>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-semibold text-cobalt" dir="ltr">
-                {copy.index}
-              </span>
-              <span className="h-px w-8 bg-cobalt" aria-hidden="true" />
-              <span className="text-xs font-medium text-muted">{copy.eyebrow}</span>
-            </div>
-            <span className="font-mono text-[11px] text-muted" dir="ltr">
+            <p className="flex items-center gap-2.5 text-sm font-semibold text-ink">
+              <span className="size-2.5 shrink-0 bg-cobalt" aria-hidden="true" />
+              {copy.eyebrow}
+            </p>
+            <span
+              className="border border-ink/20 bg-canvas px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink"
+              dir="ltr"
+            >
               {copy.meta}
             </span>
           </div>
-          <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
             <h2
               className={cn(
-                "text-3xl font-bold leading-[1.2] text-ink md:text-[2.6rem] md:leading-[1.15]",
-                lang === "en" && "tracking-[-0.025em]"
+                "text-4xl font-bold leading-[1.14] text-ink sm:text-5xl lg:col-span-7 lg:text-[3.5rem] lg:leading-[1.1]",
+                lang === "en" && "tracking-[-0.035em]"
               )}
             >
               {copy.title}
             </h2>
-            <p className="max-w-md text-sm leading-7 text-muted md:text-base md:leading-8">{copy.desc}</p>
+            <p className="max-w-md text-base leading-8 text-muted lg:col-span-5 lg:justify-self-end">
+              {copy.desc}
+            </p>
           </div>
         </header>
 
-        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-8">
           {/* Steps */}
           <form
             aria-label={copy.eyebrow}
             onSubmit={(event) => event.preventDefault()}
-            className="space-y-8 lg:col-span-7"
+            className="min-w-0 space-y-10 lg:col-span-7"
           >
             {/* Step 01 — type */}
-            <fieldset className="rounded-lg border border-hairline bg-surface p-5 sm:p-7">
+            <fieldset className="border-t-2 border-ink pt-5">
               <legend className="sr-only">{copy.typeLegend}</legend>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-cobalt" dir="ltr">
-                  {copy.stepMeta[0]}
-                </span>
-                <span className="font-mono text-[11px] text-muted" dir="ltr">
-                  01 / 03
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-baseline gap-4">
+                  <span
+                    className="font-mono text-4xl font-semibold leading-none tracking-[-0.03em] text-ink md:text-5xl"
+                    dir="ltr"
+                  >
+                    01
+                  </span>
+                  <div>
+                    <p
+                      className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-cobalt"
+                      dir="ltr"
+                    >
+                      {copy.stepMeta[0]}
+                    </p>
+                    <h3 className="mt-1.5 text-xl font-bold text-ink md:text-2xl">{copy.steps[0]}</h3>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-muted" dir="ltr">
+                  {pad2(1)} / 03
                 </span>
               </div>
-              <h3 className="mt-2 text-lg font-bold text-ink">{copy.steps[0]}</h3>
-              <p className="mt-1 text-sm text-muted">{copy.typeLegend}</p>
+              <p className="mt-3 text-sm text-muted">{copy.typeLegend}</p>
 
               <div className="mt-5 grid gap-2 sm:grid-cols-2">
                 {BRIEF_TYPES.map((option) => {
@@ -197,21 +215,21 @@ export default function ProjectBriefBuilder() {
                       />
                       <span
                         className={cn(
-                          "flex h-full items-center gap-2.5 rounded-md border px-3.5 py-3 text-sm font-medium transition-colors",
-                          "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt",
+                          "flex h-full items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
+                          OPTION_BASE,
                           checked
-                            ? "border-cobalt bg-cobalt-tint text-cobalt"
-                            : "border-hairline bg-canvas text-ink hover:border-hairline-strong"
+                            ? "border-ink bg-ink text-white"
+                            : "border-hairline-strong bg-canvas/70 text-ink hover:border-ink"
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
                             "flex size-4 shrink-0 items-center justify-center rounded-full border",
-                            checked ? "border-cobalt" : "border-hairline-strong"
+                            checked ? "border-white/80" : "border-hairline-strong"
                           )}
                         >
-                          {checked && <span className="size-2 rounded-full bg-cobalt" />}
+                          {checked && <span className="size-2 rounded-full bg-white" />}
                         </span>
                         {option.label[lang]}
                       </span>
@@ -222,18 +240,31 @@ export default function ProjectBriefBuilder() {
             </fieldset>
 
             {/* Step 02 — scope */}
-            <fieldset className="rounded-lg border border-hairline bg-surface p-5 sm:p-7">
+            <fieldset className="border-t-2 border-ink pt-5">
               <legend className="sr-only">{copy.scopesLegend}</legend>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-cobalt" dir="ltr">
-                  {copy.stepMeta[1]}
-                </span>
-                <span className="font-mono text-[11px] text-muted" dir="ltr">
-                  02 / 03
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-baseline gap-4">
+                  <span
+                    className="font-mono text-4xl font-semibold leading-none tracking-[-0.03em] text-ink md:text-5xl"
+                    dir="ltr"
+                  >
+                    02
+                  </span>
+                  <div>
+                    <p
+                      className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-cobalt"
+                      dir="ltr"
+                    >
+                      {copy.stepMeta[1]}
+                    </p>
+                    <h3 className="mt-1.5 text-xl font-bold text-ink md:text-2xl">{copy.steps[1]}</h3>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-muted" dir="ltr">
+                  {pad2(2)} / 03
                 </span>
               </div>
-              <h3 className="mt-2 text-lg font-bold text-ink">{copy.steps[1]}</h3>
-              <p className="mt-1 text-sm text-muted">{copy.scopesLegend}</p>
+              <p className="mt-3 text-sm text-muted">{copy.scopesLegend}</p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {BRIEF_SCOPES.map((option) => {
@@ -251,17 +282,19 @@ export default function ProjectBriefBuilder() {
                       <span
                         className={cn(
                           "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors",
-                          "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt",
+                          OPTION_BASE,
                           checked
-                            ? "border-cobalt bg-cobalt-tint text-cobalt"
-                            : "border-hairline-strong bg-canvas text-ink hover:border-ink"
+                            ? "border-ink bg-ink text-white"
+                            : "border-hairline-strong bg-canvas/70 text-ink hover:border-ink"
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "flex size-4 shrink-0 items-center justify-center rounded border",
-                            checked ? "border-cobalt bg-cobalt text-white" : "border-hairline-strong bg-surface"
+                            "flex size-4 shrink-0 items-center justify-center rounded-sm border",
+                            checked
+                              ? "border-white bg-white text-ink"
+                              : "border-hairline-strong bg-surface"
                           )}
                         >
                           {checked && <Check className="size-3" strokeWidth={3} />}
@@ -275,18 +308,31 @@ export default function ProjectBriefBuilder() {
             </fieldset>
 
             {/* Step 03 — language + notes */}
-            <fieldset className="rounded-lg border border-hairline bg-surface p-5 sm:p-7">
+            <fieldset className="border-t-2 border-ink pt-5">
               <legend className="sr-only">{copy.languageLegend}</legend>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-cobalt" dir="ltr">
-                  {copy.stepMeta[2]}
-                </span>
-                <span className="font-mono text-[11px] text-muted" dir="ltr">
-                  03 / 03
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-baseline gap-4">
+                  <span
+                    className="font-mono text-4xl font-semibold leading-none tracking-[-0.03em] text-ink md:text-5xl"
+                    dir="ltr"
+                  >
+                    03
+                  </span>
+                  <div>
+                    <p
+                      className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-cobalt"
+                      dir="ltr"
+                    >
+                      {copy.stepMeta[2]}
+                    </p>
+                    <h3 className="mt-1.5 text-xl font-bold text-ink md:text-2xl">{copy.steps[2]}</h3>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-muted" dir="ltr">
+                  {pad2(3)} / 03
                 </span>
               </div>
-              <h3 className="mt-2 text-lg font-bold text-ink">{copy.steps[2]}</h3>
-              <p className="mt-1 text-sm text-muted">{copy.languageLegend}</p>
+              <p className="mt-3 text-sm text-muted">{copy.languageLegend}</p>
 
               <div className="mt-5 grid gap-2 sm:grid-cols-3">
                 {BRIEF_LANGUAGES.map((option) => {
@@ -303,18 +349,18 @@ export default function ProjectBriefBuilder() {
                       />
                       <span
                         className={cn(
-                          "flex items-center justify-center gap-2 rounded-md border px-3.5 py-3 text-sm font-medium transition-colors",
-                          "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt",
+                          "flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
+                          OPTION_BASE,
                           checked
-                            ? "border-cobalt bg-cobalt-tint text-cobalt"
-                            : "border-hairline bg-canvas text-ink hover:border-hairline-strong"
+                            ? "border-ink bg-ink text-white"
+                            : "border-hairline-strong bg-canvas/70 text-ink hover:border-ink"
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "size-2 rounded-full",
-                            checked ? "bg-cobalt" : "border border-hairline-strong"
+                            "size-2 shrink-0 rounded-full",
+                            checked ? "bg-white" : "border border-hairline-strong"
                           )}
                         />
                         {option.label[lang]}
@@ -324,7 +370,7 @@ export default function ProjectBriefBuilder() {
                 })}
               </div>
 
-              <div className="mt-7 border-t border-hairline pt-6">
+              <div className="mt-8 border-t border-hairline-strong pt-5">
                 <div className="flex items-center justify-between gap-3">
                   <label htmlFor="brief-notes" className="text-sm font-semibold text-ink">
                     {copy.notesLabel}{" "}
@@ -341,35 +387,42 @@ export default function ProjectBriefBuilder() {
                   maxLength={NOTES_MAX}
                   rows={3}
                   placeholder={copy.notesPlaceholder}
-                  className="mt-2 w-full resize-y rounded-md border border-hairline-strong bg-canvas px-3.5 py-3 text-sm leading-7 text-ink transition-colors placeholder:text-muted/70 focus:border-cobalt"
+                  className="mt-2 w-full resize-y border-0 border-b border-hairline-strong bg-transparent px-0 py-2.5 text-sm leading-7 text-ink transition-colors placeholder:text-muted/70 focus:border-cobalt"
                 />
               </div>
             </fieldset>
           </form>
 
-          {/* Live brief */}
-          <div className="lg:col-span-5">
+          {/* Live brief ticket */}
+          <div className="min-w-0 lg:col-span-5">
             <Reveal className="lg:sticky lg:top-28">
-              <div className="relative overflow-hidden rounded-lg bg-obsidian text-white">
-                <div aria-hidden="true" className="obsidian-grid pointer-events-none absolute inset-0 opacity-70" />
+              <div className="on-dark relative overflow-hidden bg-obsidian text-white">
+                <div aria-hidden="true" className="h-1.5 w-full bg-cobalt" />
+
                 <div className="relative p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-white/50" dir="ltr">
+                    <span
+                      className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white/55"
+                      dir="ltr"
+                    >
                       {copy.previewLabel}
                     </span>
-                    <span className="flex items-center gap-2 font-mono text-[11px] text-white/40" dir="ltr">
-                      <span className="size-1.5 rounded-full bg-white/50" aria-hidden="true" />
+                    <span
+                      className="flex items-center gap-2 font-mono text-[11px] text-white/45"
+                      dir="ltr"
+                    >
+                      <span className="size-1.5 rounded-full bg-cobalt-tint" aria-hidden="true" />
                       READY
                     </span>
                   </div>
-                  <h3 className="mt-3 text-xl font-bold text-white md:text-2xl">{copy.previewTitle}</h3>
+                  <h3 className="mt-3 text-2xl font-bold text-white">{copy.previewTitle}</h3>
 
-                  <dl className="mt-6 border-t border-dark-border text-sm" aria-live="polite">
-                    <div className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-dark-border py-3.5 sm:grid-cols-[8rem_1fr]">
+                  <dl className="mt-6 border-t border-white/15 text-sm" aria-live="polite">
+                    <div className="grid grid-cols-[5rem_1fr] gap-4 border-b border-dashed border-white/15 py-3.5 sm:grid-cols-[7rem_1fr]">
                       <dt className="text-xs leading-6 text-white/50">{copy.previewLabels.type}</dt>
                       <dd className="font-medium leading-6 text-white">{typeLabel}</dd>
                     </div>
-                    <div className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-dark-border py-3.5 sm:grid-cols-[8rem_1fr]">
+                    <div className="grid grid-cols-[5rem_1fr] gap-4 border-b border-dashed border-white/15 py-3.5 sm:grid-cols-[7rem_1fr]">
                       <dt className="text-xs leading-6 text-white/50">{copy.previewLabels.scopes}</dt>
                       <dd className="leading-6 text-white">
                         {scopeLabels.length > 0 ? (
@@ -377,7 +430,7 @@ export default function ProjectBriefBuilder() {
                             {scopeLabels.map((label) => (
                               <span
                                 key={label}
-                                className="rounded border border-white/15 bg-white/[0.05] px-2 py-0.5 text-xs leading-5 text-white/85"
+                                className="border border-white/20 bg-white/[0.05] px-2 py-0.5 text-xs leading-5 text-white/85"
                               >
                                 {label}
                               </span>
@@ -388,11 +441,11 @@ export default function ProjectBriefBuilder() {
                         )}
                       </dd>
                     </div>
-                    <div className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-dark-border py-3.5 sm:grid-cols-[8rem_1fr]">
+                    <div className="grid grid-cols-[5rem_1fr] gap-4 border-b border-dashed border-white/15 py-3.5 sm:grid-cols-[7rem_1fr]">
                       <dt className="text-xs leading-6 text-white/50">{copy.previewLabels.language}</dt>
                       <dd className="font-medium leading-6 text-white">{languageLabel}</dd>
                     </div>
-                    <div className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5 sm:grid-cols-[8rem_1fr]">
+                    <div className="grid grid-cols-[5rem_1fr] gap-4 py-3.5 sm:grid-cols-[7rem_1fr]">
                       <dt className="text-xs leading-6 text-white/50">{copy.previewLabels.notes}</dt>
                       <dd className="whitespace-pre-wrap break-words leading-6 text-white/85">
                         {notes.trim() || <span className="text-white/40">{copy.previewNoNotes}</span>}
@@ -400,19 +453,32 @@ export default function ProjectBriefBuilder() {
                     </div>
                   </dl>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-md bg-white px-4 text-sm font-semibold text-obsidian transition-colors hover:bg-cobalt-tint"
-                    >
-                      <WhatsAppIcon className="size-4" />
-                      {copy.actions.whatsapp}
-                    </a>
+                  {/* Perforation with paper notches cut into the ticket edges */}
+                  <div className="relative my-6 -mx-6 sm:-mx-8">
+                    <div className="border-t border-dashed border-white/25" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -start-3.5 top-1/2 size-7 -translate-y-1/2 rounded-full bg-paper"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -end-3.5 top-1/2 size-7 -translate-y-1/2 rounded-full bg-paper"
+                    />
+                  </div>
+
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-obsidian transition-colors hover:bg-cobalt-tint"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    {copy.actions.whatsapp}
+                  </a>
+                  <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                     <a
                       href={mailHref}
-                      className="inline-flex h-11 items-center gap-2 rounded-md border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:border-white/50"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition-colors hover:border-white"
                     >
                       <Mail className="size-4" aria-hidden="true" />
                       {copy.actions.email}
@@ -420,7 +486,7 @@ export default function ProjectBriefBuilder() {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-transparent px-4 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
                     >
                       {copyState === "copied" ? (
                         <Check className="size-4 text-white" aria-hidden="true" />
@@ -442,7 +508,7 @@ export default function ProjectBriefBuilder() {
                         : ""}
                   </p>
 
-                  <p className="mt-5 flex items-start gap-2 border-t border-dark-border pt-4 text-xs leading-6 text-white/45">
+                  <p className="mt-5 flex items-start gap-2 border-t border-white/15 pt-4 text-xs leading-6 text-white/45">
                     <span className="mt-0.5 size-1.5 shrink-0 rounded-full bg-white/30" aria-hidden="true" />
                     {copy.hint}
                   </p>

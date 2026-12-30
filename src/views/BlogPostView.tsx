@@ -87,7 +87,7 @@ export default function BlogPostView({
       <header className="relative overflow-hidden border-b border-hairline">
         <div aria-hidden="true" className="paper-dots pointer-events-none absolute inset-0 opacity-40" />
 
-        <div className="shell relative pb-10 pt-8 md:pb-14 md:pt-12">
+        <div className="shell relative pb-10 pt-8 md:pb-12 md:pt-12">
           <Breadcrumbs
             lang={lang}
             items={[
@@ -97,39 +97,48 @@ export default function BlogPostView({
             ]}
           />
 
-          <div className="mx-auto mt-8 max-w-3xl md:mt-10">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-cobalt-tint px-2.5 py-1 text-xs font-medium leading-5 text-cobalt">
+          <div className="mt-8 max-w-4xl md:mt-10">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+              <span className="inline-flex items-center gap-2 font-semibold text-cobalt">
+                <span className="size-1.5 shrink-0 bg-cobalt" aria-hidden="true" />
                 {post.category[lang]}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+              <span className="inline-flex items-center gap-1.5 text-muted">
                 <Clock className="size-3.5" aria-hidden="true" />
                 {post.readingTime[lang]}
               </span>
               {version && (
                 <span
-                  className="rounded border border-hairline-strong bg-surface px-2 py-0.5 font-mono text-[11px] font-medium leading-5 text-cobalt"
+                  className="border border-hairline-strong px-2 py-0.5 font-mono text-[11px] font-medium leading-5 text-cobalt"
                   dir="ltr"
                 >
                   {version}
                 </span>
               )}
+              <span
+                className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
+                dir="ltr"
+              >
+                {copy.meta}
+              </span>
             </div>
 
             <h1
               className={cn(
-                "mt-5 text-3xl font-bold leading-[1.3] text-ink sm:text-4xl lg:text-[2.9rem] lg:leading-[1.22]",
-                lang === "en" && "tracking-[-0.03em]"
+                "mt-5 text-3xl font-bold leading-[1.3] text-ink sm:text-4xl lg:text-[3.1rem] lg:leading-[1.18]",
+                lang === "en" && "tracking-[-0.035em]"
               )}
             >
               {post.title[lang]}
             </h1>
 
-            <p className="mt-5 text-base leading-8 text-muted md:text-lg md:leading-9">{post.excerpt[lang]}</p>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-muted md:text-lg md:leading-9">
+              {post.excerpt[lang]}
+            </p>
 
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
               <span className="font-semibold text-ink">{BRAND.name[lang]}</span>
-              <span aria-hidden="true" className="text-muted/50">
+              <span aria-hidden="true" className="text-muted/40">
                 /
               </span>
               <span dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -140,9 +149,9 @@ export default function BlogPostView({
         </div>
       </header>
 
-      {/* Cover */}
+      {/* Cover — sharp, full-bleed inside the shell */}
       <div className="shell mt-8 md:mt-10">
-        <figure className="overflow-hidden rounded-lg border border-hairline bg-surface p-2 sm:p-3">
+        <figure>
           <Image
             src={post.cover}
             alt={post.coverAlt[lang]}
@@ -150,8 +159,8 @@ export default function BlogPostView({
             height={675}
             priority
             unoptimized
-            sizes="(min-width: 1280px) 1160px, 92vw"
-            className="aspect-[16/9] h-auto w-full rounded-md object-cover"
+            sizes="(min-width: 1280px) 1200px, 92vw"
+            className="aspect-[16/9] h-auto w-full object-cover"
           />
         </figure>
       </div>
@@ -163,11 +172,14 @@ export default function BlogPostView({
             {post.intro[lang]}
           </p>
 
-          {post.sections.map((section) => (
-            <section key={section.heading.en} className="mt-11 md:mt-14">
+          {post.sections.map((section, sectionIndex) => (
+            <section key={section.heading.en} className="mt-11 border-t border-hairline pt-7 md:mt-14">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-cobalt" dir="ltr">
+                {String(sectionIndex + 1).padStart(2, "0")}
+              </p>
               <h2
                 className={cn(
-                  "text-2xl font-bold leading-snug text-ink md:text-[1.75rem]",
+                  "mt-2 text-2xl font-bold leading-snug text-ink md:text-[1.75rem]",
                   lang === "en" && "tracking-[-0.02em]"
                 )}
               >
@@ -190,15 +202,24 @@ export default function BlogPostView({
           {/* Checklist */}
           <section
             aria-labelledby="article-checklist"
-            className="mt-12 rounded-lg border border-hairline bg-surface p-6 md:mt-16 md:p-8"
+            className="on-dark mt-12 bg-obsidian p-6 text-white sm:p-8 md:mt-16 md:p-10"
           >
-            <h2 id="article-checklist" className="text-xl font-bold text-ink md:text-2xl">
+            <div className="flex items-center gap-2.5">
+              <span className="size-2.5 shrink-0 bg-cobalt-tint" aria-hidden="true" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50" dir="ltr">
+                CHECKLIST
+              </span>
+            </div>
+            <h2 id="article-checklist" className="mt-3 text-xl font-bold text-white md:text-2xl">
               {post.checklistTitle[lang]}
             </h2>
-            <ul className="mt-5 space-y-3.5">
+            <ul className="mt-6 border-t border-white/15">
               {post.checklist.map((item) => (
-                <li key={item.en} className="flex items-start gap-3 text-sm leading-7 text-ink md:text-[15px]">
-                  <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded bg-cobalt-tint text-cobalt">
+                <li
+                  key={item.en}
+                  className="flex items-start gap-3 border-b border-white/10 py-3.5 text-sm leading-7 text-white/85 md:text-[15px]"
+                >
+                  <span className="mt-1 flex size-5 shrink-0 items-center justify-center bg-cobalt text-white">
                     <Check className="size-3" strokeWidth={3} aria-hidden="true" />
                   </span>
                   <span>{item[lang]}</span>
@@ -209,19 +230,24 @@ export default function BlogPostView({
 
           {/* Related article */}
           {related && (
-            <div className="mt-12 border-t border-hairline-strong pt-6 md:mt-16">
+            <div className="mt-12 border-t-2 border-ink pt-6 md:mt-16">
               <p className="text-xs font-medium text-muted">{copy.next}</p>
               <Link
                 href={localeHref(lang, `/blog/${related.slug}`)}
-                className="group mt-3 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-hairline bg-surface p-5 transition-colors hover:border-cobalt md:p-6"
+                className="group mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6"
               >
                 <span className="min-w-0">
-                  <span className="block text-xs font-medium text-cobalt">{related.category[lang]}</span>
-                  <span className="mt-1.5 block text-lg font-bold leading-snug text-ink transition-colors group-hover:text-cobalt md:text-xl">
+                  <span className="block text-xs font-semibold text-cobalt">{related.category[lang]}</span>
+                  <span
+                    className={cn(
+                      "mt-1.5 block text-xl font-bold leading-snug text-ink transition-colors group-hover:text-cobalt md:text-2xl",
+                      lang === "en" && "tracking-[-0.015em]"
+                    )}
+                  >
                     {related.title[lang]}
                   </span>
                 </span>
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-hairline-strong text-cobalt transition-colors group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white">
                   <Arrow
                     className={cn("size-4 transition-transform duration-300", arrowNudge)}
                     aria-hidden="true"

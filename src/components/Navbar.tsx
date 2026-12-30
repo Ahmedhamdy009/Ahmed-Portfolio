@@ -1,31 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Globe, Menu, X } from "lucide-react";
-import { NAV_LINKS } from "@/data/portfolio-data";
-import { useLang } from "@/components/MotionPrimitives";
-import { cn, localeHref, switchLangHref } from "@/lib/utils";
+import { ArrowLeft, ArrowRight, Globe, Menu, X } from "lucide-react";
+import { BRAND, NAV_LINKS } from "@/data/portfolio-data";
+import { WhatsAppIcon, useLang } from "@/components/MotionPrimitives";
+import { cn, localeHref, pad2, switchLangHref } from "@/lib/utils";
 
 const COPY = {
   ar: {
     navLabel: "التنقل الرئيسي",
     homeLabel: "أحمد حمدي — الصفحة الرئيسية",
+    roleLine: "WordPress & Frontend",
     cta: "ابدأ مشروعك",
     switchLabel: "التبديل إلى الإنجليزية",
     switchShort: "EN",
     menuOpen: "فتح القائمة",
     menuClose: "إغلاق القائمة",
+    menuLabel: "قائمة التنقل",
+    waMessage: "مرحباً أحمد، أرغب في مناقشة مشروع جديد.",
   },
   en: {
     navLabel: "Primary navigation",
     homeLabel: "Ahmed Hamdy — home",
+    roleLine: "WordPress & Frontend",
     cta: "Start a project",
     switchLabel: "Switch to Arabic",
     switchShort: "AR",
     menuOpen: "Open menu",
     menuClose: "Close menu",
+    menuLabel: "Navigation menu",
+    waMessage: "Hi Ahmed, I'd like to discuss a new project.",
   },
 } as const;
 
@@ -33,6 +39,9 @@ export default function Navbar() {
   const lang = useLang();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const copy = COPY[lang];
 
   // Close the mobile menu after every navigation.
@@ -41,13 +50,31 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+    toggleRef.current?.focus();
+  }
 
   const current = pathname.replace(/\/+$/g, "") || "/";
   const isActive = (href: string) => {
@@ -66,21 +93,36 @@ export default function Navbar() {
 
   const targetLang = lang === "ar" ? "en" : "ar";
   const switchHref = switchLangHref(pathname);
+  const ForwardArrow = lang === "ar" ? ArrowLeft : ArrowRight;
+  const whatsappHref = `${BRAND.whatsapp.url}?text=${encodeURIComponent(copy.waMessage)}`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-canvas/90 backdrop-blur-md">
-      <div className="shell flex h-16 items-center justify-between gap-3 md:h-[68px]">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b bg-canvas transition-colors duration-300",
+        scrolled ? "border-hairline bg-canvas shadow-[0_1px_0_0_rgba(15,18,24,0.04)]" : "border-transparent"
+      )}
+    >
+      <div className="shell flex h-[72px] items-center justify-between gap-3">
         <Link
           href={localeHref(lang, "/")}
           aria-label={copy.homeLabel}
-          className="flex shrink-0 items-center gap-3 rounded-sm"
+          className="group flex shrink-0 items-center gap-3 rounded-sm"
         >
-          <span className="text-[22px] font-bold leading-none tracking-tight text-ink" dir="ltr">
-            AH<span className="text-cobalt">.</span>
+          <span
+            className="flex size-10 items-center justify-center bg-cobalt text-sm font-bold leading-none text-white transition-colors duration-300 group-hover:bg-ink"
+            dir="ltr"
+          >
+            AH
           </span>
-          <span className="hidden h-6 w-px bg-hairline-strong sm:block" aria-hidden="true" />
-          <span className="hidden font-mono text-[11px] tracking-[0.12em] text-muted lg:inline" dir="ltr">
-            WORDPRESS &amp; FRONTEND
+          <span className="hidden flex-col leading-tight sm:flex">
+            <span className="text-[15px] font-bold text-ink">{BRAND.name[lang]}</span>
+            <span
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted"
+              dir="ltr"
+            >
+              {copy.roleLine}
+            </span>
           </span>
         </Link>
 
@@ -93,15 +135,15 @@ export default function Navbar() {
                 href={localeHref(lang, link.href)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative px-3 py-2 text-sm font-medium transition-colors",
-                  active ? "text-ink" : "text-muted hover:text-ink"
+                  "relative px-3.5 py-2 text-sm transition-colors",
+                  active ? "font-semibold text-ink" : "font-medium text-muted hover:text-ink"
                 )}
               >
                 {link.label[lang]}
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-cobalt"
+                    className="absolute inset-x-3.5 -bottom-1 h-0.5 bg-cobalt"
                   />
                 )}
               </Link>
@@ -115,63 +157,127 @@ export default function Navbar() {
             hrefLang={targetLang}
             lang={targetLang}
             aria-label={copy.switchLabel}
-            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-hairline bg-surface px-3 font-mono text-xs font-medium text-ink transition-colors hover:border-cobalt hover:text-cobalt"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-hairline-strong px-3.5 font-mono text-[11px] font-medium tracking-[0.08em] text-ink transition-colors hover:border-ink"
           >
-            <Globe className="size-4" aria-hidden="true" />
+            <Globe className="size-3.5" aria-hidden="true" />
             <span dir="ltr">{copy.switchShort}</span>
           </Link>
 
           <Link
             href={localeHref(lang, "/#brief")}
-            className="hidden h-10 items-center rounded-md bg-cobalt px-4 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover sm:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-semibold text-canvas transition-colors hover:bg-cobalt sm:inline-flex"
           >
             {copy.cta}
+            <ForwardArrow className="size-3.5 shrink-0" aria-hidden="true" />
           </Link>
 
           <button
+            ref={toggleRef}
             type="button"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? copy.menuClose : copy.menuOpen}
-            className="inline-flex size-10 items-center justify-center rounded-md border border-hairline bg-surface text-ink transition-colors hover:border-hairline-strong lg:hidden"
+            aria-label={copy.menuOpen}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-hairline-strong text-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas lg:hidden"
           >
-            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            <Menu className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-hairline bg-canvas lg:hidden">
-          <nav aria-label={copy.navLabel} className="shell py-2">
-            <ul>
-              {NAV_LINKS.map((link) => {
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={copy.menuLabel}
+          className="on-dark fixed inset-0 z-[60] flex flex-col bg-obsidian text-white lg:hidden"
+        >
+          <div className="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5 sm:px-8">
+            <Link
+              href={localeHref(lang, "/")}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 rounded-sm"
+            >
+              <span
+                className="flex size-10 items-center justify-center bg-cobalt text-sm font-bold leading-none text-white"
+                dir="ltr"
+              >
+                AH
+              </span>
+              <span className="text-[15px] font-bold text-white">{BRAND.name[lang]}</span>
+            </Link>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={closeMenu}
+              aria-label={copy.menuClose}
+              className="inline-flex size-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav aria-label={copy.navLabel} className="flex flex-1 flex-col overflow-y-auto px-5 py-6 sm:px-8">
+            <ul className="flex flex-col">
+              {NAV_LINKS.map((link, index) => {
                 const active = isActive(link.href);
                 return (
-                  <li key={link.key} className="border-b border-hairline last:border-b-0">
+                  <li key={link.key} className="border-b border-white/10">
                     <Link
                       href={localeHref(lang, link.href)}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
-                      className={cn(
-                        "flex items-center justify-between py-3.5 text-base font-medium transition-colors",
-                        active ? "text-cobalt" : "text-ink hover:text-cobalt"
-                      )}
+                      className="flex items-baseline gap-4 py-4"
                     >
-                      {link.label[lang]}
-                      {active && <span className="size-1.5 rounded-full bg-cobalt" aria-hidden="true" />}
+                      <span className="font-mono text-xs font-medium text-white/35" dir="ltr">
+                        {pad2(index + 1)}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-2xl font-bold transition-colors sm:text-3xl",
+                          active ? "text-white" : "text-white/70 hover:text-white"
+                        )}
+                      >
+                        {link.label[lang]}
+                      </span>
+                      {active && (
+                        <span className="ms-auto size-2 self-center rounded-full bg-cobalt-tint" aria-hidden="true" />
+                      )}
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <Link
-              href={localeHref(lang, "/#brief")}
-              onClick={() => setOpen(false)}
-              className="mb-3 mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-cobalt px-5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
-            >
-              {copy.cta}
-            </Link>
+
+            <div className="mt-8 flex flex-col gap-4">
+              <Link
+                href={localeHref(lang, "/#brief")}
+                onClick={() => setOpen(false)}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-obsidian transition-colors hover:bg-cobalt-tint"
+              >
+                {copy.cta}
+                <ForwardArrow className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                <a
+                  href={`mailto:${BRAND.email}`}
+                  className="break-all font-mono text-xs text-white/65 underline-offset-4 hover:text-white hover:underline"
+                  dir="ltr"
+                >
+                  {BRAND.email}
+                </a>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-white/80 hover:text-white"
+                >
+                  <WhatsAppIcon className="size-4" />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </nav>
         </div>
       )}

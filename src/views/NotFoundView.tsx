@@ -35,23 +35,27 @@ export default function NotFoundView() {
       <div aria-hidden="true" className="paper-dots pointer-events-none absolute inset-0 opacity-40" />
 
       <div className="shell relative py-20">
-        <p className="font-mono text-xs font-semibold tracking-[0.14em] text-cobalt" dir="ltr">
-          {copy.meta}
+        <p className="flex items-center gap-2.5 text-sm font-semibold text-ink">
+          <span className="size-2.5 shrink-0 bg-cobalt" aria-hidden="true" />
+          {copy.eyebrow}
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted" dir="ltr">
+            / {copy.meta}
+          </span>
         </p>
+
         <p
           aria-hidden="true"
           dir="ltr"
-          className="mt-6 font-mono text-[clamp(5rem,18vw,11rem)] font-semibold leading-none tracking-[-0.06em] text-ink/10"
+          className="stroke-ink mt-4 select-none font-mono text-[clamp(7rem,24vw,15rem)] font-semibold leading-none tracking-[-0.07em]"
         >
           404
         </p>
 
-        <div className="-mt-4 max-w-xl">
-          <span className="text-xs font-medium text-muted">{copy.eyebrow}</span>
+        <div className="relative -mt-4 max-w-xl md:-mt-8">
           <h1
             className={cn(
-              "mt-2 text-4xl font-bold text-ink sm:text-5xl",
-              lang === "en" && "tracking-[-0.035em]"
+              "text-4xl font-bold text-ink sm:text-5xl",
+              lang === "en" && "tracking-[-0.04em]"
             )}
           >
             {copy.title}
@@ -61,7 +65,7 @@ export default function NotFoundView() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href={localeHref(lang, "/")}
-              className="group inline-flex h-12 items-center gap-2 rounded-md bg-cobalt px-6 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-cobalt px-6 text-sm font-semibold text-white transition-colors hover:bg-ink"
             >
               {copy.home}
               <Arrow
@@ -71,7 +75,7 @@ export default function NotFoundView() {
             </Link>
             <Link
               href={localeHref(lang, "/projects")}
-              className="inline-flex h-12 items-center rounded-md border border-hairline-strong bg-surface px-6 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              className="inline-flex h-12 items-center rounded-full border border-hairline-strong px-6 text-sm font-semibold text-ink transition-colors hover:border-ink"
             >
               {copy.projects}
             </Link>

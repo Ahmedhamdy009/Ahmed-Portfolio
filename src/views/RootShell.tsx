@@ -108,7 +108,7 @@ export function rootMetadata(lang: Lang): Metadata {
 export const rootViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F7F6F2",
+  themeColor: "#F2EFE7",
   colorScheme: "light",
 };
 

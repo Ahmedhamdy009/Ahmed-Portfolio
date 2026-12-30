@@ -52,19 +52,25 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-obsidian text-white">
-      <div aria-hidden="true" className="obsidian-grid pointer-events-none absolute inset-0 opacity-60" />
+    <footer className="on-dark relative overflow-hidden border-t border-white/10 bg-obsidian text-white">
+      <span
+        aria-hidden="true"
+        dir="ltr"
+        className="stroke-white pointer-events-none absolute -bottom-[0.12em] end-4 hidden select-none font-sans text-[24vw] font-bold leading-none opacity-60 md:block lg:end-12"
+      >
+        AH.
+      </span>
 
-      <div className="shell relative grid gap-12 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-12 lg:gap-8">
+      <div className="shell relative z-10 grid gap-12 pb-12 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-12 lg:gap-8">
         <div className="md:col-span-2 lg:col-span-4">
           <Link
             href={localeHref(lang, "/")}
-            className="inline-flex items-baseline text-3xl font-bold leading-none tracking-tight text-white"
+            className="inline-flex items-baseline text-4xl font-bold leading-none tracking-tight text-white"
             dir="ltr"
           >
-            AH<span className="text-white/40">.</span>
+            AH<span className="text-cobalt-tint">.</span>
           </Link>
-          <p className="mt-2 font-mono text-[11px] tracking-[0.14em] text-white/45" dir="ltr">
+          <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-white/45" dir="ltr">
             {copy.roleLine.toUpperCase()}
           </p>
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">{copy.tagline}</p>
@@ -86,13 +92,16 @@ export default function Footer() {
         </div>
 
         <nav aria-label={copy.explore} className="lg:col-span-2">
-          <h2 className="text-sm font-semibold text-white/90">{copy.explore}</h2>
-          <ul className="mt-4 space-y-2.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+            <span className="size-1.5 shrink-0 bg-white/60" aria-hidden="true" />
+            {copy.explore}
+          </h2>
+          <ul className="mt-5 space-y-3">
             {exploreLinks.map((link) => (
               <li key={link.key}>
                 <Link
                   href={localeHref(lang, link.href)}
-                  className="text-sm text-white/70 transition-colors hover:text-white"
+                  className="text-sm text-white/65 transition-colors hover:text-white"
                 >
                   {link.label[lang]}
                 </Link>
@@ -102,13 +111,16 @@ export default function Footer() {
         </nav>
 
         <nav aria-label={copy.services} className="lg:col-span-3">
-          <h2 className="text-sm font-semibold text-white/90">{copy.services}</h2>
-          <ul className="mt-4 space-y-2.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+            <span className="size-1.5 shrink-0 bg-white/60" aria-hidden="true" />
+            {copy.services}
+          </h2>
+          <ul className="mt-5 space-y-3">
             {SERVICES.map((service) => (
               <li key={service.id}>
                 <Link
                   href={localeHref(lang, "/#services")}
-                  className="text-sm text-white/70 transition-colors hover:text-white"
+                  className="text-sm text-white/65 transition-colors hover:text-white"
                 >
                   {service.title[lang]}
                 </Link>
@@ -118,8 +130,11 @@ export default function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h2 className="text-sm font-semibold text-white/90">{copy.contact}</h2>
-          <ul className="mt-4 space-y-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+            <span className="size-1.5 shrink-0 bg-white/60" aria-hidden="true" />
+            {copy.contact}
+          </h2>
+          <ul className="mt-5 space-y-3.5">
             <li>
               <a
                 href={`mailto:${BRAND.email}`}
@@ -143,17 +158,17 @@ export default function Footer() {
             </li>
           </ul>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <Link
               href={switchLangHref(pathname)}
               hrefLang={lang === "ar" ? "en" : "ar"}
-              className="inline-flex h-9 items-center rounded-md border border-white/15 px-3 text-xs font-medium text-white/80 transition-colors hover:border-white/40 hover:text-white"
+              className="inline-flex h-9 items-center rounded-full border border-white/20 px-4 text-xs font-medium text-white/80 transition-colors hover:border-white hover:text-white"
             >
               {copy.switchLang}
             </Link>
             <a
               href="#main"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/15 px-3 text-xs font-medium text-white/80 transition-colors hover:border-white/40 hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 px-4 text-xs font-medium text-white/80 transition-colors hover:border-white hover:text-white"
             >
               <ArrowUp className="size-3.5" aria-hidden="true" />
               {copy.top}
@@ -162,7 +177,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative border-t border-dark-border">
+      <div className="relative z-10 border-t border-white/10">
         <div className="shell flex flex-col gap-2 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>{copy.rights}</p>
           <p className="font-mono" dir="ltr">
