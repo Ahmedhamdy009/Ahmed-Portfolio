@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  AlertCircle,
   Check,
   CheckCircle2,
-  CircleAlert,
   Copy,
   ExternalLink,
-  LoaderCircle,
+  Loader2,
   Mail,
   Send,
 } from "lucide-react";
@@ -15,87 +15,77 @@ import { BRAND, CONTACT_LIMITS, type Lang } from "@/data/portfolio-data";
 import { WhatsAppIcon, useLang } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
-/* -------------------------------------------------------------------------- */
-/*  Copy                                                                      */
-/* -------------------------------------------------------------------------- */
-
 const COPY = {
   ar: {
-    index: "06",
-    eyebrow: "التواصل",
-    meta: "DIRECT / FORM",
-    title: "لنتحدث عن مشروعك",
-    desc: "أرسل تفاصيل موجزة عبر النموذج، أو تواصل مباشرة عبر البريد أو واتساب. كل الطرق تؤدي إلى نفس الصندوق.",
-    directTitle: "تواصل مباشر",
-    emailLabel: "البريد الإلكتروني",
-    emailHint: "للتفاصيل والملفات",
-    whatsappLabel: "واتساب",
-    whatsappHint: "للمحادثة السريعة",
+    eyebrow: "تواصل معي الآن",
+    titleLead: "هل لديك فكرة مشروع؟",
+    titleHighlight: "لنحوّلها إلى واقع",
+    desc: "أرسل تفاصيل مختصرة عبر النموذج، أو تواصل مباشرةً عبر البريد الإلكتروني أو واتساب لمناقشة النطاق والخطوات التالية.",
+    emailBtn: "راسلني بالبريد",
+    waBtn: "واتساب مباشر",
+    directEmailTitle: "البريد الإلكتروني المباشر",
+    directWaTitle: "واتساب المباشر",
     socialsLabel: "على المنصات",
     copyEmail: "نسخ البريد",
-    copyWhatsapp: "نسخ الرقم",
+    copyWa: "نسخ الرقم",
     copied: "تم النسخ",
-    formTitle: "أو أرسل رسالة",
-    formMeta: "FORM / 01",
-    formDesc: "املأ الحقول التالية وأرسل رسالتك — أو استخدم البريد وواتساب بجانبك.",
+    formTitle: "أرسل لي رسالة",
+    formDesc: "املأ الحقول التالية لتجهيز رسالتك وإرسالها بضغطة واحدة.",
     labels: {
-      name: "الاسم",
+      name: "الاسم بالكامل",
       email: "البريد الإلكتروني",
-      phone: "الهاتف / واتساب (اختياري)",
+      phone: "الهاتف أو واتساب (اختياري)",
       message: "تفاصيل المشروع",
     },
     placeholders: {
-      name: "اسمك الكامل",
+      name: "اكتب اسمك الكريم",
       email: "name@example.com",
       phone: "+20 1XX XXX XXXX",
       message: "ما الذي تريد بناءه؟ وما أهم متطلباتك؟",
     },
     submit: "إرسال الرسالة",
     submitting: "جارٍ الإرسال…",
-    privacy: "بياناتك تُستخدم للرد على رسالتك فقط.",
+    privacy: "بياناتك تُستخدم فقط للرد على رسالتك.",
     errors: {
       name: "اكتب اسمك (حرفان على الأقل).",
-      email: "اكتب بريدًا إلكترونيًا صحيحًا.",
+      email: "اكتب بريداً إلكترونياً صحيحاً.",
       phone: "رقم الهاتف أطول من المسموح.",
       message: "اكتب 10 أحرف على الأقل في تفاصيل المشروع.",
-      captcha: "أكمل خطوة التحقق الأمني أولًا.",
-      sendFailed: "تعذّر إرسال الرسالة الآن. جرّب البريد أو واتساب بالأسفل.",
-      network: "تعذّر الاتصال بالخادم. جرّب البريد أو واتساب بالأسفل.",
+      captcha: "أكمل خطوة التحقق الأمني أولاً.",
+      sendFailed: "تعذر إرسال الرسالة الآن. جرّب البريد أو واتساب.",
+      network: "تعذر الاتصال بالخادم. جرّب البريد أو واتساب.",
     },
     success: {
-      title: "تم إرسال رسالتك",
-      body: "شكرًا لتواصلك — وصلت رسالتك وسأرد عليك عبر البريد الذي تركته.",
-      again: "إرسال رسالة أخرى",
+      title: "تم إرسال رسالتك بنجاح",
+      body: "شكراً لتواصلك — وصلت رسالتك وسأرد عليك عبر البريد الإلكتروني الذي تركته.",
+      again: "إرسال رسالة جديدة",
     },
     fallback: {
-      title: "رسالتك جاهزة للإرسال",
-      body: "الإرسال التلقائي من النموذج غير مفعّل في هذه النسخة، لذلك لم تُرسَل الرسالة بعد. اضغط أحد الخيارين بالأسفل لإكمال الإرسال عبر بريدك أو واتساب — التفاصيل معبّأة مسبقًا.",
+      title: "رسالتك جاهزة للإرسال الآن",
+      body: "الإرسال التلقائي غير مفعّل في هذه النسخة، لذا اضغط أحد الزرين لإكمال الإرسال عبر بريدك أو واتساب بالتفاصيل المعبّأة مسبقاً.",
       email: "إرسال عبر البريد",
       whatsapp: "إرسال عبر واتساب",
-      back: "العودة إلى النموذج",
+      back: "العودة للنموذج",
     },
   },
   en: {
-    index: "06",
-    eyebrow: "Contact",
-    meta: "DIRECT / FORM",
-    title: "Let's talk about your project",
-    desc: "Send a short message through the form, or reach out directly by email or WhatsApp. Every route lands in the same inbox.",
-    directTitle: "Direct contact",
-    emailLabel: "Email",
-    emailHint: "For details and files",
-    whatsappLabel: "WhatsApp",
-    whatsappHint: "For a quick chat",
+    eyebrow: "Get in touch",
+    titleLead: "Have a project in mind?",
+    titleHighlight: "Let’s build it right",
+    desc: "Send a short note through the form, or reach out directly via email or WhatsApp to discuss scope and next steps.",
+    emailBtn: "Email directly",
+    waBtn: "Direct WhatsApp",
+    directEmailTitle: "Direct email",
+    directWaTitle: "Direct WhatsApp",
     socialsLabel: "On social",
     copyEmail: "Copy email",
-    copyWhatsapp: "Copy number",
+    copyWa: "Copy number",
     copied: "Copied",
-    formTitle: "Or send a message",
-    formMeta: "FORM / 01",
-    formDesc: "Fill in the fields below and send your message — or use email or WhatsApp alongside.",
+    formTitle: "Send a message",
+    formDesc: "Fill in the fields below to send your message in one step.",
     labels: {
-      name: "Name",
-      email: "Email",
+      name: "Full name",
+      email: "Email address",
       phone: "Phone / WhatsApp (optional)",
       message: "Project details",
     },
@@ -114,29 +104,25 @@ const COPY = {
       phone: "The phone number is too long.",
       message: "Write at least 10 characters about the project.",
       captcha: "Complete the security check first.",
-      sendFailed: "The message could not be sent right now. Try email or WhatsApp below.",
-      network: "Could not reach the server. Try email or WhatsApp below.",
+      sendFailed: "Could not send right now. Try email or WhatsApp.",
+      network: "Could not reach the server. Try email or WhatsApp.",
     },
     success: {
       title: "Message sent",
-      body: "Thanks for reaching out — your message has arrived and I'll reply to the email you left.",
+      body: "Thanks for reaching out — your message arrived and I’ll reply to the email you left.",
       again: "Send another message",
     },
     fallback: {
       title: "Your message is ready to send",
-      body: "Automatic sending from the form is not enabled in this build yet, so nothing has been sent. Use one of the buttons below to finish via your email app or WhatsApp — all the details are pre-filled.",
+      body: "Automatic sending is not enabled in this build yet, so choose a button below to finish via email or WhatsApp with everything pre-filled.",
       email: "Send by email",
       whatsapp: "Send via WhatsApp",
-      back: "Back to the form",
+      back: "Back to form",
     },
   },
 } as const;
 
 type Copy = (typeof COPY)[Lang];
-
-/* -------------------------------------------------------------------------- */
-/*  Types & helpers                                                           */
-/* -------------------------------------------------------------------------- */
 
 interface FormState {
   name: string;
@@ -208,7 +194,6 @@ function buildFallbackLinks(values: FormState, lang: Lang) {
   const email = values.email.trim();
   const phone = values.phone.trim();
   const message = values.message.trim();
-
   const body =
     lang === "ar"
       ? `الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || "—"}\n\n${message}`
@@ -216,17 +201,16 @@ function buildFallbackLinks(values: FormState, lang: Lang) {
   const subject = lang === "ar" ? `طلب مشروع من ${name}` : `Project inquiry from ${name}`;
   const intro =
     lang === "ar" ? "مرحباً أحمد، هذه تفاصيل مشروعي:" : "Hi Ahmed, here are my project details:";
-
   return {
     mailto: `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
     whatsapp: `${BRAND.whatsapp.url}?text=${encodeURIComponent(`${intro}\n\n${body}`)}`,
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Component                                                                 */
-/* -------------------------------------------------------------------------- */
-
+/**
+ * Executive dark contact band + crisp white elevated validated form card
+ * (modeled directly on Kayan ContactSection structure).
+ */
 export default function ContactSection() {
   const lang = useLang();
   const copy = COPY[lang];
@@ -256,11 +240,10 @@ export default function ContactSection() {
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
       copyTimer.current = window.setTimeout(() => setCopiedChannel(null), 2200);
     } catch {
-      // Clipboard API can be unavailable in non-HTTPS contexts.
+      // Clipboard unavailable
     }
   }
 
-  /* Load & render Cloudflare Turnstile explicitly, only when a site key exists. */
   useEffect(() => {
     if (!siteKey) return;
     let cancelled = false;
@@ -321,8 +304,8 @@ export default function ContactSection() {
 
     const nextErrors = validate(form, copy);
     if (siteKey && !token) nextErrors.captcha = copy.errors.captcha;
-
     setErrors(nextErrors);
+
     const firstInvalid = FIELD_KEYS.find((key) => nextErrors[key]);
     if (firstInvalid) {
       document.getElementById(`contact-${firstInvalid}`)?.focus();
@@ -331,7 +314,6 @@ export default function ContactSection() {
     if (nextErrors.captcha) return;
 
     setStatus("submitting");
-
     const payload: FormState = {
       name: form.name.trim(),
       email: form.email.trim(),
@@ -373,7 +355,6 @@ export default function ContactSection() {
       else if (code === "message") serverErrors.message = copy.errors.message;
       else if (code === "captcha") serverErrors.captcha = copy.errors.captcha;
       else serverErrors.form = copy.errors.sendFailed;
-
       setErrors(serverErrors);
       setStatus("idle");
       if (code === "name" || code === "email" || code === "phone" || code === "message") {
@@ -388,138 +369,116 @@ export default function ContactSection() {
   const fallback = submitted ? buildFallbackLinks(submitted, lang) : null;
   const inputClass = (hasError: boolean) =>
     cn(
-      "h-12 w-full rounded-none border-0 border-b bg-transparent px-0 text-base text-white transition-colors placeholder:text-white/50 focus:border-white",
-      hasError ? "border-danger-on-dark" : "border-white/25"
+      "w-full rounded-xl border bg-canvas px-4 py-3.5 text-sm text-ink placeholder:text-muted/75 transition-colors focus:bg-white focus:outline-none",
+      hasError ? "border-danger" : "border-hairline-strong focus:border-cobalt"
     );
 
   return (
     <section
       id="contact"
-      className="on-dark section-pad relative scroll-mt-20 overflow-hidden bg-obsidian text-white"
+      className="on-dark bg-arch-dark relative scroll-mt-24 overflow-hidden py-20 text-white sm:py-24"
     >
-      <div aria-hidden="true" className="obsidian-grid pointer-events-none absolute inset-0 opacity-60" />
-      <span
+      <div
         aria-hidden="true"
-        dir="ltr"
-        className="stroke-white pointer-events-none absolute -bottom-[0.16em] -end-[0.04em] hidden select-none font-sans text-[26vw] font-bold leading-none lg:block"
-      >
-        AH.
-      </span>
+        className="pointer-events-none absolute bottom-0 end-0 size-[420px] rounded-full bg-cobalt/15 blur-[130px]"
+      />
 
-      <div className="shell relative">
-        <header>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2.5 text-sm font-semibold text-white/85">
-              <span className="size-2.5 shrink-0 bg-white" aria-hidden="true" />
-              {copy.eyebrow}
-            </p>
-            <span
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60"
-              dir="ltr"
-            >
-              {copy.meta}
-            </span>
-          </div>
-          <div className="mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <h2
-              className={cn(
-                "text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:col-span-7 lg:text-[3.75rem]",
-                lang === "en" && "tracking-[-0.035em]"
-              )}
-            >
-              {copy.title}
-            </h2>
-            <p className="max-w-md text-base leading-8 text-white/60 lg:col-span-5 lg:justify-self-end">
-              {copy.desc}
-            </p>
-          </div>
-        </header>
-
-        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-8">
-          {/* Direct channels */}
-          <div className="min-w-0 lg:col-span-5">
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-xl font-bold text-white">{copy.directTitle}</h3>
-              <span
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55"
-                dir="ltr"
-              >
-                DIRECT
+      <div className="shell relative z-10">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          {/* Dark Info Column */}
+          <div className="space-y-6 lg:col-span-5">
+            <div>
+              <span className="mb-3 inline-flex items-center gap-2 text-xs font-extrabold text-cobalt-soft">
+                <span className="h-[2px] w-6 bg-cobalt-sky" aria-hidden="true" />
+                {copy.eyebrow}
               </span>
+              <h2 className="text-3xl font-black leading-tight text-white sm:text-5xl">
+                {copy.titleLead}{" "}
+                <span className="text-cobalt-sky">{copy.titleHighlight}</span>
+              </h2>
+              <p className="mt-4 leading-relaxed text-white/75">{copy.desc}</p>
             </div>
 
-            <div className="mt-5 border-t border-white/15">
-              <div className="flex items-start gap-4 border-b border-white/15 py-6">
-                <span className="pt-1 font-mono text-xs text-white/55" dir="ltr">
-                  01
-                </span>
-                <div className="min-w-0 flex-1">
-                  <span className="block text-xs font-medium text-white/50">{copy.emailLabel}</span>
-                  <a
-                    href={`mailto:${BRAND.email}`}
-                    className="mt-1.5 block break-all font-mono text-lg font-semibold text-white transition-colors hover:text-cobalt-tint sm:text-xl"
-                    dir="ltr"
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-extrabold text-obsidian transition-colors hover:bg-cobalt-tint"
+              >
+                <Mail className="size-4 text-cobalt" aria-hidden="true" />
+                {copy.emailBtn}
+              </a>
+              <a
+                href={BRAND.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-dark px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald"
+              >
+                <WhatsAppIcon className="size-4" />
+                {copy.waBtn}
+              </a>
+            </div>
+
+            {/* Channel Cards */}
+            <div className="space-y-3.5">
+              <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-white/65">{copy.directEmailTitle}</span>
+                  <button
+                    type="button"
+                    onClick={() => copyDirect("email", BRAND.email)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/85 transition-colors hover:border-white hover:text-white"
                   >
-                    {BRAND.email}
-                  </a>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
-                    <span>{copy.emailHint}</span>
-                    <button
-                      type="button"
-                      onClick={() => copyDirect("email", BRAND.email)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-white hover:text-white"
-                    >
-                      {copiedChannel === "email" ? (
-                        <Check className="size-3 text-cobalt-tint" aria-hidden="true" />
-                      ) : (
-                        <Copy className="size-3" aria-hidden="true" />
-                      )}
-                      {copiedChannel === "email" ? copy.copied : copy.copyEmail}
-                    </button>
-                  </div>
+                    {copiedChannel === "email" ? (
+                      <Check className="size-3 text-emerald-400" aria-hidden="true" />
+                    ) : (
+                      <Copy className="size-3" aria-hidden="true" />
+                    )}
+                    {copiedChannel === "email" ? copy.copied : copy.copyEmail}
+                  </button>
                 </div>
+                <a
+                  href={`mailto:${BRAND.email}`}
+                  dir="ltr"
+                  className="mt-2 block break-all font-mono text-base font-bold text-white transition-colors hover:text-cobalt-soft sm:text-lg"
+                >
+                  {BRAND.email}
+                </a>
               </div>
 
-              <div className="flex items-start gap-4 border-b border-white/15 py-6">
-                <span className="pt-1 font-mono text-xs text-white/55" dir="ltr">
-                  02
-                </span>
-                <div className="min-w-0 flex-1">
-                  <span className="block text-xs font-medium text-white/50">{copy.whatsappLabel}</span>
-                  <a
-                    href={BRAND.whatsapp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1.5 block font-mono text-lg font-semibold text-white transition-colors hover:text-cobalt-tint sm:text-xl"
-                    dir="ltr"
+              <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-white/65">{copy.directWaTitle}</span>
+                  <button
+                    type="button"
+                    onClick={() => copyDirect("whatsapp", BRAND.whatsapp.display)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/85 transition-colors hover:border-white hover:text-white"
                   >
-                    {BRAND.whatsapp.display}
-                  </a>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
-                    <span>{copy.whatsappHint}</span>
-                    <button
-                      type="button"
-                      onClick={() => copyDirect("whatsapp", BRAND.whatsapp.display)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-white hover:text-white"
-                    >
-                      {copiedChannel === "whatsapp" ? (
-                        <Check className="size-3 text-cobalt-tint" aria-hidden="true" />
-                      ) : (
-                        <Copy className="size-3" aria-hidden="true" />
-                      )}
-                      {copiedChannel === "whatsapp" ? copy.copied : copy.copyWhatsapp}
-                    </button>
-                  </div>
+                    {copiedChannel === "whatsapp" ? (
+                      <Check className="size-3 text-emerald-400" aria-hidden="true" />
+                    ) : (
+                      <Copy className="size-3" aria-hidden="true" />
+                    )}
+                    {copiedChannel === "whatsapp" ? copy.copied : copy.copyWa}
+                  </button>
                 </div>
+                <a
+                  href={BRAND.whatsapp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className="mt-2 block font-mono text-base font-bold text-white transition-colors hover:text-emerald-300 sm:text-lg"
+                >
+                  {BRAND.whatsapp.display}
+                </a>
               </div>
               <p className="sr-only" role="status" aria-live="polite">
                 {copiedChannel ? copy.copied : ""}
               </p>
             </div>
 
-            <div className="mt-8">
-              <p className="text-xs font-medium text-white/50">{copy.socialsLabel}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
+            <div>
+              <p className="mb-3 text-xs font-bold text-white/65">{copy.socialsLabel}</p>
+              <ul className="flex flex-wrap gap-2">
                 {BRAND.socials.map((social) => (
                   <li key={social.key}>
                     <a
@@ -527,7 +486,7 @@ export default function ContactSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       dir="ltr"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-medium text-white/75 transition-colors hover:border-white hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-bold text-white/85 transition-colors hover:border-cobalt-sky hover:bg-cobalt/20 hover:text-white"
                     >
                       <span>{social.label}</span>
                       <ExternalLink className="size-3" aria-hidden="true" />
@@ -538,19 +497,22 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Form / result */}
-          <div className="min-w-0 lg:col-span-7">
+          {/* Crisp White Elevated Contact Form Card */}
+          <div className="rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-10 lg:col-span-7">
+            <h3 className="text-2xl font-black text-ink">{copy.formTitle}</h3>
+            <p className="mb-6 mt-1 text-sm text-muted">{copy.formDesc}</p>
+
             {status === "sent" && submitted ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="border border-white/15 bg-white/[0.04] p-6 sm:p-8"
+                className="space-y-4 rounded-2xl border border-emerald/25 bg-emerald/10 p-6 text-center"
               >
-                <span className="flex size-12 items-center justify-center bg-white/10 text-cobalt-tint">
-                  <CheckCircle2 className="size-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-2xl font-bold text-white md:text-3xl">{copy.success.title}</h3>
-                <p className="mt-3 max-w-lg text-sm leading-8 text-white/65">{copy.success.body}</p>
+                <CheckCircle2 className="mx-auto size-12 text-emerald-ink" aria-hidden="true" />
+                <h4 className="text-xl font-black text-ink">{copy.success.title}</h4>
+                <p className="mx-auto max-w-md text-sm leading-relaxed text-ink/80">
+                  {copy.success.body}
+                </p>
                 <button
                   type="button"
                   onClick={() => {
@@ -558,7 +520,7 @@ export default function ContactSection() {
                     setSubmitted(null);
                     setErrors({});
                   }}
-                  className="mt-6 inline-flex h-11 items-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white"
+                  className="cursor-pointer rounded-xl bg-obsidian px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-cobalt"
                 >
                   {copy.success.again}
                 </button>
@@ -567,17 +529,17 @@ export default function ContactSection() {
               <div
                 role="status"
                 aria-live="polite"
-                className="border border-white/15 bg-white/[0.04] p-6 sm:p-8"
+                className="space-y-4 rounded-2xl border border-hairline-strong bg-canvas p-6 text-center"
               >
-                <span className="flex size-12 items-center justify-center bg-white/10 text-cobalt-tint">
-                  <Mail className="size-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-2xl font-bold text-white md:text-3xl">{copy.fallback.title}</h3>
-                <p className="mt-3 max-w-xl text-sm leading-8 text-white/65">{copy.fallback.body}</p>
-                <div className="mt-6 flex flex-wrap gap-2.5">
+                <Mail className="mx-auto size-11 text-cobalt" aria-hidden="true" />
+                <h4 className="text-xl font-black text-ink">{copy.fallback.title}</h4>
+                <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
+                  {copy.fallback.body}
+                </p>
+                <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
                   <a
                     href={fallback.mailto}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-cobalt px-5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-cobalt px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-cobalt-deep"
                   >
                     <Mail className="size-4" aria-hidden="true" />
                     {copy.fallback.email}
@@ -586,7 +548,7 @@ export default function ContactSection() {
                     href={fallback.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-dark px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald"
                   >
                     <WhatsAppIcon className="size-4" />
                     {copy.fallback.whatsapp}
@@ -595,209 +557,173 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-6 inline-flex text-sm font-medium text-cobalt-tint underline underline-offset-4 transition-colors hover:text-white"
+                  className="cursor-pointer text-xs font-bold text-muted underline hover:text-ink"
                 >
                   {copy.fallback.back}
                 </button>
               </div>
             ) : (
-              <>
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-2xl font-bold text-white md:text-[1.75rem]">{copy.formTitle}</h3>
-                  <span
-                    className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55"
-                    dir="ltr"
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                {errors.form && (
+                  <div
+                    role="alert"
+                    className="flex items-center gap-2 rounded-xl border border-danger/30 bg-red-50 p-3.5 text-sm font-semibold text-danger"
                   >
-                    {copy.formMeta}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-7 text-white/60">{copy.formDesc}</p>
-
-                <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-white/75">
-                        {copy.labels.name}
-                      </label>
-                      <input
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        minLength={CONTACT_LIMITS.nameMin}
-                        maxLength={CONTACT_LIMITS.nameMax}
-                        value={form.name}
-                        onChange={(event) => updateField("name", event.target.value)}
-                        placeholder={copy.placeholders.name}
-                        aria-invalid={errors.name ? true : undefined}
-                        aria-describedby={errors.name ? "contact-name-error" : undefined}
-                        className={inputClass(Boolean(errors.name))}
-                      />
-                      {errors.name && (
-                        <p
-                          id="contact-name-error"
-                          className="mt-1.5 text-xs font-medium leading-5 text-danger-on-dark"
-                        >
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-white/75">
-                        {copy.labels.email}
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        dir="ltr"
-                        inputMode="email"
-                        autoComplete="email"
-                        required
-                        maxLength={CONTACT_LIMITS.emailMax}
-                        value={form.email}
-                        onChange={(event) => updateField("email", event.target.value)}
-                        placeholder={copy.placeholders.email}
-                        aria-invalid={errors.email ? true : undefined}
-                        aria-describedby={errors.email ? "contact-email-error" : undefined}
-                        className={inputClass(Boolean(errors.email))}
-                      />
-                      {errors.email && (
-                        <p
-                          id="contact-email-error"
-                          className="mt-1.5 text-xs font-medium leading-5 text-danger-on-dark"
-                        >
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
+                    <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+                    <span>{errors.form}</span>
                   </div>
+                )}
 
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-phone" className="mb-2 block text-sm font-medium text-white/75">
-                      {copy.labels.phone}
+                    <label htmlFor="contact-name" className="mb-1.5 block text-sm font-bold text-ink">
+                      {copy.labels.name} <span className="text-cobalt">*</span>
                     </label>
                     <input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      dir="ltr"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      maxLength={CONTACT_LIMITS.phoneMax}
-                      value={form.phone}
-                      onChange={(event) => updateField("phone", event.target.value)}
-                      placeholder={copy.placeholders.phone}
-                      aria-invalid={errors.phone ? true : undefined}
-                      aria-describedby={errors.phone ? "contact-phone-error" : undefined}
-                      className={inputClass(Boolean(errors.phone))}
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      minLength={CONTACT_LIMITS.nameMin}
+                      maxLength={CONTACT_LIMITS.nameMax}
+                      value={form.name}
+                      onChange={(e) => updateField("name", e.target.value)}
+                      placeholder={copy.placeholders.name}
+                      aria-invalid={errors.name ? true : undefined}
+                      aria-describedby={errors.name ? "contact-name-error" : undefined}
+                      className={inputClass(Boolean(errors.name))}
                     />
-                    {errors.phone && (
-                      <p
-                        id="contact-phone-error"
-                        className="mt-1.5 text-xs font-medium leading-5 text-danger-on-dark"
-                      >
-                        {errors.phone}
+                    {errors.name && (
+                      <p id="contact-name-error" className="mt-1 text-xs font-semibold text-danger">
+                        {errors.name}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-white/75">
-                        {copy.labels.message}
-                      </label>
-                      <span className="font-mono text-[11px] text-white/55" dir="ltr" aria-hidden="true">
-                        {form.message.length} / {CONTACT_LIMITS.messageMax}
-                      </span>
-                    </div>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={5}
+                    <label htmlFor="contact-email" className="mb-1.5 block text-sm font-bold text-ink">
+                      {copy.labels.email} <span className="text-cobalt">*</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      dir="ltr"
+                      inputMode="email"
+                      autoComplete="email"
                       required
-                      minLength={CONTACT_LIMITS.messageMin}
-                      maxLength={CONTACT_LIMITS.messageMax}
-                      value={form.message}
-                      onChange={(event) => updateField("message", event.target.value)}
-                      placeholder={copy.placeholders.message}
-                      aria-invalid={errors.message ? true : undefined}
-                      aria-describedby={errors.message ? "contact-message-error" : undefined}
-                      className={cn(
-                        "w-full resize-y rounded-none border-0 border-b bg-transparent px-0 py-3 text-base leading-8 text-white transition-colors placeholder:text-white/50 focus:border-white",
-                        errors.message ? "border-danger-on-dark" : "border-white/25"
-                      )}
+                      maxLength={CONTACT_LIMITS.emailMax}
+                      value={form.email}
+                      onChange={(e) => updateField("email", e.target.value)}
+                      placeholder={copy.placeholders.email}
+                      aria-invalid={errors.email ? true : undefined}
+                      aria-describedby={errors.email ? "contact-email-error" : undefined}
+                      className={cn(inputClass(Boolean(errors.email)), lang === "ar" && "text-right")}
                     />
-                    {errors.message && (
-                      <p
-                        id="contact-message-error"
-                        className="mt-1.5 text-xs font-medium leading-5 text-danger-on-dark"
-                      >
-                        {errors.message}
+                    {errors.email && (
+                      <p id="contact-email-error" className="mt-1 text-xs font-semibold text-danger">
+                        {errors.email}
                       </p>
                     )}
                   </div>
+                </div>
 
-                  {/* Honeypot — hidden from people, tempting to bots. */}
-                  <div aria-hidden="true" className="absolute -start-[9999px] top-auto h-px w-px overflow-hidden">
-                    <label htmlFor="contact-company">Company</label>
-                    <input
-                      id="contact-company"
-                      name="company"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={form.company}
-                      onChange={(event) => updateField("company", event.target.value)}
-                    />
-                  </div>
-
-                  {siteKey && (
-                    <div>
-                      <div ref={turnstileContainer} id="contact-captcha" className="min-h-[65px]" />
-                      {errors.captcha && (
-                        <p
-                          id="contact-captcha-error"
-                          role="alert"
-                          className="mt-1.5 text-xs font-medium leading-5 text-danger-on-dark"
-                        >
-                          {errors.captcha}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {errors.form && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2.5 border border-danger-on-dark/40 bg-danger/15 px-3.5 py-3 text-sm leading-6 text-danger-on-dark"
-                    >
-                      <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                      <span>{errors.form}</span>
-                    </div>
-                  )}
-
-                  <div className="flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <button
-                      type="submit"
-                      disabled={status === "submitting"}
-                      className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-cobalt px-7 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {status === "submitting" ? (
-                        <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-                      )}
-                      {status === "submitting" ? copy.submitting : copy.submit}
-                    </button>
-                    <p className="text-xs leading-6 text-white/60 sm:max-w-[16rem] sm:text-end">
-                      {copy.privacy}
+                <div>
+                  <label htmlFor="contact-phone" className="mb-1.5 block text-sm font-bold text-ink">
+                    {copy.labels.phone}
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    dir="ltr"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    maxLength={CONTACT_LIMITS.phoneMax}
+                    value={form.phone}
+                    onChange={(e) => updateField("phone", e.target.value)}
+                    placeholder={copy.placeholders.phone}
+                    aria-invalid={errors.phone ? true : undefined}
+                    aria-describedby={errors.phone ? "contact-phone-error" : undefined}
+                    className={cn(inputClass(Boolean(errors.phone)), lang === "ar" && "text-right")}
+                  />
+                  {errors.phone && (
+                    <p id="contact-phone-error" className="mt-1 text-xs font-semibold text-danger">
+                      {errors.phone}
                     </p>
+                  )}
+                </div>
+
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <label htmlFor="contact-message" className="text-sm font-bold text-ink">
+                      {copy.labels.message} <span className="text-cobalt">*</span>
+                    </label>
+                    <span dir="ltr" className="font-mono text-[11px] text-muted" aria-hidden="true">
+                      {form.message.length} / {CONTACT_LIMITS.messageMax}
+                    </span>
                   </div>
-                </form>
-              </>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    required
+                    minLength={CONTACT_LIMITS.messageMin}
+                    maxLength={CONTACT_LIMITS.messageMax}
+                    value={form.message}
+                    onChange={(e) => updateField("message", e.target.value)}
+                    placeholder={copy.placeholders.message}
+                    aria-invalid={errors.message ? true : undefined}
+                    aria-describedby={errors.message ? "contact-message-error" : undefined}
+                    className={cn(inputClass(Boolean(errors.message)), "resize-none")}
+                  />
+                  {errors.message && (
+                    <p id="contact-message-error" className="mt-1 text-xs font-semibold text-danger">
+                      {errors.message}
+                    </p>
+                  )}
+                </div>
+
+                {/* Honeypot */}
+                <div aria-hidden="true" className="absolute -start-[9999px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="contact-company">Company</label>
+                  <input
+                    id="contact-company"
+                    name="company"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.company}
+                    onChange={(e) => updateField("company", e.target.value)}
+                  />
+                </div>
+
+                {siteKey && (
+                  <div>
+                    <div ref={turnstileContainer} id="contact-captcha" className="min-h-[65px]" />
+                    {errors.captcha && (
+                      <p id="contact-captcha-error" role="alert" className="mt-1 text-xs font-semibold text-danger">
+                        {errors.captcha}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-cobalt px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-cobalt/25 transition-all hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                >
+                  {status === "submitting" ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                  )}
+                  {status === "submitting" ? copy.submitting : copy.submit}
+                </button>
+                <p className="text-center text-xs text-muted">{copy.privacy}</p>
+              </form>
             )}
           </div>
         </div>

@@ -108,8 +108,8 @@ export function rootMetadata(lang: Lang): Metadata {
 export const rootViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F2EFE7",
-  colorScheme: "light",
+  themeColor: "#07090F",
+  colorScheme: "dark light",
 };
 
 const personId = absoluteUrl("/#person");
@@ -167,7 +167,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
       className={FONT_VARIABLES}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-canvas font-arabic text-ink antialiased">
+      <body className="min-h-screen bg-white font-arabic text-ink antialiased">
         <script
           type="application/ld+json"
           // Static, locally-built structured data — no user input.
@@ -176,13 +176,15 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
         <LangProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-md focus:bg-obsidian focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:bg-cobalt focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
           >
             {lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
           </a>
           <ScrollProgressBar />
           <Navbar />
-          <main id="main">{children}</main>
+          <main id="main" className="pt-[72px] lg:pt-[108px]">
+            {children}
+          </main>
           <Footer />
           <FloatingDock />
         </LangProvider>

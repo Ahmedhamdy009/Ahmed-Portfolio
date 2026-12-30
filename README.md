@@ -1,6 +1,6 @@
 # Ahmed Hamdy — Portfolio (`AH.`)
 
-Personal portfolio for **Ahmed Hamdy** — WordPress & Frontend Developer. Bilingual Arabic (RTL, default at `/`) and English (LTR, under `/en/`), built as a static-first Next.js 15 App Router site with the **Paper / Signal** editorial design system: architectural paper canvas (`#F2EFE7` / `#E8E3D6`), obsidian showcase bands (`#0B0E14`), hairline rules, and a single cobalt accent (`#1E40AF`).
+Personal portfolio for **Ahmed Hamdy** — WordPress & Frontend Developer. Bilingual Arabic (RTL, default at `/`) and English (LTR, under `/en/`), built as a static-first Next.js 15 App Router site with an executive dark/light **Obsidian & Royal Cobalt** architecture: dark cinematic hero with rotating real-project browser showcase, executive mega-menu, kinetic ticker & stack marquee, split-screen interactive services stage, browser-framed portfolio gallery with lightbox & grid/index toggle, dark brief builder with floating white summary card, scroll-linked process timeline, filterable 25-skill matrix, technical blog strip, and elevated contact form.
 
 ## Stack
 

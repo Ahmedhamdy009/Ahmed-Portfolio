@@ -4,10 +4,11 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  Check,
+  CheckCircle2,
   Clock,
   ExternalLink,
   Gauge,
+  Lock,
 } from "lucide-react";
 import {
   PROJECT_BRIEF_PRESETS,
@@ -28,27 +29,26 @@ const COPY = {
   ar: {
     home: "الرئيسية",
     projects: "المشاريع",
-    projectLabel: "مشروع",
     featured: "مميز",
     liveCta: "زيارة الموقع الحي",
-    briefCta: "أريد مشروعًا مشابهًا",
+    briefCta: "أريد مشروعاً مشابهاً",
     verdictLabel: "الأداء المعروض",
     scoreLabel: "النتيجة",
     loadLabel: "زمن التحميل",
     challengeTitle: "التحدي",
     challengeMeta: "01 / CHALLENGE",
-    solutionTitle: "الحل",
+    solutionTitle: "الحل التقني",
     solutionMeta: "02 / SOLUTION",
     strengthsTitle: "أبرز ما يميز المشروع",
     strengthsMeta: "03 / HIGHLIGHTS",
     specTitle: "بطاقة المشروع",
     specMeta: "SPEC SHEET",
     specCategories: "التصنيفات",
-    specStack: "التقنيات",
+    specStack: "التقنيات المستخدمة",
     specMetrics: "أرقام الأداء المعروضة",
     specScore: "النتيجة",
     specLoad: "التحميل",
-    placeholderNote: "صورة تخطيطية مؤقتة — تُستبدل بلقطة الشاشة الأصلية قبل الإطلاق.",
+    placeholderNote: "صورة تخطيطية مؤقتة — تُستبدل بلقطة الشاشة الأصلية عند توفرها.",
     prevLabel: "المشروع السابق",
     nextLabel: "المشروع التالي",
     backToAll: "كل المشاريع",
@@ -57,7 +57,6 @@ const COPY = {
   en: {
     home: "Home",
     projects: "Projects",
-    projectLabel: "Project",
     featured: "Featured",
     liveCta: "Visit live site",
     briefCta: "Start a similar project",
@@ -77,7 +76,7 @@ const COPY = {
     specMetrics: "Displayed performance figures",
     specScore: "Score",
     specLoad: "Load",
-    placeholderNote: "Temporary schematic preview — to be replaced with the real screenshot before launch.",
+    placeholderNote: "Temporary schematic preview — to be replaced with the real screenshot when available.",
     prevLabel: "Previous project",
     nextLabel: "Next project",
     backToAll: "All projects",
@@ -88,6 +87,15 @@ const COPY = {
 const FILTER_LABEL = Object.fromEntries(
   PROJECT_FILTERS.map((filter) => [filter.id, filter.label])
 ) as Record<ProjectFilterId, Localized>;
+
+function getDomain(liveUrl?: string, slug?: string) {
+  if (!liveUrl) return `${slug ?? "project"}.preview`;
+  try {
+    return new URL(liveUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return `${slug ?? "project"}.preview`;
+  }
+}
 
 export default function CaseStudyView({
   project,
@@ -101,12 +109,10 @@ export default function CaseStudyView({
   lang: Lang;
 }) {
   const copy = COPY[lang];
-  const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
+  const ForwardArrow = lang === "ar" ? ArrowLeft : ArrowRight;
   const BackArrow = lang === "ar" ? ArrowRight : ArrowLeft;
-  const arrowNudge = lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
   const isPlaceholder = projectImageUnoptimized(project.image);
   const pagePath = localeHref(lang, `/project/${project.slug}`);
-  const hasBothMetrics = Boolean(project.metrics.score && project.metrics.load);
   const preset = PROJECT_BRIEF_PRESETS[project.slug];
   const briefHref = preset
     ? `${localeHref(lang, "/")}?${new URLSearchParams({
@@ -116,36 +122,15 @@ export default function CaseStudyView({
       }).toString()}#brief`
     : localeHref(lang, "/#brief");
 
-  const chapters = [
-    { meta: copy.challengeMeta, title: copy.challengeTitle, body: project.challenge[lang] },
-    { meta: copy.solutionMeta, title: copy.solutionTitle, body: project.solution[lang] },
-  ];
-  const strengthsCode = copy.strengthsMeta.split("/")[1]?.trim() ?? "HIGHLIGHTS";
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: copy.home,
-            item: absoluteUrl(localeHref(lang, "/")),
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: copy.projects,
-            item: absoluteUrl(localeHref(lang, "/projects")),
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: project.name,
-            item: absoluteUrl(pagePath),
-          },
+          { "@type": "ListItem", position: 1, name: copy.home, item: absoluteUrl(localeHref(lang, "/")) },
+          { "@type": "ListItem", position: 2, name: copy.projects, item: absoluteUrl(localeHref(lang, "/projects")) },
+          { "@type": "ListItem", position: 3, name: project.name, item: absoluteUrl(pagePath) },
         ],
       },
       {
@@ -170,15 +155,12 @@ export default function CaseStudyView({
     <article>
       <script
         type="application/ld+json"
-        // Static structured data built from local project records only.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Header */}
-      <header className="relative overflow-hidden border-b border-hairline">
-        <div aria-hidden="true" className="paper-dots pointer-events-none absolute inset-0 opacity-40" />
-
-        <div className="shell relative pb-10 pt-8 md:pb-14 md:pt-12">
+      {/* Dark Architectural Hero */}
+      <header className="on-dark bg-arch-dark bg-fine-noise relative overflow-hidden border-b border-white/10 text-white">
+        <div className="shell relative pb-12 pt-10 md:pb-16 md:pt-14">
           <Breadcrumbs
             lang={lang}
             items={[
@@ -188,137 +170,86 @@ export default function CaseStudyView({
             ]}
           />
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div className="min-w-0 lg:col-span-9">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-cobalt">
-                  {project.categories.map((category, index) => (
-                    <span key={category} className="inline-flex items-center gap-2.5">
-                      {index > 0 && (
-                        <span className="size-1 rounded-full bg-cobalt/40" aria-hidden="true" />
-                      )}
-                      {FILTER_LABEL[category][lang]}
-                    </span>
-                  ))}
-                </p>
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-8">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.categories.map((category) => (
+                  <span
+                    key={category}
+                    className="rounded-full border border-cobalt-sky/30 bg-cobalt/20 px-3 py-1 text-xs font-bold text-cobalt-soft"
+                  >
+                    {FILTER_LABEL[category][lang]}
+                  </span>
+                ))}
                 {project.featured && (
-                  <span className="border border-hairline-strong px-2.5 py-1 text-xs font-medium leading-none text-ink">
+                  <span className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-white">
                     {copy.featured}
                   </span>
                 )}
-                <span
-                  className="font-mono text-[11px] font-medium tracking-[0.14em] text-muted"
-                  dir="ltr"
-                >
-                  PROJECT {project.index} / {pad2(PROJECTS.length)}
+                <span dir="ltr" className="font-mono text-xs text-white/60">
+                  {project.index} / {pad2(PROJECTS.length)}
                 </span>
-                <CopyLinkButton lang={lang} url={absoluteUrl(pagePath)} />
+                <CopyLinkButton
+                  lang={lang}
+                  url={absoluteUrl(pagePath)}
+                  className="border-white/20 bg-white/[0.06] text-white/90 hover:border-cobalt-sky hover:text-white"
+                />
               </div>
 
-              <h1
-                className={cn(
-                  "mt-4 text-5xl font-bold text-ink sm:text-6xl lg:text-7xl",
-                  lang === "en" ? "leading-[0.98] tracking-[-0.045em]" : "leading-[1.15]"
-                )}
-              >
-                <span dir="ltr">{project.name}</span>
+              <h1 dir="ltr" className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
+                {project.name}
               </h1>
-              <p className="mt-4 text-lg font-semibold text-ink md:text-2xl">
+              <p className="text-lg font-bold text-cobalt-soft sm:text-2xl">
                 {project.tagline[lang]}
               </p>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-muted md:text-lg md:leading-9">
+              <p className="max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
                 {project.summary[lang]}
               </p>
 
               {project.award && (
-                <p className="mt-5 inline-flex items-start gap-2 border-s-2 border-cobalt ps-3 text-sm font-semibold leading-6 text-cobalt">
-                  <Award className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <p className="inline-flex items-center gap-2 rounded-xl border border-cobalt/40 bg-cobalt/15 px-3.5 py-2 text-sm font-bold text-cobalt-soft">
+                  <Award className="size-4 shrink-0" aria-hidden="true" />
                   <span>{project.award[lang]}</span>
                 </p>
               )}
             </div>
 
-            <div className="hidden justify-self-end lg:col-span-3 lg:block" aria-hidden="true">
-              <span
-                dir="ltr"
-                className="stroke-ink block select-none font-mono text-[7rem] font-semibold leading-none tracking-[-0.06em] xl:text-[8.5rem]"
-              >
-                {project.index}
-              </span>
-            </div>
-          </div>
-
-          {/* Sharp hero image + overlapping obsidian data plate */}
-          <figure className="relative mt-10 lg:mt-12">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper">
-              <Image
-                src={project.image}
-                alt={project.imageAlt[lang]}
-                width={1200}
-                height={750}
-                priority
-                unoptimized={isPlaceholder}
-                sizes="(min-width: 1280px) 1200px, 92vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="on-dark relative z-10 bg-obsidian p-5 text-white sm:p-6 lg:absolute lg:bottom-8 lg:end-8 lg:w-[21.5rem] lg:shadow-[0_30px_70px_-30px_rgba(11,14,20,0.9)]">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-medium text-white/60">{copy.verdictLabel}</p>
-                <span
-                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55"
-                  dir="ltr"
-                >
-                  {copy.projectLabel} {project.index}
-                </span>
-              </div>
-
+            {/* Performance & Action Card */}
+            <div className="rounded-2xl border border-white/12 bg-carbon/90 p-6 shadow-2xl backdrop-blur-md lg:col-span-4">
+              <p className="text-xs font-bold text-white/60">{copy.verdictLabel}</p>
               {(project.metrics.score || project.metrics.load) && (
-                <dl
-                  className={cn(
-                    "mt-4 grid gap-5 border-t border-white/15 pt-4",
-                    hasBothMetrics ? "grid-cols-2" : "grid-cols-1"
-                  )}
-                >
+                <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
                   {project.metrics.score && (
                     <div>
-                      <dt className="flex items-center gap-1.5 text-xs text-white/50">
-                        <Gauge className="size-3.5" aria-hidden="true" />
+                      <dt className="flex items-center gap-1.5 text-xs text-white/60">
+                        <Gauge className="size-3.5 text-emerald-400" aria-hidden="true" />
                         {copy.scoreLabel}
                       </dt>
-                      <dd
-                        className="mt-1.5 font-mono text-3xl font-semibold leading-none text-emerald sm:text-4xl"
-                        dir="ltr"
-                      >
+                      <dd dir="ltr" className="mt-1 font-mono text-3xl font-black text-emerald-400">
                         {project.metrics.score}
                       </dd>
                     </div>
                   )}
                   {project.metrics.load && (
                     <div>
-                      <dt className="flex items-center gap-1.5 text-xs text-white/50">
-                        <Clock className="size-3.5" aria-hidden="true" />
+                      <dt className="flex items-center gap-1.5 text-xs text-white/60">
+                        <Clock className="size-3.5 text-cobalt-sky" aria-hidden="true" />
                         {copy.loadLabel}
                       </dt>
-                      <dd
-                        className="mt-1.5 font-mono text-3xl font-semibold leading-none text-white sm:text-4xl"
-                        dir="ltr"
-                      >
+                      <dd dir="ltr" className="mt-1 font-mono text-3xl font-black text-white">
                         {project.metrics.load}
                       </dd>
                     </div>
                   )}
                 </dl>
               )}
-
-              <div className="mt-5 flex flex-col gap-2.5 border-t border-white/15 pt-5">
+              <div className="mt-5 flex flex-col gap-2.5 border-t border-white/10 pt-5">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cobalt px-5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-cobalt px-5 text-sm font-extrabold text-white transition-colors hover:bg-cobalt-deep"
                   >
                     {copy.liveCta}
                     <ExternalLink className="size-4" aria-hidden="true" />
@@ -326,19 +257,46 @@ export default function CaseStudyView({
                 )}
                 <Link
                   href={briefHref}
-                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.05] px-5 text-sm font-bold text-white transition-colors hover:border-white"
                 >
                   {copy.briefCta}
-                  <Arrow
-                    className={cn("size-4 shrink-0 transition-transform duration-300", arrowNudge)}
-                    aria-hidden="true"
-                  />
+                  <ForwardArrow className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
+          </div>
 
+          {/* Browser-Framed Hero Screenshot */}
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-white/15 bg-carbon shadow-[0_32px_90px_-25px_rgba(0,0,0,0.95)]">
+            <div className="flex h-10 items-center justify-between gap-3 border-b border-white/10 bg-[#121826] px-4">
+              <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                <span className="size-2.5 rounded-full bg-cobalt-sky" />
+                <span className="size-2.5 rounded-full bg-white/25" />
+                <span className="size-2.5 rounded-full bg-white/15" />
+              </div>
+              <div
+                dir="ltr"
+                className="flex max-w-[300px] flex-1 items-center justify-center gap-1.5 truncate rounded-lg bg-black/50 px-3 py-1 font-mono text-[11px] text-white/85"
+              >
+                <Lock className="size-3 shrink-0 text-emerald-400" aria-hidden="true" />
+                <span className="truncate">{getDomain(project.liveUrl, project.slug)}</span>
+              </div>
+              <span dir="ltr" className="font-mono text-[11px] text-white/55">
+                {project.index}
+              </span>
+            </div>
+            <Image
+              src={project.image}
+              alt={project.imageAlt[lang]}
+              width={1200}
+              height={750}
+              priority
+              unoptimized={isPlaceholder}
+              sizes="(min-width: 1280px) 1200px, 95vw"
+              className="aspect-[16/10] w-full bg-[#0a0f1c] object-cover object-top"
+            />
             {isPlaceholder && (
-              <figcaption className="mt-3 px-1 text-xs leading-6 text-muted">
+              <figcaption className="border-t border-white/10 bg-carbon px-4 py-2.5 text-xs text-white/70">
                 {copy.placeholderNote}
               </figcaption>
             )}
@@ -347,167 +305,124 @@ export default function CaseStudyView({
       </header>
 
       {/* Body */}
-      <div className="shell py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 space-y-12 lg:col-span-8 md:space-y-16">
-            {chapters.map((chapter) => {
-              const [num, ...rest] = chapter.meta.split("/");
-              return (
-                <section key={chapter.meta} className="border-t-2 border-ink pt-6 md:pt-8">
-                  <div className="flex items-start gap-4 md:gap-6">
-                    <span
-                      aria-hidden="true"
-                      dir="ltr"
-                      className="font-mono text-4xl font-semibold leading-none tracking-[-0.04em] text-cobalt md:text-5xl"
-                    >
-                      {num.trim()}
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted"
-                        dir="ltr"
-                      >
-                        {rest.join("/").trim()}
-                      </p>
-                      <h2 className="mt-1.5 text-2xl font-bold text-ink md:text-[2rem]">
-                        {chapter.title}
-                      </h2>
-                      <p className="mt-4 max-w-2xl text-base leading-9 text-muted md:text-[17px] md:leading-10">
-                        {chapter.body}
-                      </p>
-                    </div>
-                  </div>
-                </section>
-              );
-            })}
+      <div className="bg-canvas py-14 md:py-20">
+        <div className="shell grid gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-8">
+            <section className="rounded-2xl border border-hairline-strong bg-white p-6 sm:p-8">
+              <p dir="ltr" className="font-mono text-xs font-bold text-cobalt">
+                {copy.challengeMeta}
+              </p>
+              <h2 className="mt-2 text-2xl font-black text-ink sm:text-3xl">{copy.challengeTitle}</h2>
+              <p className="mt-4 text-base leading-9 text-muted">{project.challenge[lang]}</p>
+            </section>
 
-            <section className="border-t-2 border-ink pt-6 md:pt-8">
-              <div className="flex items-start gap-4 md:gap-6">
-                <span
-                  aria-hidden="true"
-                  dir="ltr"
-                  className="font-mono text-4xl font-semibold leading-none tracking-[-0.04em] text-cobalt md:text-5xl"
-                >
-                  03
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p
-                    className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted"
-                    dir="ltr"
+            <section className="rounded-2xl border border-hairline-strong bg-white p-6 sm:p-8">
+              <p dir="ltr" className="font-mono text-xs font-bold text-cobalt">
+                {copy.solutionMeta}
+              </p>
+              <h2 className="mt-2 text-2xl font-black text-ink sm:text-3xl">{copy.solutionTitle}</h2>
+              <p className="mt-4 text-base leading-9 text-muted">{project.solution[lang]}</p>
+            </section>
+
+            <section className="rounded-2xl border border-hairline-strong bg-white p-6 sm:p-8">
+              <p dir="ltr" className="font-mono text-xs font-bold text-cobalt">
+                {copy.strengthsMeta}
+              </p>
+              <h2 className="mt-2 text-2xl font-black text-ink sm:text-3xl">{copy.strengthsTitle}</h2>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {project.strengths.map((strength) => (
+                  <li
+                    key={strength.en}
+                    className="flex items-start gap-2.5 rounded-xl border border-hairline bg-canvas p-4 text-sm font-semibold text-ink"
                   >
-                    {strengthsCode}
-                  </p>
-                  <h2 className="mt-1.5 text-2xl font-bold text-ink md:text-[2rem]">
-                    {copy.strengthsTitle}
-                  </h2>
-                  <ul className="mt-5 border-t border-hairline-strong">
-                    {project.strengths.map((strength) => (
-                      <li
-                        key={strength.en}
-                        className="flex items-start gap-3 border-b border-hairline py-4 text-sm leading-7 text-ink md:text-[15px]"
-                      >
-                        <Check
-                          className="mt-1 size-4 shrink-0 text-cobalt"
-                          strokeWidth={2.5}
-                          aria-hidden="true"
-                        />
-                        <span>{strength[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-cobalt" aria-hidden="true" />
+                    <span>{strength[lang]}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
           </div>
 
-          {/* Spec sheet */}
-          <aside className="min-w-0 lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <div className="border-t-2 border-ink pt-5">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-base font-bold text-ink">{copy.specTitle}</h2>
-                  <span
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted"
-                    dir="ltr"
-                  >
-                    {copy.specMeta}
-                  </span>
+          {/* Sticky Spec Sheet */}
+          <aside className="lg:col-span-4">
+            <div className="rounded-2xl border border-hairline-strong bg-white p-6 shadow-sm lg:sticky lg:top-32">
+              <div className="flex items-center justify-between gap-3 border-b border-hairline pb-4">
+                <h2 className="text-base font-black text-ink">{copy.specTitle}</h2>
+                <span dir="ltr" className="font-mono text-[10px] font-bold text-muted">
+                  {copy.specMeta}
+                </span>
+              </div>
+
+              <dl className="divide-y divide-hairline text-sm">
+                <div className="py-4">
+                  <dt className="text-xs font-bold text-muted">{copy.specCategories}</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {project.categories.map((cat) => (
+                      <span
+                        key={cat}
+                        className="rounded-md bg-cobalt-tint/70 px-2.5 py-0.5 text-xs font-bold text-cobalt-deep"
+                      >
+                        {FILTER_LABEL[cat][lang]}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
 
-                <dl className="mt-4 border-t border-hairline text-sm">
-                  <div className="border-b border-hairline py-4">
-                    <dt className="text-xs font-medium text-muted">{copy.specCategories}</dt>
-                    <dd className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 text-xs font-semibold text-cobalt">
-                      {project.categories.map((category, index) => (
-                        <span key={category} className="inline-flex items-center gap-2.5">
-                          {index > 0 && (
-                            <span className="size-1 rounded-full bg-cobalt/40" aria-hidden="true" />
-                          )}
-                          {FILTER_LABEL[category][lang]}
-                        </span>
-                      ))}
+                <div className="py-4">
+                  <dt className="text-xs font-bold text-muted">{copy.specStack}</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {project.stack.map((item) => (
+                      <span
+                        key={item}
+                        dir="ltr"
+                        className="rounded-md border border-hairline-strong bg-canvas px-2.5 py-1 font-mono text-[11px] font-semibold text-ink"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+
+                {(project.metrics.score || project.metrics.load) && (
+                  <div className="py-4">
+                    <dt className="text-xs font-bold text-muted">{copy.specMetrics}</dt>
+                    <dd className="mt-2.5 space-y-2">
+                      {project.metrics.score && (
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-muted">{copy.specScore}</span>
+                          <span dir="ltr" className="font-mono text-sm font-black text-emerald-ink">
+                            {project.metrics.score}
+                          </span>
+                        </div>
+                      )}
+                      {project.metrics.load && (
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-muted">{copy.specLoad}</span>
+                          <span dir="ltr" className="font-mono text-sm font-black text-ink">
+                            {project.metrics.load}
+                          </span>
+                        </div>
+                      )}
                     </dd>
                   </div>
+                )}
+              </dl>
 
-                  <div className="border-b border-hairline py-4">
-                    <dt className="text-xs font-medium text-muted">{copy.specStack}</dt>
-                    <dd className="mt-2 flex flex-wrap gap-1.5">
-                      {project.stack.map((item) => (
-                        <span
-                          key={item}
-                          dir="ltr"
-                          className="border border-hairline bg-canvas px-2 py-0.5 font-mono text-[11px] leading-5 text-ink"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
+              <p className="mt-3 text-[11px] leading-5 text-muted">{copy.metricsNote}</p>
 
-                  {(project.metrics.score || project.metrics.load) && (
-                    <div className="border-b border-hairline py-4">
-                      <dt className="text-xs font-medium text-muted">{copy.specMetrics}</dt>
-                      <dd className="mt-2.5 space-y-2">
-                        {project.metrics.score && (
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="text-xs text-muted">{copy.specScore}</span>
-                            <span
-                              className="font-mono text-sm font-semibold text-emerald-ink"
-                              dir="ltr"
-                            >
-                              {project.metrics.score}
-                            </span>
-                          </div>
-                        )}
-                        {project.metrics.load && (
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="text-xs text-muted">{copy.specLoad}</span>
-                            <span className="font-mono text-sm font-semibold text-ink" dir="ltr">
-                              {project.metrics.load}
-                            </span>
-                          </div>
-                        )}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-
-                <p className="mt-4 text-[11px] leading-5 text-muted">{copy.metricsNote}</p>
-
-                <Link
-                  href={localeHref(lang, "/projects")}
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-cobalt underline-offset-4 transition-colors hover:text-cobalt-hover hover:underline"
-                >
-                  <BackArrow className="size-4 shrink-0" aria-hidden="true" />
-                  {copy.backToAll}
-                </Link>
-              </div>
+              <Link
+                href={localeHref(lang, "/projects")}
+                className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-cobalt hover:text-ink"
+              >
+                <BackArrow className="size-4 shrink-0" aria-hidden="true" />
+                {copy.backToAll}
+              </Link>
             </div>
           </aside>
         </div>
       </div>
 
-      {/* Previous / Next project */}
+      {/* Previous / Next Project Bar */}
       <nav
         aria-label={`${copy.prevLabel} / ${copy.nextLabel}`}
         className="on-dark grid border-t border-white/10 bg-obsidian text-white md:grid-cols-2"
@@ -515,57 +430,44 @@ export default function CaseStudyView({
         <Link
           href={localeHref(lang, `/project/${prev.slug}`)}
           aria-label={`${copy.prevLabel}: ${prev.name}`}
-          className="group flex items-center justify-between gap-4 border-b border-white/10 px-5 py-10 transition-colors duration-300 hover:bg-cobalt sm:px-8 md:border-b-0 md:border-e md:py-14 lg:px-12"
+          className="group flex items-center justify-between gap-4 border-b border-white/10 px-5 py-10 transition-colors hover:bg-cobalt sm:px-8 md:border-b-0 md:border-e md:py-14 lg:px-12"
         >
-          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
             <BackArrow className="size-5" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1 text-end">
-            <p className="flex items-center justify-end gap-2.5 text-xs font-medium text-white/70">
+            <p className="flex items-center justify-end gap-2 text-xs font-semibold text-white/70">
               <span>{copy.prevLabel}</span>
-              <span className="font-mono font-semibold text-white" dir="ltr">
+              <span dir="ltr" className="font-mono font-bold text-white">
                 {prev.index}
               </span>
             </p>
-            <p
-              className={cn(
-                "mt-2 text-2xl font-bold text-white md:text-3xl lg:text-4xl",
-                lang === "en" && "tracking-[-0.03em]"
-              )}
-            >
-              <span dir="ltr">{prev.name}</span>
+            <p dir="ltr" className="mt-1.5 text-2xl font-black text-white lg:text-3xl">
+              {prev.name}
             </p>
-            <p className="mt-1.5 text-sm text-white/65">{prev.tagline[lang]}</p>
+            <p className="mt-1 text-sm text-white/70">{prev.tagline[lang]}</p>
           </div>
         </Link>
 
         <Link
           href={localeHref(lang, `/project/${next.slug}`)}
           aria-label={`${copy.nextLabel}: ${next.name}`}
-          className="group flex items-center justify-between gap-4 px-5 py-10 transition-colors duration-300 hover:bg-cobalt sm:px-8 md:py-14 lg:px-12"
+          className="group flex items-center justify-between gap-4 px-5 py-10 transition-colors hover:bg-cobalt sm:px-8 md:py-14 lg:px-12"
         >
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-2.5 text-xs font-medium text-white/70">
-              <span className="font-mono font-semibold text-white" dir="ltr">
+            <p className="flex items-center gap-2 text-xs font-semibold text-white/70">
+              <span dir="ltr" className="font-mono font-bold text-white">
                 {next.index}
               </span>
               <span>{copy.nextLabel}</span>
             </p>
-            <p
-              className={cn(
-                "mt-2 text-2xl font-bold text-white md:text-3xl lg:text-4xl",
-                lang === "en" && "tracking-[-0.03em]"
-              )}
-            >
-              <span dir="ltr">{next.name}</span>
+            <p dir="ltr" className="mt-1.5 text-2xl font-black text-white lg:text-3xl">
+              {next.name}
             </p>
-            <p className="mt-1.5 text-sm text-white/65">{next.tagline[lang]}</p>
+            <p className="mt-1 text-sm text-white/70">{next.tagline[lang]}</p>
           </div>
-          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
-            <Arrow
-              className={cn("size-5 transition-transform duration-300", arrowNudge)}
-              aria-hidden="true"
-            />
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
+            <ForwardArrow className="size-5" aria-hidden="true" />
           </span>
         </Link>
       </nav>

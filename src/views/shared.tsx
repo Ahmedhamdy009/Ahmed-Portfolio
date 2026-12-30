@@ -4,21 +4,31 @@ import { BRAND, type Lang } from "@/data/portfolio-data";
 import { WhatsAppIcon } from "@/components/MotionPrimitives";
 import { cn, localeHref } from "@/lib/utils";
 
-/* -------------------------------------------------------------------------- */
-/*  Breadcrumbs                                                               */
-/* -------------------------------------------------------------------------- */
-
 export interface Crumb {
   label: string;
   href?: string;
 }
 
-export function Breadcrumbs({ items, lang }: { items: Crumb[]; lang: Lang }) {
+export function Breadcrumbs({
+  items,
+  lang,
+  tone = "dark",
+}: {
+  items: Crumb[];
+  lang: Lang;
+  tone?: "dark" | "light";
+}) {
   const label = lang === "ar" ? "مسار التنقل" : "Breadcrumb";
+  const dark = tone === "dark";
 
   return (
     <nav aria-label={label}>
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+      <ol
+        className={cn(
+          "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs",
+          dark ? "text-white/65" : "text-muted"
+        )}
+      >
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
@@ -26,7 +36,10 @@ export function Breadcrumbs({ items, lang }: { items: Crumb[]; lang: Lang }) {
               {item.href && !last ? (
                 <Link
                   href={item.href}
-                  className="rounded-sm transition-colors hover:text-ink hover:underline hover:underline-offset-4"
+                  className={cn(
+                    "rounded-sm transition-colors hover:underline hover:underline-offset-4",
+                    dark ? "hover:text-white" : "hover:text-ink"
+                  )}
                 >
                   {item.label}
                 </Link>
@@ -35,14 +48,14 @@ export function Breadcrumbs({ items, lang }: { items: Crumb[]; lang: Lang }) {
                   aria-current={last ? "page" : undefined}
                   className={cn(
                     "max-w-[16rem] truncate sm:max-w-md",
-                    last && "font-medium text-ink"
+                    last && (dark ? "font-semibold text-white" : "font-semibold text-ink")
                   )}
                 >
                   {item.label}
                 </span>
               )}
               {!last && (
-                <span aria-hidden="true" className="text-muted/40">
+                <span aria-hidden="true" className={dark ? "text-white/35" : "text-muted/40"}>
                   /
                 </span>
               )}
@@ -54,23 +67,19 @@ export function Breadcrumbs({ items, lang }: { items: Crumb[]; lang: Lang }) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Closing call-to-action band (shared by inner pages)                        */
-/* -------------------------------------------------------------------------- */
-
 const CTA_COPY = {
   ar: {
     kicker: "الخطوة التالية",
-    title: "عندك مشروع في ذهنك؟",
-    desc: "ابنِ موجزًا من ثلاث خطوات خلال دقيقة، أو أرسل رسالة مباشرة — نبدأ بفهم النطاق ثم نرسم الطريق.",
+    title: "هل لديك مشروع جاهز للتنفيذ؟",
+    desc: "ابنِ موجز نطاق من ثلاث خطوات خلال دقيقة، أو راسلني مباشرة عبر واتساب لمناقشة التفاصيل.",
     brief: "ابنِ موجز مشروعك",
     whatsapp: "تحدث عبر واتساب",
     waMessage: "مرحباً أحمد، أرغب في مناقشة مشروع جديد.",
   },
   en: {
     kicker: "Next step",
-    title: "Have a project in mind?",
-    desc: "Build a three-step brief in under a minute, or send a message directly — we start by understanding the scope, then map the route.",
+    title: "Ready to start your project?",
+    desc: "Build a three-step scope brief in under a minute, or message me directly on WhatsApp to talk through the details.",
     brief: "Build your project brief",
     whatsapp: "Chat on WhatsApp",
     waMessage: "Hi Ahmed, I'd like to discuss a new project.",
@@ -79,57 +88,50 @@ const CTA_COPY = {
 
 export function PageCta({ lang }: { lang: Lang }) {
   const copy = CTA_COPY[lang];
-  const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
-  const arrowNudge = lang === "ar" ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
+  const ForwardArrow = lang === "ar" ? ArrowLeft : ArrowRight;
   const waHref = `${BRAND.whatsapp.url}?text=${encodeURIComponent(copy.waMessage)}`;
 
   return (
     <section
       aria-labelledby={`cta-${lang}`}
-      className="grain on-dark relative overflow-hidden bg-cobalt text-white"
+      className="on-dark relative overflow-hidden bg-gradient-to-br from-cobalt-deep via-cobalt to-[#1e3a8a] text-white"
     >
-      <span
+      <div
         aria-hidden="true"
-        dir="ltr"
-        className="stroke-white pointer-events-none absolute -bottom-[0.2em] -end-[0.02em] hidden select-none font-sans text-[24vw] font-bold leading-none lg:block"
-      >
-        AH.
-      </span>
+        className="pointer-events-none absolute -bottom-24 end-[-6rem] size-96 rounded-full bg-white/10 blur-[100px]"
+      />
 
-      <div className="shell relative grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div className="shell relative grid gap-8 py-16 md:py-20 lg:grid-cols-12 lg:items-center">
         <div className="min-w-0 lg:col-span-7">
-          <p className="flex items-center gap-2.5 text-sm font-semibold text-white/85">
-            <span className="size-2.5 shrink-0 bg-white" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold text-white">
+            <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
             {copy.kicker}
           </p>
           <h2
             id={`cta-${lang}`}
             className={cn(
-              "mt-4 text-4xl font-bold leading-[1.12] md:text-5xl lg:text-[3.75rem] lg:leading-[1.08]",
-              lang === "en" && "tracking-[-0.04em]"
+              "mt-4 text-3xl font-black leading-tight sm:text-5xl",
+              lang === "en" && "tracking-[-0.03em]"
             )}
           >
             {copy.title}
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-8 text-white/75">{copy.desc}</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85">{copy.desc}</p>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch xl:flex-row xl:items-center xl:justify-end">
+        <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
           <Link
             href={localeHref(lang, "/#brief")}
-            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-cobalt transition-colors hover:bg-canvas"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-extrabold text-obsidian shadow-lg transition-colors hover:bg-cobalt-tint"
           >
             {copy.brief}
-            <Arrow
-              className={cn("size-4 shrink-0 transition-transform duration-300", arrowNudge)}
-              aria-hidden="true"
-            />
+            <ForwardArrow className="size-4 shrink-0" aria-hidden="true" />
           </Link>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/40 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-dark px-6 text-sm font-bold text-white shadow-lg transition-colors hover:bg-emerald"
           >
             <WhatsAppIcon className="size-4" />
             {copy.whatsapp}

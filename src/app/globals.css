@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/*  Paper / Signal — design tokens                                            */
+/*  AH. Flagship Dark/Light Architecture — Obsidian, Royal Cobalt & Porcelain */
 /* -------------------------------------------------------------------------- */
 
 @theme inline {
-  --color-canvas: #f2efe7;
-  --color-paper: #e8e3d6;
-  --color-surface: #fbfaf7;
-  --color-obsidian: #0b0e14;
-  --color-obsidian-soft: #141a24;
-  --color-ink: #0f1218;
-  --color-muted: #595e69;
-  --color-cobalt: #1e40af;
-  --color-cobalt-hover: #1d4ed8;
-  --color-cobalt-tint: #e3e8fa;
+  --color-obsidian: #07090f;
+  --color-carbon: #0d121d;
+  --color-graphite: #141b2d;
+  --color-canvas: #f4f6fa;
+  --color-paper: #eaeef5;
+  --color-surface: #ffffff;
+  --color-ink: #0a0f1c;
+  --color-muted: #525b6e;
+  --color-cobalt: #2563eb;
+  --color-cobalt-deep: #1d4ed8;
+  --color-cobalt-sky: #60a5fa;
+  --color-cobalt-soft: #93c5fd;
+  --color-cobalt-tint: #dbeafe;
   --color-emerald: #059669;
+  --color-emerald-dark: #047857;
   --color-emerald-ink: #065f46;
   --color-danger: #b42318;
   --color-danger-on-dark: #fca5a5;
-  --color-hairline: rgba(15, 18, 24, 0.1);
-  --color-hairline-strong: rgba(15, 18, 24, 0.22);
-  --color-dark-border: rgba(255, 255, 255, 0.12);
+  --color-hairline: rgba(10, 15, 28, 0.09);
+  --color-hairline-strong: rgba(10, 15, 28, 0.18);
+  --color-dark-border: rgba(255, 255, 255, 0.11);
 
   --font-arabic: var(--font-ibm-arabic), var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-ibm-sans), var(--font-ibm-arabic), ui-sans-serif, system-ui, sans-serif;
@@ -37,12 +41,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 112px;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-canvas);
+    background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-arabic);
     font-feature-settings: "kern", "liga";
@@ -64,18 +68,33 @@
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--color-cobalt);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
-  /* Keep keyboard focus visible on dark surfaces. */
   .on-dark :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline-color: #ffffff;
+    outline-color: var(--color-cobalt-soft);
   }
 
-  /* Reserve room for the mobile action bar on small screens. */
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07090f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27324b;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+
+  /* Reserve room for fixed mobile action bar on small screens */
   @media (max-width: 1023px) {
     body {
-      padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -95,91 +114,113 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Layout & editorial helpers                                                */
+/*  Architectural backgrounds & typography utilities                          */
 /* -------------------------------------------------------------------------- */
 
 @layer components {
   .shell {
     width: 100%;
-    max-width: 84rem;
+    max-width: 82rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1rem;
   }
 
   @media (min-width: 640px) {
     .shell {
-      padding-inline: 2rem;
+      padding-inline: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .shell {
-      padding-inline: 3rem;
+      padding-inline: 2rem;
     }
   }
 
-  .section-pad {
-    padding-block: 5rem;
+  /* Wide shell used on full-bleed hero & fixed executive navbar */
+  .shell-wide {
+    width: 100%;
+    max-width: 1640px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  @media (min-width: 768px) {
-    .section-pad {
-      padding-block: 7.5rem;
+  @media (min-width: 640px) {
+    .shell-wide {
+      padding-inline: 2rem;
     }
   }
 
-  /* Faint engineering-paper dotted grid. */
-  .paper-dots {
-    background-image: radial-gradient(rgba(15, 18, 24, 0.16) 0.75px, transparent 0.75px);
-    background-size: 22px 22px;
+  @media (min-width: 1024px) {
+    .shell-wide {
+      padding-inline: 3.5rem;
+    }
   }
 
-  /* Dark band blueprint grid. */
-  .obsidian-grid {
+  @media (min-width: 1280px) {
+    .shell-wide {
+      padding-inline: 5rem;
+    }
+  }
+
+  /* Pure CSS architectural dark backdrop with cobalt ambient radiance + grid */
+  .bg-arch-dark {
+    background-color: #07090f;
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 72px 72px;
+      radial-gradient(ellipse 75% 52% at 72% -10%, rgba(37, 99, 235, 0.28), transparent 62%),
+      radial-gradient(ellipse 50% 42% at 15% 108%, rgba(29, 78, 216, 0.16), transparent 60%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
   }
 
-  /* Oversized outlined display type (decorative). */
-  .stroke-ink {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(15, 18, 24, 0.16);
+  .bg-fine-noise {
+    position: relative;
   }
-
-  .stroke-white {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.17);
-  }
-
-  @supports not (-webkit-text-stroke: 1px #000) {
-    .stroke-ink {
-      color: rgba(15, 18, 24, 0.1);
-    }
-    .stroke-white {
-      color: rgba(255, 255, 255, 0.13);
-    }
-  }
-
-  /* Tactile paper grain for select full-width surfaces. */
-  .grain::before {
+  .bg-fine-noise::before {
     content: "";
     position: absolute;
     inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.75px, transparent 0.75px);
+    background-size: 20px 20px;
     pointer-events: none;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
+    opacity: 0.45;
   }
 
-  /* Inline code chips inside bilingual technical articles. */
+  /* Outlined kinetic display text on dark ticker bands */
+  .stroke-white {
+    color: transparent;
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.46);
+  }
+
+  .stroke-ink {
+    color: transparent;
+    -webkit-text-stroke: 1.25px rgba(10, 15, 28, 0.16);
+  }
+
+  @supports not (-webkit-text-stroke: 1px #000) {
+    .stroke-white {
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .stroke-ink {
+      color: rgba(10, 15, 28, 0.15);
+    }
+  }
+
+  /* Soft horizontal fade mask for infinite scrolling strips */
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+
+  /* Inline code chips inside bilingual technical articles */
   .prose-code {
     display: inline-block;
+    border-radius: 0.375rem;
     border: 1px solid var(--color-hairline-strong);
-    background-color: var(--color-surface);
-    padding-inline: 0.375rem;
-    padding-block: 0.05rem;
+    background-color: var(--color-canvas);
+    padding-inline: 0.4rem;
+    padding-block: 0.06rem;
     font-family: var(--font-mono);
     font-size: 0.85em;
     line-height: 1.5;
@@ -188,38 +229,65 @@
   }
 
   .on-dark .prose-code {
-    border-color: rgba(255, 255, 255, 0.22);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #e3e8fa;
+    border-color: rgba(147, 197, 253, 0.25);
+    background-color: rgba(37, 99, 235, 0.14);
+    color: #dbeafe;
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Motion — compositor-only marquee (paused off-screen & on reduced motion)  */
+/*  Smooth infinite marquees (compositor-only translate3d)                    */
 /* -------------------------------------------------------------------------- */
 
-@keyframes marquee-x {
-  from {
-    transform: translate3d(0, 0, 0);
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(0%, 0, 0);
   }
-  to {
+  100% {
     transform: translate3d(-50%, 0, 0);
   }
 }
 
-.marquee-track {
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-ticker {
   display: flex;
   width: max-content;
-  animation: marquee-x 42s linear infinite;
+  animation: marquee-ltr 32s linear infinite;
   will-change: transform;
 }
 
-.marquee-track[data-paused="true"] {
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause:hover .animate-marquee-ticker,
+.marquee-pause:hover .animate-marquee-slow,
+.marquee-pause:hover .animate-marquee-reverse {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .animate-marquee-ticker,
+  .animate-marquee-slow,
+  .animate-marquee-reverse {
     animation: none;
     will-change: auto;
   }
@@ -230,27 +298,35 @@
 /* -------------------------------------------------------------------------- */
 
 @media print {
-  header.sticky,
+  header.fixed,
   footer,
   .fixed,
-  .marquee-track {
+  .animate-marquee-ticker,
+  .animate-marquee-slow,
+  .animate-marquee-reverse {
     display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
   }
 
   body {
     background: #ffffff !important;
-    color: #0f1218 !important;
+    color: #0a0f1c !important;
     padding-bottom: 0 !important;
   }
 
-  .on-dark {
+  .on-dark,
+  .bg-arch-dark {
     background: #ffffff !important;
-    color: #0f1218 !important;
+    background-image: none !important;
+    color: #0a0f1c !important;
     border: 1px solid #d1d5db !important;
   }
 
   .on-dark * {
-    color: #0f1218 !important;
+    color: #0a0f1c !important;
   }
 
   section,
@@ -262,6 +338,6 @@
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
-    color: #595e69;
+    color: #525b6e;
   }
 }
