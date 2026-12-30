@@ -388,7 +388,7 @@ export default function ContactSection() {
   const fallback = submitted ? buildFallbackLinks(submitted, lang) : null;
   const inputClass = (hasError: boolean) =>
     cn(
-      "h-12 w-full rounded-none border-0 border-b bg-transparent px-0 text-base text-white transition-colors placeholder:text-white/30 focus:border-white",
+      "h-12 w-full rounded-none border-0 border-b bg-transparent px-0 text-base text-white transition-colors placeholder:text-white/50 focus:border-white",
       hasError ? "border-danger-on-dark" : "border-white/25"
     );
 
@@ -414,7 +414,7 @@ export default function ContactSection() {
               {copy.eyebrow}
             </p>
             <span
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45"
+              className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60"
               dir="ltr"
             >
               {copy.meta}
@@ -441,7 +441,7 @@ export default function ContactSection() {
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-xl font-bold text-white">{copy.directTitle}</h3>
               <span
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55"
                 dir="ltr"
               >
                 DIRECT
@@ -450,7 +450,7 @@ export default function ContactSection() {
 
             <div className="mt-5 border-t border-white/15">
               <div className="flex items-start gap-4 border-b border-white/15 py-6">
-                <span className="pt-1 font-mono text-xs text-white/40" dir="ltr">
+                <span className="pt-1 font-mono text-xs text-white/55" dir="ltr">
                   01
                 </span>
                 <div className="min-w-0 flex-1">
@@ -462,7 +462,7 @@ export default function ContactSection() {
                   >
                     {BRAND.email}
                   </a>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/45">
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
                     <span>{copy.emailHint}</span>
                     <button
                       type="button"
@@ -481,7 +481,7 @@ export default function ContactSection() {
               </div>
 
               <div className="flex items-start gap-4 border-b border-white/15 py-6">
-                <span className="pt-1 font-mono text-xs text-white/40" dir="ltr">
+                <span className="pt-1 font-mono text-xs text-white/55" dir="ltr">
                   02
                 </span>
                 <div className="min-w-0 flex-1">
@@ -495,7 +495,7 @@ export default function ContactSection() {
                   >
                     {BRAND.whatsapp.display}
                   </a>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/45">
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
                     <span>{copy.whatsappHint}</span>
                     <button
                       type="button"
@@ -605,7 +605,7 @@ export default function ContactSection() {
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-2xl font-bold text-white md:text-[1.75rem]">{copy.formTitle}</h3>
                   <span
-                    className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40"
+                    className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55"
                     dir="ltr"
                   >
                     {copy.formMeta}
@@ -709,7 +709,7 @@ export default function ContactSection() {
                       <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-white/75">
                         {copy.labels.message}
                       </label>
-                      <span className="font-mono text-[11px] text-white/40" dir="ltr" aria-hidden="true">
+                      <span className="font-mono text-[11px] text-white/55" dir="ltr" aria-hidden="true">
                         {form.message.length} / {CONTACT_LIMITS.messageMax}
                       </span>
                     </div>
@@ -726,7 +726,7 @@ export default function ContactSection() {
                       aria-invalid={errors.message ? true : undefined}
                       aria-describedby={errors.message ? "contact-message-error" : undefined}
                       className={cn(
-                        "w-full resize-y rounded-none border-0 border-b bg-transparent px-0 py-3 text-base leading-8 text-white transition-colors placeholder:text-white/30 focus:border-white",
+                        "w-full resize-y rounded-none border-0 border-b bg-transparent px-0 py-3 text-base leading-8 text-white transition-colors placeholder:text-white/50 focus:border-white",
                         errors.message ? "border-danger-on-dark" : "border-white/25"
                       )}
                     />
@@ -792,7 +792,7 @@ export default function ContactSection() {
                       )}
                       {status === "submitting" ? copy.submitting : copy.submit}
                     </button>
-                    <p className="text-xs leading-6 text-white/45 sm:max-w-[16rem] sm:text-end">
+                    <p className="text-xs leading-6 text-white/60 sm:max-w-[16rem] sm:text-end">
                       {copy.privacy}
                     </p>
                   </div>

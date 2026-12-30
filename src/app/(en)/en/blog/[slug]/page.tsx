@@ -19,11 +19,26 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getPost(slug);
   if (!post) return {};
 
+  // Keep SERP title/description concise while preserving the full H1 and excerpt on page.
+  const metaOverrides: Record<string, { title: string; description: string }> = {
+    "wp-security-architect": {
+      title: "WordPress Security Architect: Defense in Depth",
+      description:
+        "A layered WordPress security blueprint covering access control, code hygiene, edge WAF rules, supply-chain updates, monitoring, and tested recovery.",
+    },
+    "wp-elementor-architect": {
+      title: "Elementor Architect: Fast, Maintainable Sites",
+      description:
+        "Build fast, maintainable Elementor Pro sites with global design tokens, shallow containers, custom widgets, dynamic ACF content, and speed guardrails.",
+    },
+  };
+  const meta = metaOverrides[post.slug];
+
   // Covers are SVG, so social cards fall back to the default raster OG image.
   return pageMetadata({
     lang: "en",
-    title: post.title.en,
-    description: post.excerpt.en,
+    title: meta?.title ?? post.title.en,
+    description: meta?.description ?? post.excerpt.en,
     arPath: `/blog/${post.slug}`,
     enPath: `/en/blog/${post.slug}`,
     type: "article",

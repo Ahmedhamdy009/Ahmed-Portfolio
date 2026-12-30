@@ -48,7 +48,7 @@ export default function MetricsBand() {
                   <span
                     className={cn(
                       "shrink-0 font-mono text-[10px] tracking-[0.12em]",
-                      verified ? "text-ink/40" : "text-white/50"
+                      verified ? "text-ink/60" : "text-white/70"
                     )}
                     dir="ltr"
                   >
@@ -60,7 +60,7 @@ export default function MetricsBand() {
                   dir="ltr"
                   className={cn(
                     "font-mono text-5xl font-semibold leading-none tracking-[-0.04em] sm:text-6xl lg:text-[4.25rem]",
-                    verified ? "text-emerald" : "text-white"
+                    verified ? "text-emerald-ink" : "text-white"
                   )}
                 >
                   <CountUp value={number} suffix={suffix} />

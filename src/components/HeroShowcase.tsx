@@ -194,7 +194,7 @@ export default function HeroShowcase() {
             </figure>
 
             {/* Performance ticket pinned over the portrait seam */}
-            <div className="absolute end-4 top-4 z-20 flex items-center gap-3 bg-obsidian px-4 py-3 text-white shadow-[0_28px_60px_-28px_rgba(11,14,20,0.85)] sm:end-6 sm:top-6 lg:end-auto lg:-start-8 lg:top-10">
+            <div className="absolute end-4 top-4 z-20 flex max-w-[calc(100%-2rem)] items-center gap-3 bg-obsidian px-4 py-3 text-white shadow-[0_28px_60px_-28px_rgba(11,14,20,0.85)] sm:end-6 sm:top-6 lg:end-auto lg:-start-8 lg:top-10 lg:max-w-none">
               <span
                 className="font-mono text-3xl font-semibold leading-none text-emerald"
                 dir="ltr"

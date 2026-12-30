@@ -35,13 +35,13 @@ const DEFAULTS: Record<Lang, { title: string; description: string; template: str
   ar: {
     title: "أحمد حمدي — مطور ووردبريس وواجهات أمامية",
     description:
-      "أحمد حمدي (AH.) — مطور ووردبريس وواجهات أمامية. مواقع ومتاجر إلكترونية سريعة ومتجاوبة ومهيأة لمحركات البحث: WordPress، WooCommerce، Elementor Pro، وتحسين Core Web Vitals.",
+      "أحمد حمدي (AH.) — مطور ووردبريس وواجهات أمامية. أبني مواقع ومتاجر سريعة ومتجاوبة ومهيأة لمحركات البحث باستخدام WordPress وWooCommerce وElementor Pro.",
     template: "%s | أحمد حمدي",
   },
   en: {
     title: "Ahmed Hamdy — WordPress & Frontend Developer",
     description:
-      "Ahmed Hamdy (AH.) — WordPress & Frontend Developer. Fast, responsive, SEO-ready websites and online stores built with WordPress, WooCommerce, Elementor Pro, and Core Web Vitals optimisation.",
+      "Ahmed Hamdy (AH.) — WordPress & Frontend Developer building fast, responsive, SEO-ready websites and stores with WooCommerce and Elementor Pro.",
     template: "%s | Ahmed Hamdy",
   },
 };

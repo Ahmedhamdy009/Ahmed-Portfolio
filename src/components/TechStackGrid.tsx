@@ -64,7 +64,7 @@ export default function TechStackGrid() {
               {copy.eyebrow}
             </p>
             <span
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45"
+              className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60"
               dir="ltr"
             >
               {copy.meta}
@@ -100,16 +100,16 @@ export default function TechStackGrid() {
                 >
                   <div className="flex items-baseline justify-between gap-3 border-b-2 border-white/25 pb-3">
                     <span
-                      className="font-mono text-[11px] font-medium tracking-[0.12em] text-white/55"
+                      className="font-mono text-[11px] font-medium tracking-[0.12em] text-white/60"
                       dir="ltr"
                     >
                       {group.index}
                     </span>
                     <span className="flex items-baseline gap-1.5">
-                      <span className="font-mono text-[11px] text-white/45" dir="ltr">
+                      <span className="font-mono text-[11px] text-white/55" dir="ltr">
                         {pad2(group.skills.length)}
                       </span>
-                      <span className="text-[11px] text-white/40">{copy.itemsLabel}</span>
+                      <span className="text-[11px] text-white/55">{copy.itemsLabel}</span>
                     </span>
                   </div>
 
@@ -123,7 +123,7 @@ export default function TechStackGrid() {
                         key={skill}
                         className="flex items-baseline gap-2.5 border-b border-white/[0.08] py-2.5"
                       >
-                        <span className="font-mono text-[10px] text-white/30" dir="ltr">
+                        <span className="font-mono text-[10px] text-white/50" dir="ltr">
                           {pad2(itemIndex + 1)}
                         </span>
                         <span className="font-mono text-[13px] leading-6 text-white/85" dir="ltr">
@@ -134,7 +134,7 @@ export default function TechStackGrid() {
                   </ul>
 
                   {group.id === "seo" && (
-                    <p className="mt-4 text-xs leading-6 text-white/50">{copy.seoHelper}</p>
+                    <p className="mt-4 text-xs leading-6 text-white/60">{copy.seoHelper}</p>
                   )}
                 </article>
               );

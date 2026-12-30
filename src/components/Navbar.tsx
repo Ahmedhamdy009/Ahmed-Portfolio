@@ -285,7 +285,7 @@ export default function Navbar() {
                       onClick={() => setOpen(false)}
                       className="flex items-baseline gap-4 py-4"
                     >
-                      <span className="font-mono text-xs font-medium text-white/35" dir="ltr">
+                      <span className="font-mono text-xs font-medium text-white/55" dir="ltr">
                         {pad2(index + 1)}
                       </span>
                       <span

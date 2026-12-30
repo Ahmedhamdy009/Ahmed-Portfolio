@@ -16,6 +16,7 @@
   --color-cobalt-hover: #1d4ed8;
   --color-cobalt-tint: #e3e8fa;
   --color-emerald: #059669;
+  --color-emerald-ink: #065f46;
   --color-danger: #b42318;
   --color-danger-on-dark: #fca5a5;
   --color-hairline: rgba(15, 18, 24, 0.1);
@@ -221,5 +222,46 @@
   .marquee-track {
     animation: none;
     will-change: auto;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Print — clean reading layout for case studies & technical articles        */
+/* -------------------------------------------------------------------------- */
+
+@media print {
+  header.sticky,
+  footer,
+  .fixed,
+  .marquee-track {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f1218 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .on-dark {
+    background: #ffffff !important;
+    color: #0f1218 !important;
+    border: 1px solid #d1d5db !important;
+  }
+
+  .on-dark * {
+    color: #0f1218 !important;
+  }
+
+  section,
+  figure,
+  li {
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #595e69;
   }
 }

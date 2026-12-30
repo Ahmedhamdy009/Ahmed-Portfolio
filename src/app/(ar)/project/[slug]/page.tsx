@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import {
   PROJECTS,
   getNextProject,
+  getPrevProject,
   getProject,
   projectImageUnoptimized,
 } from "@/data/portfolio-data";
@@ -40,5 +41,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  return <CaseStudyView project={project} next={getNextProject(project.slug)} lang="ar" />;
+  return (
+    <CaseStudyView
+      project={project}
+      prev={getPrevProject(project.slug)}
+      next={getNextProject(project.slug)}
+      lang="ar"
+    />
+  );
 }

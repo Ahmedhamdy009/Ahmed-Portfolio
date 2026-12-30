@@ -3,7 +3,7 @@ import HomeView from "@/views/HomeView";
 import { pageMetadata } from "@/lib/seo";
 
 const DESCRIPTION =
-  "Ahmed Hamdy (AH.) — WordPress & Frontend Developer. Fast, responsive, SEO-ready websites and online stores built with WordPress, WooCommerce, Elementor Pro, and Core Web Vitals optimisation.";
+  "Ahmed Hamdy (AH.) — WordPress & Frontend Developer building fast, responsive, SEO-ready websites and stores with WooCommerce and Elementor Pro.";
 
 export const metadata: Metadata = pageMetadata({
   lang: "en",

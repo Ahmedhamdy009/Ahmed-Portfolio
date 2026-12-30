@@ -465,7 +465,7 @@ export default function ProjectBriefBuilder() {
                       {copy.previewLabel}
                     </span>
                     <span
-                      className="flex items-center gap-2 font-mono text-[11px] text-white/45"
+                      className="flex items-center gap-2 font-mono text-[11px] text-white/60"
                       dir="ltr"
                     >
                       <span className="size-1.5 rounded-full bg-cobalt-tint" aria-hidden="true" />
@@ -506,7 +506,7 @@ export default function ProjectBriefBuilder() {
                             ))}
                           </span>
                         ) : (
-                          <span className="text-white/40">{copy.previewEmptyScopes}</span>
+                          <span className="text-white/55">{copy.previewEmptyScopes}</span>
                         )}
                       </dd>
                     </div>
@@ -517,7 +517,7 @@ export default function ProjectBriefBuilder() {
                     <div className="grid grid-cols-[5rem_1fr] gap-4 py-3.5 sm:grid-cols-[7rem_1fr]">
                       <dt className="text-xs leading-6 text-white/50">{copy.previewLabels.notes}</dt>
                       <dd className="whitespace-pre-wrap break-words leading-6 text-white/85">
-                        {notes.trim() || <span className="text-white/40">{copy.previewNoNotes}</span>}
+                        {notes.trim() || <span className="text-white/55">{copy.previewNoNotes}</span>}
                       </dd>
                     </div>
                   </dl>
@@ -577,7 +577,7 @@ export default function ProjectBriefBuilder() {
                         : ""}
                   </p>
 
-                  <p className="mt-5 flex items-start gap-2 border-t border-white/15 pt-4 text-xs leading-6 text-white/45">
+                  <p className="mt-5 flex items-start gap-2 border-t border-white/15 pt-4 text-xs leading-6 text-white/60">
                     <span className="mt-0.5 size-1.5 shrink-0 rounded-full bg-white/30" aria-hidden="true" />
                     {copy.hint}
                   </p>

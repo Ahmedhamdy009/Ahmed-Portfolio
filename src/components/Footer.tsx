@@ -66,7 +66,7 @@ export default function Footer() {
           >
             AH<span className="text-cobalt-tint">.</span>
           </Link>
-          <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-white/45" dir="ltr">
+          <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-white/60" dir="ltr">
             {copy.roleLine.toUpperCase()}
           </p>
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">{copy.tagline}</p>
@@ -177,7 +177,7 @@ export default function Footer() {
       </div>
 
       <div className="relative z-10 border-t border-white/10">
-        <div className="shell flex flex-col gap-2 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="shell flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>{copy.rights}</p>
           <p className="font-mono" dir="ltr">
             AH. — WORDPRESS &amp; FRONTEND DEVELOPER

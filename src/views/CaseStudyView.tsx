@@ -21,6 +21,7 @@ import {
 } from "@/data/portfolio-data";
 import { absoluteUrl } from "@/lib/seo";
 import { cn, localeHref, pad2 } from "@/lib/utils";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import { Breadcrumbs, PageCta } from "@/views/shared";
 
 const COPY = {
@@ -48,6 +49,7 @@ const COPY = {
     specScore: "النتيجة",
     specLoad: "التحميل",
     placeholderNote: "صورة تخطيطية مؤقتة — تُستبدل بلقطة الشاشة الأصلية قبل الإطلاق.",
+    prevLabel: "المشروع السابق",
     nextLabel: "المشروع التالي",
     backToAll: "كل المشاريع",
     metricsNote: "الأرقام كما وردت في بيانات المشروع.",
@@ -76,6 +78,7 @@ const COPY = {
     specScore: "Score",
     specLoad: "Load",
     placeholderNote: "Temporary schematic preview — to be replaced with the real screenshot before launch.",
+    prevLabel: "Previous project",
     nextLabel: "Next project",
     backToAll: "All projects",
     metricsNote: "Figures as recorded in the project data.",
@@ -88,10 +91,12 @@ const FILTER_LABEL = Object.fromEntries(
 
 export default function CaseStudyView({
   project,
+  prev,
   next,
   lang,
 }: {
   project: Project;
+  prev: Project;
   next: Project;
   lang: Lang;
 }) {
@@ -207,6 +212,7 @@ export default function CaseStudyView({
                 >
                   PROJECT {project.index} / {pad2(PROJECTS.length)}
                 </span>
+                <CopyLinkButton lang={lang} url={absoluteUrl(pagePath)} />
               </div>
 
               <h1
@@ -261,7 +267,7 @@ export default function CaseStudyView({
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-medium text-white/60">{copy.verdictLabel}</p>
                 <span
-                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40"
+                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55"
                   dir="ltr"
                 >
                   {copy.projectLabel} {project.index}
@@ -466,7 +472,7 @@ export default function CaseStudyView({
                           <div className="flex items-center justify-between gap-3">
                             <span className="text-xs text-muted">{copy.specScore}</span>
                             <span
-                              className="font-mono text-sm font-semibold text-emerald"
+                              className="font-mono text-sm font-semibold text-emerald-ink"
                               dir="ltr"
                             >
                               {project.metrics.score}
@@ -501,38 +507,68 @@ export default function CaseStudyView({
         </div>
       </div>
 
-      {/* Next project */}
-      <Link
-        href={localeHref(lang, `/project/${next.slug}`)}
-        aria-label={`${copy.nextLabel}: ${next.name}`}
-        className="on-dark group block border-t border-white/10 bg-obsidian text-white transition-colors duration-300 hover:bg-cobalt"
+      {/* Previous / Next project */}
+      <nav
+        aria-label={`${copy.prevLabel} / ${copy.nextLabel}`}
+        className="on-dark grid border-t border-white/10 bg-obsidian text-white md:grid-cols-2"
       >
-        <div className="shell flex flex-wrap items-center justify-between gap-6 py-12 md:py-16">
-          <div className="min-w-0">
-            <p className="flex items-center gap-3 text-xs font-medium text-white/65">
+        <Link
+          href={localeHref(lang, `/project/${prev.slug}`)}
+          aria-label={`${copy.prevLabel}: ${prev.name}`}
+          className="group flex items-center justify-between gap-4 border-b border-white/10 px-5 py-10 transition-colors duration-300 hover:bg-cobalt sm:px-8 md:border-b-0 md:border-e md:py-14 lg:px-12"
+        >
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
+            <BackArrow className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1 text-end">
+            <p className="flex items-center justify-end gap-2.5 text-xs font-medium text-white/70">
+              <span>{copy.prevLabel}</span>
               <span className="font-mono font-semibold text-white" dir="ltr">
-                {next.index}
+                {prev.index}
               </span>
-              {copy.nextLabel}
             </p>
             <p
               className={cn(
-                "mt-2 text-3xl font-bold text-white md:text-5xl",
-                lang === "en" && "tracking-[-0.035em]"
+                "mt-2 text-2xl font-bold text-white md:text-3xl lg:text-4xl",
+                lang === "en" && "tracking-[-0.03em]"
+              )}
+            >
+              <span dir="ltr">{prev.name}</span>
+            </p>
+            <p className="mt-1.5 text-sm text-white/65">{prev.tagline[lang]}</p>
+          </div>
+        </Link>
+
+        <Link
+          href={localeHref(lang, `/project/${next.slug}`)}
+          aria-label={`${copy.nextLabel}: ${next.name}`}
+          className="group flex items-center justify-between gap-4 px-5 py-10 transition-colors duration-300 hover:bg-cobalt sm:px-8 md:py-14 lg:px-12"
+        >
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2.5 text-xs font-medium text-white/70">
+              <span className="font-mono font-semibold text-white" dir="ltr">
+                {next.index}
+              </span>
+              <span>{copy.nextLabel}</span>
+            </p>
+            <p
+              className={cn(
+                "mt-2 text-2xl font-bold text-white md:text-3xl lg:text-4xl",
+                lang === "en" && "tracking-[-0.03em]"
               )}
             >
               <span dir="ltr">{next.name}</span>
             </p>
-            <p className="mt-2 text-sm text-white/65 md:text-base">{next.tagline[lang]}</p>
+            <p className="mt-1.5 text-sm text-white/65">{next.tagline[lang]}</p>
           </div>
-          <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
+          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-cobalt">
             <Arrow
               className={cn("size-5 transition-transform duration-300", arrowNudge)}
               aria-hidden="true"
             />
           </span>
-        </div>
-      </Link>
+        </Link>
+      </nav>
 
       <PageCta lang={lang} />
     </article>

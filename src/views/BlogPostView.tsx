@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
 import { BRAND, type BlogPost, type Lang } from "@/data/portfolio-data";
 import { absoluteUrl } from "@/lib/seo";
 import { cn, localeHref, pad2 } from "@/lib/utils";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import { Breadcrumbs, PageCta } from "@/views/shared";
 
 const COPY = {
@@ -144,6 +145,7 @@ export default function BlogPostView({
               >
                 {copy.meta}
               </span>
+              <CopyLinkButton lang={lang} url={absoluteUrl(pagePath)} />
             </div>
 
             <h1

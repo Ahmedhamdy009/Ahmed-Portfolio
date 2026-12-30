@@ -560,6 +560,13 @@ export function getNextProject(slug: string) {
   return index === -1 ? PROJECTS[0] : PROJECTS[(index + 1) % PROJECTS.length];
 }
 
+export function getPrevProject(slug: string) {
+  const index = PROJECTS.findIndex((project) => project.slug === slug);
+  return index === -1
+    ? PROJECTS[PROJECTS.length - 1]
+    : PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
+}
+
 export function projectImageUnoptimized(image: string) {
   return image.endsWith(".svg");
 }
