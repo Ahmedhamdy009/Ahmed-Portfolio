@@ -107,7 +107,7 @@ export default function BlogPostView({
 
       {/* Dark Architectural Article Header */}
       <header className="on-dark bg-arch-dark bg-fine-noise relative overflow-hidden border-b border-white/10 text-white">
-        <div className="shell relative pb-12 pt-10 md:pb-14 md:pt-14">
+        <div className="shell relative pb-12 pt-28 md:pb-14 md:pt-32">
           <Breadcrumbs
             lang={lang}
             items={[

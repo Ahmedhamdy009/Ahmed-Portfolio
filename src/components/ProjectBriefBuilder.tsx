@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, CheckCircle2, Copy, Mail, RotateCcw, Sparkles } from "lucide-react";
+import {
+  Braces,
+  Check,
+  CheckCircle2,
+  Copy,
+  FileText,
+  Mail,
+  RotateCcw,
+  Terminal,
+} from "lucide-react";
 import {
   BRIEF_DEFAULTS,
   BRIEF_LANGUAGES,
@@ -18,70 +27,54 @@ const NOTES_MAX = 300;
 
 const COPY = {
   ar: {
-    badge: "أداة تجهيز موجز المشروع",
-    titleHighlight: "ابدأ مشروعك",
-    titleEnd: "— جهّز ملخص النطاق خلال دقيقة",
-    desc: "حدّد نوع المشروع ونطاق العمل ولغة الموقع لنجهّز لك ملخصاً منظماً يُرسل مباشرة عبر واتساب أو البريد. الموجز يجمع النطاق فقط بدون أسعار آلية أو التزامات.",
-    step1: "1. ما نوع المشروع الذي تحتاجه؟",
-    step2: "2. ما نطاق العمل المطلوب؟ (اختر كل ما ينطبق)",
-    step3: "3. لغة الموقع",
-    notesLabel: "ملاحظات إضافية (اختياري)",
-    notesPlaceholder: "مثال: لدينا تصميم Figma جاهز، أو الموقع يحتاج إعادة هيكلة…",
-    previewLabel: "ملخص الموجز الجاهز",
-    previewTitle: "ابدأ المحادثة فوراً",
-    previewLabels: {
-      type: "نوع المشروع",
-      scopes: "نطاق العمل",
-      language: "لغة الموقع",
-      notes: "ملاحظات",
-    },
-    emptyScopes: "لم يُحدَّد نطاق بعد",
-    actions: {
-      whatsapp: "أرسل الملخص عبر واتساب",
-      email: "أرسل عبر البريد الإلكتروني",
-      copy: "نسخ",
-      copied: "تم النسخ",
-      error: "فشل النسخ",
-      reset: "إعادة ضبط",
-    },
+    eyebrow: "مُنشئ مواصفات المشروع",
+    title: "جهّز موجز مشروعك كملف مواصفات تفاعلي",
+    desc: "حدّد النوع والنطاق ولغة الموقع — عاين الملخص بصيغة بشرية واضحة أو بصيغة JSON التقنية ثم أرسله عبر واتساب أو البريد. بدون أسعار آلية أو التزامات.",
+    typeLabel: "نوع المشروع",
+    scopeLabel: "نطاق العمل",
+    langLabel: "اللغة",
+    notesLabel: "ملاحظات اختيارية",
+    notesPlaceholder: "مثال: تصميم Figma جاهز، أو الموقع الحالي يحتاج إعادة بناء…",
+    tabHuman: "ملخص",
+    tabJson: "JSON Spec",
+    copy: "نسخ",
+    copied: "تم النسخ",
+    error: "فشل النسخ",
+    reset: "إعادة ضبط",
+    wa: "إرسال عبر واتساب",
+    email: "إرسال بالبريد",
     referencePrefix: "مرجع مشابه:",
-    hint: "لا يُرسَل أي شيء تلقائياً — أنت من يضغط زر الإرسال بعد مراجعة الملخص.",
     summaryTitle: "موجز مشروع جديد — أحمد حمدي",
     mailSubject: "موجز مشروع جديد",
+    labels: { type: "النوع", scopes: "النطاق", language: "اللغة", notes: "ملاحظات" },
+    emptyScopes: "لم يُحدَّد نطاق بعد",
     joinScopes: "، ",
+    hint: "لا يُرسَل أي شيء تلقائياً — أنت من يقرر الضغط على الإرسال.",
   },
   en: {
-    badge: "Interactive project brief builder",
-    titleHighlight: "Start your project",
-    titleEnd: "— build a clear scope in under a minute",
-    desc: "Select the project type, scope of work, and site language to prepare a clean summary ready for WhatsApp or email. Scope only — no automated pricing or commitment.",
-    step1: "1. What kind of project do you need?",
-    step2: "2. What scope applies? (pick all that fit)",
-    step3: "3. Site language",
-    notesLabel: "Additional notes (optional)",
-    notesPlaceholder: "e.g. we have a Figma file ready, or the site needs a full rebuild…",
-    previewLabel: "Ready-to-send summary",
-    previewTitle: "Start the conversation",
-    previewLabels: {
-      type: "Project type",
-      scopes: "Scope",
-      language: "Language",
-      notes: "Notes",
-    },
-    emptyScopes: "No scope selected yet",
-    actions: {
-      whatsapp: "Send summary via WhatsApp",
-      email: "Send by email",
-      copy: "Copy",
-      copied: "Copied",
-      error: "Copy failed",
-      reset: "Reset",
-    },
+    eyebrow: "Interactive scope terminal",
+    title: "Configure your project brief as a live spec",
+    desc: "Select type, scope, and language — toggle between a readable brief and structured JSON, then share via WhatsApp or email. Scope only, no automated pricing.",
+    typeLabel: "Project type",
+    scopeLabel: "Scope modules",
+    langLabel: "Site language",
+    notesLabel: "Optional notes",
+    notesPlaceholder: "e.g. Figma file ready, or rebuilding an existing site…",
+    tabHuman: "Summary",
+    tabJson: "JSON Spec",
+    copy: "Copy",
+    copied: "Copied",
+    error: "Failed",
+    reset: "Reset",
+    wa: "Send via WhatsApp",
+    email: "Send by email",
     referencePrefix: "Similar reference:",
-    hint: "Nothing is sent automatically — you press send after reviewing the summary.",
     summaryTitle: "New project brief — Ahmed Hamdy",
     mailSubject: "New project brief",
+    labels: { type: "Type", scopes: "Scope", language: "Language", notes: "Notes" },
+    emptyScopes: "No scope selected",
     joinScopes: ", ",
+    hint: "Nothing sends automatically — you trigger the message.",
   },
 } as const;
 
@@ -99,8 +92,8 @@ interface BriefPresetDetail {
 }
 
 /**
- * Dark obsidian brief builder + crisp white elevated live summary card
- * (modeled directly on Kayan QuoteBuilder structure; zero fake pricing).
+ * Developer IDE / Linear-style Scope Terminal Builder with live Human/JSON Spec toggle.
+ * Completely distinct from Kayan's QuoteBuilder white card.
  */
 export default function ProjectBriefBuilder() {
   const lang = useLang();
@@ -110,6 +103,7 @@ export default function ProjectBriefBuilder() {
   const [scopes, setScopes] = useState<string[]>(BRIEF_DEFAULTS.scopes);
   const [language, setLanguage] = useState(BRIEF_DEFAULTS.language);
   const [notes, setNotes] = useState("");
+  const [view, setView] = useState<"human" | "json">("human");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const resetTimer = useRef<number | null>(null);
 
@@ -134,8 +128,8 @@ export default function ProjectBriefBuilder() {
       applyPreset({ type: paramType, scopes: paramScopes, ref: paramRef });
     }
 
-    const onSelect = (event: Event) => {
-      applyPreset((event as CustomEvent<BriefPresetDetail>).detail ?? {});
+    const onSelect = (e: Event) => {
+      applyPreset((e as CustomEvent<BriefPresetDetail>).detail ?? {});
     };
     window.addEventListener("ah:brief-select", onSelect);
     return () => {
@@ -151,22 +145,37 @@ export default function ProjectBriefBuilder() {
     [scopes, lang]
   );
 
-  const summary = useMemo(() => {
+  const humanSummary = useMemo(() => {
     const lines = [
       copy.summaryTitle,
-      `• ${copy.previewLabels.type}: ${typeLabel}`,
-      `• ${copy.previewLabels.scopes}: ${
-        scopeLabels.length ? scopeLabels.join(copy.joinScopes) : copy.emptyScopes
-      }`,
-      `• ${copy.previewLabels.language}: ${languageLabel}`,
+      `• ${copy.labels.type}: ${typeLabel}`,
+      `• ${copy.labels.scopes}: ${scopeLabels.length ? scopeLabels.join(copy.joinScopes) : copy.emptyScopes}`,
+      `• ${copy.labels.language}: ${languageLabel}`,
     ];
-    const trimmed = notes.trim();
-    if (trimmed) lines.push(`• ${copy.previewLabels.notes}: ${trimmed}`);
+    if (notes.trim()) lines.push(`• ${copy.labels.notes}: ${notes.trim()}`);
     return lines.join("\n");
-  }, [copy, typeLabel, languageLabel, scopeLabels, notes]);
+  }, [copy, typeLabel, scopeLabels, languageLabel, notes]);
 
-  const whatsappHref = `${BRAND.whatsapp.url}?text=${encodeURIComponent(summary)}`;
-  const mailHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(copy.mailSubject)}&body=${encodeURIComponent(summary)}`;
+  const jsonSpec = useMemo(
+    () =>
+      JSON.stringify(
+        {
+          owner: "Ahmed Hamdy (AH.)",
+          mode: "scope-only",
+          type,
+          language,
+          modules: scopes,
+          ...(notes.trim() ? { notes: notes.trim() } : {}),
+        },
+        null,
+        2
+      ),
+    [type, language, scopes, notes]
+  );
+
+  const activeCopyText = view === "json" ? jsonSpec : humanSummary;
+  const whatsappHref = `${BRAND.whatsapp.url}?text=${encodeURIComponent(humanSummary)}`;
+  const mailHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(copy.mailSubject)}&body=${encodeURIComponent(humanSummary)}`;
 
   const isDirty =
     type !== BRIEF_DEFAULTS.type ||
@@ -176,7 +185,7 @@ export default function ProjectBriefBuilder() {
     BRIEF_DEFAULTS.scopes.some((id) => !scopes.includes(id));
 
   function toggleScope(id: string) {
-    setScopes((curr) => (curr.includes(id) ? curr.filter((item) => item !== id) : [...curr, id]));
+    setScopes((curr) => (curr.includes(id) ? curr.filter((x) => x !== id) : [...curr, id]));
   }
 
   function handleReset() {
@@ -189,7 +198,7 @@ export default function ProjectBriefBuilder() {
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(summary);
+      await navigator.clipboard.writeText(activeCopyText);
       setCopyState("copied");
     } catch {
       setCopyState("error");
@@ -201,239 +210,269 @@ export default function ProjectBriefBuilder() {
   return (
     <section
       id="brief"
-      className="on-dark bg-fine-noise relative scroll-mt-24 overflow-hidden border-y border-white/10 bg-obsidian py-20 text-white sm:py-24"
+      className="on-dark bg-studio-dark relative scroll-mt-24 border-y border-white/10 py-20 text-white sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 start-[-10rem] size-[500px] rounded-full bg-cobalt/16 blur-[130px]"
-      />
-
       <div className="shell relative z-10">
-        <div className="mb-12 max-w-3xl">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cobalt-sky/30 bg-cobalt/15 px-3.5 py-1 text-xs font-bold text-cobalt-soft">
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            {copy.badge}
-          </span>
-          <h2 className="text-3xl font-black leading-tight sm:text-5xl">
-            <span className="text-cobalt-sky">{copy.titleHighlight}</span> {copy.titleEnd}
+        <header className="mb-10 max-w-3xl">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-cobalt-sky/30 bg-cobalt-sky/10 px-3.5 py-1 font-mono text-[11px] font-bold text-cobalt-sky">
+            <Terminal className="size-3.5" aria-hidden="true" />
+            {copy.eyebrow}
+          </p>
+          <h2 className="text-3xl font-black leading-tight text-white sm:text-5xl">
+            {copy.title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/75 sm:text-lg">{copy.desc}</p>
-        </div>
+          <p className="mt-4 text-base leading-relaxed text-white/70">{copy.desc}</p>
+        </header>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Dark Builder Controls */}
-          <form
-            aria-label={copy.badge}
-            onSubmit={(e) => e.preventDefault()}
-            className="space-y-7 rounded-3xl border border-white/10 bg-carbon p-6 sm:p-8 lg:col-span-7"
-          >
-            {/* Step 1 */}
-            <fieldset>
-              <legend className="mb-3 block text-sm font-bold text-white">{copy.step1}</legend>
-              <div className="flex flex-wrap gap-2">
-                {BRIEF_TYPES.map((option) => {
-                  const active = type === option.id;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setType(option.id)}
-                      className={cn(
-                        "cursor-pointer rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all sm:text-sm",
-                        active
-                          ? "border-cobalt bg-cobalt text-white shadow-lg shadow-cobalt/25"
-                          : "border-white/12 bg-white/[0.03] text-white/80 hover:border-white/25 hover:text-white"
-                      )}
-                    >
-                      {option.label[lang]}
-                    </button>
-                  );
-                })}
+        {/* Unified IDE-Style Split Window */}
+        <div className="overflow-hidden rounded-3xl border border-white/12 bg-carbon/90 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.92)] backdrop-blur-xl">
+          {/* Top Window Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#080d17] px-5 py-3">
+            <div className="flex items-center gap-2">
+              <span className="size-2.5 rounded-full bg-white/20" aria-hidden="true" />
+              <span className="size-2.5 rounded-full bg-white/20" aria-hidden="true" />
+              <span className="size-2.5 rounded-full bg-cobalt-sky" aria-hidden="true" />
+              <span dir="ltr" className="ms-3 font-mono text-xs text-white/65">
+                project-brief.config.json
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {isDirty && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/12 px-2.5 py-1 text-[11px] font-semibold text-white/75 hover:border-white hover:text-white"
+                >
+                  <RotateCcw className="size-3" aria-hidden="true" />
+                  {copy.reset}
+                </button>
+              )}
+              <div className="inline-flex rounded-lg border border-white/12 bg-black/50 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setView("human")}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors",
+                    view === "human" ? "bg-cobalt text-white" : "text-white/65 hover:text-white"
+                  )}
+                >
+                  <FileText className="size-3" aria-hidden="true" />
+                  {copy.tabHuman}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setView("json")}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-mono text-[11px] font-bold transition-colors",
+                    view === "json" ? "bg-cobalt text-white" : "text-white/65 hover:text-white"
+                  )}
+                >
+                  <Braces className="size-3" aria-hidden="true" />
+                  {copy.tabJson}
+                </button>
               </div>
-            </fieldset>
+            </div>
+          </div>
 
-            {/* Step 2 */}
-            <fieldset>
-              <legend className="mb-3 block text-sm font-bold text-white">{copy.step2}</legend>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {BRIEF_SCOPES.map((option) => {
-                  const checked = scopes.includes(option.id);
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={checked}
-                      onClick={() => toggleScope(option.id)}
-                      className={cn(
-                        "flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-start text-sm font-medium transition-all",
-                        checked
-                          ? "border-cobalt-sky bg-cobalt/15 text-white"
-                          : "border-white/10 bg-white/[0.02] text-white/75 hover:border-white/25 hover:text-white"
-                      )}
-                    >
-                      <span>{option.label[lang]}</span>
-                      {checked && (
-                        <CheckCircle2 className="size-4 shrink-0 text-cobalt-sky" aria-hidden="true" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            {/* Step 3 + Notes */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <fieldset>
-                <legend className="mb-3 block text-sm font-bold text-white">{copy.step3}</legend>
-                <div className="flex flex-wrap gap-2">
-                  {BRIEF_LANGUAGES.map((option) => {
-                    const active = language === option.id;
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Configurator Controls */}
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="space-y-6 border-b border-white/10 p-6 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-e"
+            >
+              <div>
+                <p className="mb-3 font-mono text-xs font-bold text-cobalt-sky">01 / {copy.typeLabel}</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {BRIEF_TYPES.map((opt) => {
+                    const active = type === opt.id;
                     return (
                       <button
-                        key={option.id}
+                        key={opt.id}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setLanguage(option.id)}
+                        onClick={() => setType(opt.id)}
                         className={cn(
-                          "cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-bold transition-all",
+                          "cursor-pointer rounded-xl border px-3.5 py-2.5 text-start text-sm font-semibold transition-all",
                           active
-                            ? "border-white bg-white text-obsidian"
-                            : "border-white/12 bg-white/[0.03] text-white/75 hover:border-white/30 hover:text-white"
+                            ? "border-cobalt-sky bg-cobalt/20 text-white"
+                            : "border-white/10 bg-white/[0.02] text-white/75 hover:border-white/25 hover:text-white"
                         )}
                       >
-                        {option.label[lang]}
+                        {opt.label[lang]}
                       </button>
                     );
                   })}
                 </div>
-              </fieldset>
+              </div>
 
               <div>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <label htmlFor="brief-notes" className="text-xs font-bold text-white/80">
-                    {copy.notesLabel}
-                  </label>
-                  <span dir="ltr" className="font-mono text-[10px] text-white/55">
-                    {notes.length} / {NOTES_MAX}
-                  </span>
-                </div>
-                <textarea
-                  id="brief-notes"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value.slice(0, NOTES_MAX))}
-                  maxLength={NOTES_MAX}
-                  rows={3}
-                  placeholder={copy.notesPlaceholder}
-                  className="w-full resize-none rounded-xl border border-white/12 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-cobalt-sky focus:outline-none"
-                />
-              </div>
-            </div>
-          </form>
-
-          {/* Crisp White Floating Live Summary Card */}
-          <div className="relative overflow-hidden rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-8 lg:sticky lg:top-32 lg:col-span-5">
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-cobalt" aria-hidden="true" />
-            <div className="mb-5 flex items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold text-cobalt">{copy.previewLabel}</p>
-                <h3 className="mt-0.5 text-xl font-black text-ink">{copy.previewTitle}</h3>
-              </div>
-              <div className="flex items-center gap-1.5">
-                {isDirty && (
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    title={copy.actions.reset}
-                    aria-label={copy.actions.reset}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-canvas p-2 text-muted transition-colors hover:bg-paper hover:text-ink"
-                  >
-                    <RotateCcw className="size-3.5" aria-hidden="true" />
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-canvas px-3 py-2 text-xs font-bold text-ink transition-colors hover:bg-paper"
-                >
-                  {copyState === "copied" ? (
-                    <>
-                      <Check className="size-3.5 text-emerald-ink" aria-hidden="true" />
-                      {copy.actions.copied}
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-3.5" aria-hidden="true" />
-                      {copyState === "error" ? copy.actions.error : copy.actions.copy}
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div
-              aria-live="polite"
-              className="mb-5 space-y-2.5 rounded-2xl border border-hairline-strong bg-canvas p-4 text-sm leading-relaxed"
-            >
-              <p className="flex items-center justify-between gap-3">
-                <span className="text-muted">{copy.previewLabels.type}</span>
-                <span className="font-bold text-ink">{typeLabel}</span>
-              </p>
-              <p className="flex items-center justify-between gap-3">
-                <span className="text-muted">{copy.previewLabels.language}</span>
-                <span className="font-bold text-ink">{languageLabel}</span>
-              </p>
-              <div className="border-t border-hairline pt-2.5">
-                <span className="mb-1.5 block text-xs font-semibold text-muted">
-                  {copy.previewLabels.scopes}
-                </span>
-                {scopeLabels.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5">
-                    {scopeLabels.map((lbl) => (
-                      <span
-                        key={lbl}
-                        className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-ink shadow-xs ring-1 ring-hairline"
+                <p className="mb-3 font-mono text-xs font-bold text-cobalt-sky">02 / {copy.scopeLabel}</p>
+                <div className="flex flex-wrap gap-2">
+                  {BRIEF_SCOPES.map((opt) => {
+                    const checked = scopes.includes(opt.id);
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={checked}
+                        onClick={() => toggleScope(opt.id)}
+                        className={cn(
+                          "inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm",
+                          checked
+                            ? "border-emerald/50 bg-emerald/15 text-emerald-200"
+                            : "border-white/10 bg-white/[0.02] text-white/75 hover:border-white/25 hover:text-white"
+                        )}
                       >
-                        {lbl}
-                      </span>
+                        {checked && <CheckCircle2 className="size-3.5 text-emerald-400" aria-hidden="true" />}
+                        {opt.label[lang]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <p className="mb-2.5 font-mono text-xs font-bold text-cobalt-sky">03 / {copy.langLabel}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {BRIEF_LANGUAGES.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={language === opt.id}
+                        onClick={() => setLanguage(opt.id)}
+                        className={cn(
+                          "cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold transition-colors",
+                          language === opt.id
+                            ? "border-white bg-white text-obsidian"
+                            : "border-white/12 bg-white/[0.03] text-white/75 hover:text-white"
+                        )}
+                      >
+                        {opt.label[lang]}
+                      </button>
                     ))}
                   </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <label htmlFor="brief-notes" className="font-mono text-xs font-bold text-cobalt-sky">
+                      04 / {copy.notesLabel}
+                    </label>
+                    <span dir="ltr" className="font-mono text-[10px] text-white/55">
+                      {notes.length}/{NOTES_MAX}
+                    </span>
+                  </div>
+                  <input
+                    id="brief-notes"
+                    type="text"
+                    value={notes}
+                    maxLength={NOTES_MAX}
+                    onChange={(e) => setNotes(e.target.value.slice(0, NOTES_MAX))}
+                    placeholder={copy.notesPlaceholder}
+                    className="w-full rounded-xl border border-white/12 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-cobalt-sky focus:outline-none"
+                  />
+                </div>
+              </div>
+            </form>
+
+            {/* Right Live Spec Output Pane */}
+            <div className="flex flex-col justify-between bg-[#060a13] p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">
+                    {view === "json" ? "OUTPUT / JSON" : "OUTPUT / BRIEF"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-bold text-white hover:border-cobalt-sky"
+                  >
+                    {copyState === "copied" ? (
+                      <>
+                        <Check className="size-3.5 text-emerald-400" aria-hidden="true" />
+                        {copy.copied}
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-3.5" aria-hidden="true" />
+                        {copyState === "error" ? copy.error : copy.copy}
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {view === "json" ? (
+                  <pre
+                    dir="ltr"
+                    aria-live="polite"
+                    className="overflow-x-auto rounded-2xl border border-white/10 bg-obsidian p-4 font-mono text-xs leading-6 text-cobalt-soft"
+                  >
+                    <code>{jsonSpec}</code>
+                  </pre>
                 ) : (
-                  <span className="text-xs text-muted">{copy.emptyScopes}</span>
+                  <div
+                    aria-live="polite"
+                    className="space-y-3 rounded-2xl border border-white/10 bg-obsidian p-5 text-sm"
+                  >
+                    <p className="flex justify-between gap-3 border-b border-white/10 pb-2.5">
+                      <span className="text-white/60">{copy.labels.type}</span>
+                      <span className="font-bold text-white">{typeLabel}</span>
+                    </p>
+                    <p className="flex justify-between gap-3 border-b border-white/10 pb-2.5">
+                      <span className="text-white/60">{copy.labels.language}</span>
+                      <span className="font-bold text-white">{languageLabel}</span>
+                    </p>
+                    <div>
+                      <span className="mb-2 block text-xs text-white/60">{copy.labels.scopes}</span>
+                      {scopeLabels.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {scopeLabels.map((lbl) => (
+                            <span
+                              key={lbl}
+                              className="rounded-md border border-cobalt-sky/25 bg-cobalt/15 px-2 py-0.5 text-xs font-semibold text-cobalt-soft"
+                            >
+                              {lbl}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-xs text-white/55">{copy.emptyScopes}</span>
+                      )}
+                    </div>
+                    {notes.trim() && (
+                      <div className="border-t border-white/10 pt-2.5 text-xs text-white/80">
+                        <span className="mb-0.5 block text-white/60">{copy.labels.notes}</span>
+                        {notes.trim()}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-              {notes.trim() && (
-                <div className="border-t border-hairline pt-2.5 text-xs text-ink">
-                  <span className="mb-0.5 block font-semibold text-muted">
-                    {copy.previewLabels.notes}
-                  </span>
-                  <p className="whitespace-pre-wrap break-words">{notes.trim()}</p>
-                </div>
-              )}
-            </div>
 
-            <div className="space-y-2.5">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-dark px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition-colors hover:bg-emerald"
-              >
-                <WhatsAppIcon className="size-5" />
-                {copy.actions.whatsapp}
-              </a>
-              <a
-                href={mailHref}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-obsidian px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-cobalt"
-              >
-                <Mail className="size-4" aria-hidden="true" />
-                {copy.actions.email}
-              </a>
+              <div className="mt-6 space-y-2.5">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-dark px-5 py-3.5 text-sm font-extrabold text-white transition-colors hover:bg-emerald"
+                >
+                  <WhatsAppIcon className="size-4" />
+                  {copy.wa}
+                </a>
+                <a
+                  href={mailHref}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-obsidian"
+                >
+                  <Mail className="size-4" aria-hidden="true" />
+                  {copy.email}
+                </a>
+                <p className="pt-1 text-center text-[11px] text-white/55">{copy.hint}</p>
+              </div>
+              <p className="sr-only" role="status" aria-live="polite">
+                {copyState === "copied" ? copy.copied : copyState === "error" ? copy.error : ""}
+              </p>
             </div>
-            <p className="mt-4 text-center text-xs leading-relaxed text-muted">{copy.hint}</p>
-            <p className="sr-only" role="status" aria-live="polite">
-              {copyState === "copied" ? copy.actions.copied : copyState === "error" ? copy.actions.error : ""}
-            </p>
           </div>
         </div>
       </div>

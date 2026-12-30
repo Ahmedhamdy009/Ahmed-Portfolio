@@ -52,7 +52,7 @@ export default function Footer() {
 
   return (
     <footer className="on-dark border-t border-white/10 bg-obsidian text-white/80">
-      <div className="shell pb-24 pt-16 lg:pb-12">
+      <div className="shell pb-28 pt-16 lg:pb-24">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="space-y-5 lg:col-span-4">

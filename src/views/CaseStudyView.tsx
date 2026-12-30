@@ -21,7 +21,7 @@ import {
   type ProjectFilterId,
 } from "@/data/portfolio-data";
 import { absoluteUrl } from "@/lib/seo";
-import { cn, localeHref, pad2 } from "@/lib/utils";
+import { localeHref, pad2 } from "@/lib/utils";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import { Breadcrumbs, PageCta } from "@/views/shared";
 
@@ -160,7 +160,7 @@ export default function CaseStudyView({
 
       {/* Dark Architectural Hero */}
       <header className="on-dark bg-arch-dark bg-fine-noise relative overflow-hidden border-b border-white/10 text-white">
-        <div className="shell relative pb-12 pt-10 md:pb-16 md:pt-14">
+        <div className="shell relative pb-12 pt-28 md:pb-16 md:pt-32">
           <Breadcrumbs
             lang={lang}
             items={[

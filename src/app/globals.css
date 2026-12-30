@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/*  AH. Flagship Dark/Light Architecture — Obsidian, Royal Cobalt & Porcelain */
+/*  AH. Next-Gen Studio System — Midnight Slate, Sapphire, Ice-Cyan & Emerald */
 /* -------------------------------------------------------------------------- */
 
 @theme inline {
-  --color-obsidian: #07090f;
-  --color-carbon: #0d121d;
-  --color-graphite: #141b2d;
-  --color-canvas: #f4f6fa;
-  --color-paper: #eaeef5;
+  --color-obsidian: #05070c;
+  --color-carbon: #0b101b;
+  --color-graphite: #11192a;
+  --color-canvas: #f5f7fb;
+  --color-paper: #e9eef6;
   --color-surface: #ffffff;
-  --color-ink: #0a0f1c;
-  --color-muted: #525b6e;
+  --color-ink: #090e1a;
+  --color-muted: #525d73;
   --color-cobalt: #2563eb;
   --color-cobalt-deep: #1d4ed8;
-  --color-cobalt-sky: #60a5fa;
+  --color-cobalt-sky: #38bdf8;
   --color-cobalt-soft: #93c5fd;
   --color-cobalt-tint: #dbeafe;
-  --color-emerald: #059669;
+  --color-emerald: #10b981;
   --color-emerald-dark: #047857;
   --color-emerald-ink: #065f46;
   --color-danger: #b42318;
   --color-danger-on-dark: #fca5a5;
-  --color-hairline: rgba(10, 15, 28, 0.09);
-  --color-hairline-strong: rgba(10, 15, 28, 0.18);
-  --color-dark-border: rgba(255, 255, 255, 0.11);
+  --color-hairline: rgba(9, 14, 26, 0.08);
+  --color-hairline-strong: rgba(9, 14, 26, 0.16);
+  --color-dark-border: rgba(255, 255, 255, 0.09);
 
   --font-arabic: var(--font-ibm-arabic), var(--font-ibm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-ibm-sans), var(--font-ibm-arabic), ui-sans-serif, system-ui, sans-serif;
@@ -41,12 +41,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 112px;
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-surface);
+    background-color: var(--color-obsidian);
     color: var(--color-ink);
     font-family: var(--font-arabic);
     font-feature-settings: "kern", "liga";
@@ -66,35 +66,29 @@
   }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-cobalt);
+    outline: 2px solid var(--color-cobalt-sky);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 
-  .on-dark :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline-color: var(--color-cobalt-soft);
-  }
-
-  /* Custom sleek scrollbar */
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090f;
+    background: #05070c;
   }
   ::-webkit-scrollbar-thumb {
-    background: #27324b;
+    background: #1e2a42;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2563eb;
+    background: #38bdf8;
   }
 
-  /* Reserve room for fixed mobile action bar on small screens */
   @media (max-width: 1023px) {
     body {
-      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     }
   }
 
@@ -114,7 +108,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Architectural backgrounds & typography utilities                          */
+/*  Studio Surfaces, Dot Field & Pointer Spotlight                            */
 /* -------------------------------------------------------------------------- */
 
 @layer components {
@@ -137,80 +131,59 @@
     }
   }
 
-  /* Wide shell used on full-bleed hero & fixed executive navbar */
-  .shell-wide {
-    width: 100%;
-    max-width: 1640px;
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-
-  @media (min-width: 640px) {
-    .shell-wide {
-      padding-inline: 2rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .shell-wide {
-      padding-inline: 3.5rem;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .shell-wide {
-      padding-inline: 5rem;
-    }
-  }
-
-  /* Pure CSS architectural dark backdrop with cobalt ambient radiance + grid */
-  .bg-arch-dark {
-    background-color: #07090f;
+  /* Precision studio dark canvas — subtle radial sapphire + ice-cyan dot field */
+  .bg-arch-dark,
+  .bg-studio-dark {
+    background-color: #05070c;
     background-image:
-      radial-gradient(ellipse 75% 52% at 72% -10%, rgba(37, 99, 235, 0.28), transparent 62%),
-      radial-gradient(ellipse 50% 42% at 15% 108%, rgba(29, 78, 216, 0.16), transparent 60%),
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      radial-gradient(ellipse 68% 48% at 50% -12%, rgba(37, 99, 235, 0.32), transparent 62%),
+      radial-gradient(ellipse 46% 36% at 88% 28%, rgba(56, 189, 248, 0.14), transparent 62%),
+      radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
   }
 
   .bg-fine-noise {
     position: relative;
   }
-  .bg-fine-noise::before {
+
+  /* Interactive pointer-tracking spotlight card (zero React re-renders) */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight-card::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.75px, transparent 0.75px);
-    background-size: 20px 20px;
     pointer-events: none;
-    opacity: 0.45;
+    opacity: 0;
+    transition: opacity 280ms ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spot-color, rgba(56, 189, 248, 0.14)),
+      transparent 45%
+    );
   }
 
-  /* Outlined kinetic display text on dark ticker bands */
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+
+  .spotlight-light {
+    --spot-color: rgba(37, 99, 235, 0.09);
+  }
+
+  /* Subtle hairline gradient border for featured bento cards */
+  .bento-ring {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  }
+
   .stroke-white {
     color: transparent;
-    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.46);
-  }
-
-  .stroke-ink {
-    color: transparent;
-    -webkit-text-stroke: 1.25px rgba(10, 15, 28, 0.16);
-  }
-
-  @supports not (-webkit-text-stroke: 1px #000) {
-    .stroke-white {
-      color: rgba(255, 255, 255, 0.55);
-    }
-    .stroke-ink {
-      color: rgba(10, 15, 28, 0.15);
-    }
-  }
-
-  /* Soft horizontal fade mask for infinite scrolling strips */
-  .marquee-fade {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.42);
   }
 
   /* Inline code chips inside bilingual technical articles */
@@ -229,14 +202,20 @@
   }
 
   .on-dark .prose-code {
-    border-color: rgba(147, 197, 253, 0.25);
-    background-color: rgba(37, 99, 235, 0.14);
-    color: #dbeafe;
+    border-color: rgba(56, 189, 248, 0.3);
+    background-color: rgba(56, 189, 248, 0.1);
+    color: #e0f2fe;
+  }
+
+  /* Soft horizontal fade mask */
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Smooth infinite marquees (compositor-only translate3d)                    */
+/*  Compositor-only marquees                                                  */
 /* -------------------------------------------------------------------------- */
 
 @keyframes marquee-ltr {
@@ -248,62 +227,33 @@
   }
 }
 
-@keyframes marquee-rtl {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
-.animate-marquee-ticker {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr 32s linear infinite;
-  will-change: transform;
-}
-
 .animate-marquee-slow {
   display: flex;
   width: max-content;
-  animation: marquee-ltr 44s linear infinite;
+  animation: marquee-ltr 46s linear infinite;
   will-change: transform;
 }
 
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-rtl 48s linear infinite;
-  will-change: transform;
-}
-
-.marquee-pause:hover .animate-marquee-ticker,
-.marquee-pause:hover .animate-marquee-slow,
-.marquee-pause:hover .animate-marquee-reverse {
+.marquee-pause:hover .animate-marquee-slow {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee-ticker,
-  .animate-marquee-slow,
-  .animate-marquee-reverse {
+  .animate-marquee-slow {
     animation: none;
     will-change: auto;
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Print — clean reading layout for case studies & technical articles        */
+/*  Print                                                                     */
 /* -------------------------------------------------------------------------- */
 
 @media print {
   header.fixed,
   footer,
   .fixed,
-  .animate-marquee-ticker,
-  .animate-marquee-slow,
-  .animate-marquee-reverse {
+  .animate-marquee-slow {
     display: none !important;
   }
 
@@ -313,20 +263,21 @@
 
   body {
     background: #ffffff !important;
-    color: #0a0f1c !important;
+    color: #090e1a !important;
     padding-bottom: 0 !important;
   }
 
   .on-dark,
-  .bg-arch-dark {
+  .bg-arch-dark,
+  .bg-studio-dark {
     background: #ffffff !important;
     background-image: none !important;
-    color: #0a0f1c !important;
+    color: #090e1a !important;
     border: 1px solid #d1d5db !important;
   }
 
   .on-dark * {
-    color: #0a0f1c !important;
+    color: #090e1a !important;
   }
 
   section,
@@ -338,6 +289,6 @@
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
-    color: #525b6e;
+    color: #525d73;
   }
 }

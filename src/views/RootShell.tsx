@@ -6,6 +6,7 @@ import { LangProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingDock from "@/components/FloatingDock";
+import CommandPalette from "@/components/CommandPalette";
 import { absoluteUrl, OG_IMAGE, SITE_NAME } from "@/lib/seo";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
@@ -167,7 +168,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
       className={FONT_VARIABLES}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-white font-arabic text-ink antialiased">
+      <body className="min-h-screen bg-obsidian font-arabic text-ink antialiased">
         <script
           type="application/ld+json"
           // Static, locally-built structured data — no user input.
@@ -182,11 +183,10 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
           </a>
           <ScrollProgressBar />
           <Navbar />
-          <main id="main" className="pt-[72px] lg:pt-[108px]">
-            {children}
-          </main>
+          <main id="main">{children}</main>
           <Footer />
           <FloatingDock />
+          <CommandPalette />
         </LangProvider>
       </body>
     </html>
