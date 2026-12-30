@@ -222,6 +222,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                 >
                   <button
                     type="button"
+                    aria-label={`${copy.quickView}: ${project.name}`}
                     onClick={() => {
                       setDrawerViewport("desktop");
                       setDrawerProject(project);
@@ -238,7 +239,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                         loading="lazy"
                         sizes={isLead ? "(min-width: 1024px) 1200px, 100vw" : "(min-width: 768px) 600px, 100vw"}
                         className={cn(
-                          "w-full object-cover object-top",
+                          "w-full object-cover object-top transition-transform duration-500 studio-ease group-hover:scale-[1.015]",
                           isLead ? "aspect-[16/9]" : "aspect-[16/10]"
                         )}
                       />
@@ -363,6 +364,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   <button
                     type="button"
                     aria-label={copy.desktop}
+                    aria-pressed={drawerViewport === "desktop"}
                     onClick={() => setDrawerViewport("desktop")}
                     className={cn(
                       "cursor-pointer rounded-full px-3 py-1 text-xs font-medium",
@@ -374,6 +376,7 @@ export default function PortfolioGallery({ variant }: { variant: "home" | "archi
                   <button
                     type="button"
                     aria-label={copy.mobile}
+                    aria-pressed={drawerViewport === "mobile"}
                     onClick={() => setDrawerViewport("mobile")}
                     className={cn(
                       "cursor-pointer rounded-full px-3 py-1 text-xs font-medium",

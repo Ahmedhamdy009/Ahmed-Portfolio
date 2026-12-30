@@ -160,11 +160,11 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-island-pill"
                       aria-hidden="true"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.08] ring-1 ring-white/[0.07]"
+                      className="absolute inset-0 z-0 rounded-full bg-white/[0.08] ring-1 ring-white/[0.07]"
                       transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
                     />
                   )}
-                  {link.label[lang]}
+                  <span className="relative z-10">{link.label[lang]}</span>
                 </Link>
               );
             })}

@@ -64,7 +64,7 @@ export default function BlogStrip() {
                       loading="lazy"
                       decoding="async"
                       sizes="(min-width: 768px) 600px, 100vw"
-                      className="aspect-[16/9] w-full object-cover"
+                      className="aspect-[16/9] w-full object-cover transition-transform duration-500 studio-ease group-hover:scale-[1.015]"
                     />
                   </div>
                 </div>

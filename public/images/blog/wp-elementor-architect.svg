@@ -3,117 +3,117 @@
   <desc id="el-desc">Editorial cover: global colour tokens, a container tree diagram, and a dark spec panel with performance figures for v1.2.0.</desc>
   <defs>
     <pattern id="el-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M60 0H0V60" fill="none" stroke="#0F1218" stroke-opacity="0.055"/>
+      <path d="M60 0H0V60" fill="none" stroke="#F4F4F5" stroke-opacity="0.035"/>
     </pattern>
     <pattern id="el-dgrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity="0.05"/>
+      <path d="M44 0H0V44" fill="none" stroke="#F4F4F5" stroke-opacity="0.04"/>
     </pattern>
   </defs>
 
-  <rect width="1200" height="675" fill="#F2EFE7"/>
+  <rect width="1200" height="675" fill="#101013"/>
   <rect width="1200" height="675" fill="url(#el-grid)"/>
-  <rect x="20" y="20" width="1160" height="635" fill="none" stroke="#0F1218" stroke-opacity="0.12"/>
+  <rect x="20" y="20" width="1160" height="635" rx="14" fill="none" stroke="#F4F4F5" stroke-opacity="0.08"/>
 
   <!-- Header -->
-  <rect x="64" y="66" width="10" height="10" fill="#1E40AF"/>
-  <text x="86" y="76" font-family="ui-monospace, Consolas, 'SFMono-Regular', Menlo, monospace" font-size="13" letter-spacing="2.2" fill="#1E40AF">AH. / ELEMENTOR ARCHITECTURE</text>
+  <rect x="64" y="66" width="8" height="8" rx="2" fill="#60A5FA"/>
+  <text x="84" y="75" font-family="ui-monospace, Consolas, 'SFMono-Regular', Menlo, monospace" font-size="13" letter-spacing="2.2" fill="#60A5FA">AH. / ELEMENTOR ARCHITECTURE</text>
 
-  <text x="62" y="160" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#0F1218">Elementor</text>
-  <text x="62" y="226" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#0F1218">Architect<tspan fill="#1E40AF">.</tspan></text>
+  <text x="62" y="160" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#F4F4F5">Elementor</text>
+  <text x="62" y="226" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#F4F4F5">Architect<tspan fill="#60A5FA">.</tspan></text>
 
   <!-- Global tokens -->
-  <text x="64" y="274" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#595E69">GLOBAL TOKENS / SITE SETTINGS</text>
+  <text x="64" y="274" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#8B8B94">GLOBAL TOKENS / SITE SETTINGS</text>
 
   <g>
-    <rect x="64" y="290" width="82" height="62" fill="#0F1218"/>
-    <rect x="160" y="290" width="82" height="62" fill="#595E69"/>
-    <rect x="256" y="290" width="82" height="62" fill="#1E40AF"/>
-    <rect x="352" y="290" width="82" height="62" fill="#FBFAF7" stroke="#0F1218" stroke-opacity="0.16"/>
+    <rect x="64" y="290" width="82" height="62" rx="8" fill="#F4F4F5"/>
+    <rect x="160" y="290" width="82" height="62" rx="8" fill="#8B8B94"/>
+    <rect x="256" y="290" width="82" height="62" rx="8" fill="#60A5FA"/>
+    <rect x="352" y="290" width="82" height="62" rx="8" fill="#09090B" stroke="#F4F4F5" stroke-opacity="0.18"/>
     <g font-family="ui-monospace, Consolas, Menlo, monospace">
-      <text x="64" y="372" font-size="11" letter-spacing="1.2" fill="#0F1218">INK</text>
-      <text x="64" y="388" font-size="10" fill="#595E69">#0F1218</text>
-      <text x="160" y="372" font-size="11" letter-spacing="1.2" fill="#0F1218">MUTED</text>
-      <text x="160" y="388" font-size="10" fill="#595E69">#595E69</text>
-      <text x="256" y="372" font-size="11" letter-spacing="1.2" fill="#0F1218">COBALT</text>
-      <text x="256" y="388" font-size="10" fill="#595E69">#1E40AF</text>
-      <text x="352" y="372" font-size="11" letter-spacing="1.2" fill="#0F1218">SURFACE</text>
-      <text x="352" y="388" font-size="10" fill="#595E69">#FBFAF7</text>
+      <text x="64" y="372" font-size="11" letter-spacing="1.2" fill="#F4F4F5">INK</text>
+      <text x="64" y="388" font-size="10" fill="#8B8B94">#F4F4F5</text>
+      <text x="160" y="372" font-size="11" letter-spacing="1.2" fill="#F4F4F5">MUTED</text>
+      <text x="160" y="388" font-size="10" fill="#8B8B94">#8B8B94</text>
+      <text x="256" y="372" font-size="11" letter-spacing="1.2" fill="#F4F4F5">COBALT</text>
+      <text x="256" y="388" font-size="10" fill="#8B8B94">#60A5FA</text>
+      <text x="352" y="372" font-size="11" letter-spacing="1.2" fill="#F4F4F5">CANVAS</text>
+      <text x="352" y="388" font-size="10" fill="#8B8B94">#09090B</text>
     </g>
   </g>
 
   <!-- Type ramp card -->
-  <rect x="470" y="290" width="234" height="98" fill="#FBFAF7" stroke="#0F1218" stroke-opacity="0.14"/>
-  <text x="486" y="360" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-2" fill="#0F1218">Aa</text>
+  <rect x="470" y="290" width="234" height="98" rx="10" fill="#16161B" stroke="#F4F4F5" stroke-opacity="0.1"/>
+  <text x="486" y="360" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-2" fill="#F4F4F5">Aa</text>
   <g font-family="ui-monospace, Consolas, Menlo, monospace">
-    <text x="562" y="322" font-size="9.5" letter-spacing="1.4" fill="#1E40AF">TYPE RAMP</text>
-    <text x="562" y="340" font-size="10.5" fill="#595E69">12 / 14 / 16 / 20</text>
-    <text x="562" y="356" font-size="10.5" fill="#595E69">32 / 56 · 1.2 LH</text>
+    <text x="562" y="322" font-size="9.5" letter-spacing="1.4" fill="#60A5FA">TYPE RAMP</text>
+    <text x="562" y="340" font-size="10.5" fill="#A1A1AA">12 / 14 / 16 / 20</text>
+    <text x="562" y="356" font-size="10.5" fill="#A1A1AA">32 / 56 · 1.2 LH</text>
   </g>
 
   <!-- Principles -->
-  <path d="M64 420H704" stroke="#0F1218" stroke-opacity="0.18"/>
-  <g font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#0F1218">
-    <rect x="64" y="444" width="8" height="8" fill="#1E40AF"/>
+  <path d="M64 420H704" stroke="#F4F4F5" stroke-opacity="0.1"/>
+  <g font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="500" fill="#E4E4E7">
+    <rect x="64" y="446" width="7" height="7" rx="2" fill="#60A5FA"/>
     <text x="88" y="455">Global colours and fonts only — never hard-coded</text>
-    <rect x="64" y="482" width="8" height="8" fill="#1E40AF"/>
+    <rect x="64" y="484" width="7" height="7" rx="2" fill="#60A5FA"/>
     <text x="88" y="493">Containers first: maximum depth of three levels</text>
-    <rect x="64" y="520" width="8" height="8" fill="#1E40AF"/>
+    <rect x="64" y="522" width="7" height="7" rx="2" fill="#60A5FA"/>
     <text x="88" y="531">A custom widget for anything reused more than once</text>
   </g>
 
-  <text x="64" y="610" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#595E69">v1.2.0 / WORDPRESS · ELEMENTOR PRO · ACF PRO</text>
+  <text x="64" y="610" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" letter-spacing="1.6" fill="#8B8B94">v1.2.0 / WORDPRESS · ELEMENTOR PRO · ACF PRO</text>
 
-  <!-- Dark architecture panel -->
-  <rect x="752" y="64" width="384" height="547" fill="#0B0E14"/>
-  <rect x="752" y="64" width="384" height="547" fill="url(#el-dgrid)"/>
-  <rect x="752" y="64" width="384" height="4" fill="#1E40AF"/>
+  <!-- Architecture panel -->
+  <rect x="752" y="64" width="384" height="547" rx="12" fill="#09090B" stroke="#F4F4F5" stroke-opacity="0.1"/>
+  <rect x="752" y="64" width="384" height="547" rx="12" fill="url(#el-dgrid)"/>
+  <rect x="752" y="64" width="384" height="3" fill="#2563EB"/>
 
-  <text x="784" y="108" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" letter-spacing="2" fill="#FFFFFF" fill-opacity="0.58">CONTAINER TREE / MAX DEPTH 03</text>
-  <rect x="1028" y="88" width="76" height="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.24"/>
-  <text x="1066" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" fill="#E3E8FA">v1.2.0</text>
+  <text x="784" y="108" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" letter-spacing="2" fill="#8B8B94">CONTAINER TREE / MAX DEPTH 03</text>
+  <rect x="1028" y="88" width="76" height="26" rx="6" fill="none" stroke="#F4F4F5" stroke-opacity="0.18"/>
+  <text x="1066" y="105" text-anchor="middle" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11.5" fill="#93C5FD">v1.2.0</text>
 
   <!-- Section container -->
-  <rect x="784" y="140" width="320" height="232" fill="#FFFFFF" fill-opacity="0.02" stroke="#E3E8FA" stroke-opacity="0.45" stroke-dasharray="6 5"/>
-  <text x="798" y="162" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="10" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.55">SECTION / SEMANTIC</text>
+  <rect x="784" y="140" width="320" height="232" rx="8" fill="#F4F4F5" fill-opacity="0.02" stroke="#60A5FA" stroke-opacity="0.38" stroke-dasharray="6 5"/>
+  <text x="798" y="162" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="10" letter-spacing="1.4" fill="#A1A1AA">SECTION / SEMANTIC</text>
 
   <!-- Flex container -->
-  <rect x="800" y="178" width="140" height="176" fill="#FFFFFF" fill-opacity="0.03" stroke="#E3E8FA" stroke-opacity="0.35"/>
-  <text x="812" y="197" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.55">FLEX</text>
-  <rect x="812" y="210" width="116" height="24" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="812" y="240" width="116" height="24" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="812" y="270" width="116" height="24" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="812" y="300" width="116" height="24" fill="#1E40AF"/>
+  <rect x="800" y="178" width="140" height="176" rx="6" fill="#F4F4F5" fill-opacity="0.03" stroke="#60A5FA" stroke-opacity="0.28"/>
+  <text x="812" y="197" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1.4" fill="#A1A1AA">FLEX</text>
+  <rect x="812" y="210" width="116" height="24" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="812" y="240" width="116" height="24" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="812" y="270" width="116" height="24" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="812" y="300" width="116" height="24" rx="4" fill="#2563EB"/>
 
   <!-- Grid container -->
-  <rect x="948" y="178" width="140" height="176" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.25"/>
-  <text x="960" y="197" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.55">GRID</text>
-  <rect x="960" y="210" width="52" height="42" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="1022" y="210" width="52" height="42" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="960" y="258" width="52" height="42" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="1022" y="258" width="52" height="42" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="960" y="306" width="52" height="42" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="1022" y="306" width="52" height="42" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="948" y="178" width="140" height="176" rx="6" fill="#F4F4F5" fill-opacity="0.03" stroke="#F4F4F5" stroke-opacity="0.18"/>
+  <text x="960" y="197" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="9.5" letter-spacing="1.4" fill="#A1A1AA">GRID</text>
+  <rect x="960" y="210" width="52" height="42" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="1022" y="210" width="52" height="42" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="960" y="258" width="52" height="42" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="1022" y="258" width="52" height="42" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="960" y="306" width="52" height="42" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
+  <rect x="1022" y="306" width="52" height="42" rx="4" fill="#F4F4F5" fill-opacity="0.07"/>
 
   <!-- Spec rows -->
   <g font-family="ui-monospace, Consolas, Menlo, monospace">
-    <text x="784" y="414" font-size="10.5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.44">TOKENS</text>
-    <text x="1104" y="414" text-anchor="end" font-size="11.5" fill="#E3E8FA" fill-opacity="0.88">GLOBAL ONLY</text>
+    <text x="784" y="414" font-size="10.5" letter-spacing="1.4" fill="#8B8B94">TOKENS</text>
+    <text x="1104" y="414" text-anchor="end" font-size="11.5" fill="#E4E4E7">GLOBAL ONLY</text>
 
-    <text x="784" y="440" font-size="10.5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.44">CONTAINERS</text>
-    <text x="1104" y="440" text-anchor="end" font-size="11.5" fill="#E3E8FA" fill-opacity="0.88">MAX DEPTH 03</text>
+    <text x="784" y="440" font-size="10.5" letter-spacing="1.4" fill="#8B8B94">CONTAINERS</text>
+    <text x="1104" y="440" text-anchor="end" font-size="11.5" fill="#E4E4E7">MAX DEPTH 03</text>
 
-    <text x="784" y="466" font-size="10.5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.44">WIDGETS</text>
-    <text x="1104" y="466" text-anchor="end" font-size="11.5" fill="#E3E8FA" fill-opacity="0.88">26 CUSTOM · ELYSIUM VILLAS</text>
+    <text x="784" y="466" font-size="10.5" letter-spacing="1.4" fill="#8B8B94">WIDGETS</text>
+    <text x="1104" y="466" text-anchor="end" font-size="11.5" fill="#E4E4E7">26 CUSTOM · ELYSIUM VILLAS</text>
 
-    <text x="784" y="492" font-size="10.5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.44">RESULT</text>
-    <circle cx="984" cy="488" r="3.5" fill="#059669"/>
-    <text x="1104" y="492" text-anchor="end" font-size="11.5" fill="#FFFFFF">99% · 0.7s LOAD</text>
+    <text x="784" y="492" font-size="10.5" letter-spacing="1.4" fill="#8B8B94">RESULT</text>
+    <circle cx="982" cy="488" r="3.5" fill="#34D399"/>
+    <text x="1104" y="492" text-anchor="end" font-size="11.5" fill="#F4F4F5">99% · 0.7s LOAD</text>
   </g>
 
-  <path d="M784 522H1104" stroke="#FFFFFF" stroke-opacity="0.12"/>
-  <text x="784" y="548" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11" fill="#E3E8FA" fill-opacity="0.76">get_style_depends() · get_script_depends()</text>
-  <text x="784" y="568" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#FFFFFF" fill-opacity="0.48">Widget assets load only on pages where they render.</text>
+  <path d="M784 522H1104" stroke="#F4F4F5" stroke-opacity="0.1"/>
+  <text x="784" y="548" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11" fill="#93C5FD">get_style_depends() · get_script_depends()</text>
+  <text x="784" y="568" font-family="'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#8B8B94">Widget assets load only on pages where they render.</text>
 
-  <path d="M784 582H1104" stroke="#FFFFFF" stroke-opacity="0.1"/>
-  <text x="784" y="598" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="10" letter-spacing="1.6" fill="#FFFFFF" fill-opacity="0.38">AH. / ELEMENTOR ARCHITECT · v1.2.0</text>
+  <path d="M784 582H1104" stroke="#F4F4F5" stroke-opacity="0.08"/>
+  <text x="784" y="598" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="10" letter-spacing="1.6" fill="#8B8B94">AH. / ELEMENTOR ARCHITECT · v1.2.0</text>
 </svg>

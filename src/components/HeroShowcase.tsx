@@ -38,14 +38,15 @@ export default function HeroShowcase() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || paused) return;
     const id = window.setInterval(() => {
       setActive((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6000);
     return () => window.clearInterval(id);
-  }, [reduced]);
+  }, [reduced, paused]);
 
   const current = HERO_SLIDES[active % HERO_SLIDES.length];
   const ForwardArrow = lang === "ar" ? ArrowLeft : ArrowRight;
@@ -114,10 +115,16 @@ export default function HeroShowcase() {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.32, 0.72, 0, 1] }}
             className="lg:col-span-7"
           >
-            <div className="bezel-outer">
+            <div
+              className="bezel-outer"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onFocusCapture={() => setPaused(true)}
+              onBlurCapture={() => setPaused(false)}
+            >
               <div className="bezel-inner overflow-hidden">
                 {/* Quiet Preview Stage */}
-                <div className="flex min-h-[260px] items-center justify-center bg-[#0c0c0f] p-3 sm:min-h-[370px] sm:p-4">
+                <div className="flex min-h-[280px] items-center justify-center bg-[#0c0c0f] p-3 sm:min-h-[410px] sm:p-4">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={`${current.slug}-${viewport}`}
@@ -128,7 +135,7 @@ export default function HeroShowcase() {
                       className={cn(
                         "overflow-hidden bg-obsidian",
                         viewport === "mobile"
-                          ? "w-[200px] rounded-[24px] p-1.5 ring-1 ring-white/[0.14] sm:w-[230px]"
+                          ? "w-[144px] rounded-[22px] p-1.5 ring-1 ring-white/[0.14] sm:w-[210px] sm:rounded-[24px]"
                           : "w-full rounded-xl ring-1 ring-white/[0.08]"
                       )}
                     >
